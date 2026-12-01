@@ -22,8 +22,8 @@
     "dedent": "1.7.2",
     "docusaurus-plugin-image-zoom": "3.0.1",
     "gray-matter": "4.0.3",
-    "prettier": "3.9.10",
+    "prettier": "3.10.1",
     "shelljs": "0.10.0"
   },
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@12.24.0"
 }
