@@ -139,6 +139,8 @@ Document がトップレベル文書であり、CA の発行者の OP を [Site 
 - 検証者があらかじめ保持する OPS の CP
 - 用いる SP の検証結果の検証範囲に含まれる CP
 
+ただし、SP の `originators` プロパティから定めた必要な部分の PA および WMP の検証鍵を、同一の Document に設置された OPS から定めた必要な部分の CP から得てはなりません (MUST NOT)。SP の `originators` プロパティは、検証者があらかじめ保持する OPS とその SP だけで検証できる集合として扱います。同一の Document に設置された OPS が SP の `originators` プロパティの OP に依存することは認めますが、その逆は認めません。
+
 ### 言語による絞り込み
 
 OPS は、`annotations` プロパティおよび `media` プロパティに複数言語の VC を含みえます ([Originator Profile Set の国際化](../originator-profile-set.md#internationalization))。言語によって検証する VC を絞った場合、その検証結果の検証範囲は、適用しうる検証の一部のみを含みます。
