@@ -112,7 +112,7 @@ OPS の検証プロセスの詳細は [OPS の検証](./originator-profile-set.m
 
 ```mermaid
 flowchart TD
-    Start((検証開始)) --> Input[入力:<br>* Site Profile<br>* CP 発行者の検証鍵<br>* CP 発行者の OP ID<br>* Site Profile が提示された Web ページのオリジン]
+    Start((検証開始)) --> Input[入力:<br>* Site Profile<br>* CP 発行者の検証鍵<br>* CP 発行者の OP ID<br>* 検証者があらかじめ保持する OPS<br>* Site Profile が提示された Web ページのオリジン]
     Input --> DecodeOps{OPS の復号}
     DecodeOps -- 失敗 --> SiteProfileInvalid[SiteProfileInvalid の返却]
     SiteProfileInvalid --> End
@@ -127,11 +127,25 @@ flowchart TD
     VerifiedSp --> End
 ```
 
-提示する WSP を指定して検証範囲を絞り込む場合 ([提示対象による絞り込み](./verifier-processing-model/site-profile.mdx#presentation-target))、次の順に処理します。
+提示する WSP を指定して検証範囲を絞り込む場合 ([提示対象による絞り込み](./verifier-processing-model/site-profile.mdx#presentation-target)) の検証処理は、次のプロセスでおこなわれます。
 
-1. WSP をすべて復号し、提示する WSP を 1 つ選ぶ
-2. OPS をすべて復号する。復号できない要素があれば、`SiteProfileInvalid` を返す
-3. 提示する WSP の発行者を起点に、PA / WMP の発行者をたどった範囲の OP だけを検証する
-4. 提示する WSP だけを検証する
+```mermaid
+flowchart TD
+    Start((検証開始)) --> Input[入力:<br>* Site Profile<br>* CP 発行者の検証鍵<br>* CP 発行者の OP ID<br>* 検証者があらかじめ保持する OPS<br>* Site Profile が提示された Web ページのオリジン<br>* 提示する WSP を選ぶ言語]
+    Input --> DecodeWsp{WSP の復号}
+    DecodeWsp -- 失敗 --> SiteProfileInvalid[SiteProfileInvalid の返却]
+    SiteProfileInvalid --> End((検証終了))
+    DecodeWsp -- 成功 --> SelectWsp[提示する WSP を 1 つ選ぶ]
+    SelectWsp --> DecodeOps{OPS の復号}
+    DecodeOps -- 失敗 --> SiteProfileInvalid
+    DecodeOps -- 成功 --> Range[WSP の発行者から PA / WMP の<br>発行者をたどり、検証する OP を定める]
+    Range --> VerifyOps{範囲内の OP の検証}
+    VerifyOps -- 失敗 --> SiteProfileVerifyFailed[SiteProfileVerifyFailed<br>の返却]
+    SiteProfileVerifyFailed --> End
+    VerifyOps -- 成功 --> VerifyWsp{提示する WSP の検証}
+    VerifyWsp -- 失敗 --> SiteProfileVerifyFailed
+    VerifyWsp -- 成功 --> VerifiedSp[検証済み SP の返却]
+    VerifiedSp --> End
+```
 
 検証結果は、検証しなかった WSP と OP のペイロードを含みません。

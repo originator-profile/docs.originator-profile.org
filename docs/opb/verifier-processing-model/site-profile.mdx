@@ -115,7 +115,7 @@ SP は、`sites` プロパティに複数言語の WSP を含みえます ([Site
 
 :::note
 
-言語によって提示する WSP を選ぶと、同一のサイトについて、利用者の言語設定によって検証範囲の異なる検証結果が得られます。提示対象の外の WSP の不備は、その検証結果には現れません ([提示対象の外の不備](./index.mdx#security-considerations))。
+言語によって提示する WSP を選ぶと、同一のサイトについて、利用者の言語設定によって検証範囲の異なる検証結果が得られます。提示しない WSP の不備は、その検証結果には現れません ([検証範囲の外の不備](./index.mdx#security-considerations))。
 
 :::
 
@@ -166,6 +166,8 @@ Verifier Processing Model の[無効化](./index.mdx#invalidation)の条件に�
 [提示](./index.mdx#presentation)の要件に加え、次の要件があります。
 
 - 提示する VC の言語は、提示の時点で選択します。選択は [RFC 4647 セクション 3](https://www.rfc-editor.org/rfc/rfc4647.html#section-3) の Lookup にしたがうべきです (SHOULD)
+
+ただし、[提示対象による絞り込み](#presentation-target)をおこなった検証結果では、提示する WSP は、検証を開始する時点で選んだものです。利用者の言語設定が変わり、選ぶ WSP が変わる場合、その検証結果は提示対象が同一でないため再利用できません。検証者は、改めて選んだ WSP を提示対象として検証します。
 
 SP 配布者は、既定として扱われる VC を含めるべきです (SHOULD)。
 

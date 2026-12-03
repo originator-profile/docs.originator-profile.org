@@ -92,7 +92,7 @@ CP / PA / WMP の検証プロセスの詳細は [OP VC Data Model に準拠し�
 
 ```mermaid
 flowchart TD
-    Start((検証開始)) --> Input[入力:<br>* Originator Profile Set<br>* CP 発行者の検証鍵<br>* CP 発行者の OP ID]
+    Start((検証開始)) --> Input[入力:<br>* Originator Profile Set<br>* CP 発行者の検証鍵<br>* CP 発行者の OP ID<br>* 検証者があらかじめ保持する OPS]
     Input --> Decode{各 VC の復号}
     Decode -- 失敗 --> OpsInvalid[OpsInvalid の返却]
     OpsInvalid --> End((検証終了))
