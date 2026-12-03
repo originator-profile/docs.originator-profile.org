@@ -126,3 +126,12 @@ flowchart TD
     VerifyWsp -- 成功 --> VerifiedSp[検証済み SP の返却]
     VerifiedSp --> End
 ```
+
+提示する WSP を指定して検証範囲を絞り込む場合 ([提示対象による絞り込み](./verifier-processing-model/site-profile.mdx#presentation-target))、次の順に処理します。
+
+1. WSP をすべて復号し、提示する WSP を 1 つ選ぶ
+2. OPS をすべて復号する。復号できない要素があれば、`SiteProfileInvalid` を返す
+3. 提示する WSP の発行者を起点に、PA / WMP の発行者をたどった範囲の OP だけを検証する
+4. 提示する WSP だけを検証する
+
+検証結果は、検証しなかった WSP と OP のペイロードを含みません。

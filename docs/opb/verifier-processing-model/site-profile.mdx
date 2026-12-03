@@ -86,11 +86,30 @@ SP に[適用しうる検証](./index.mdx#verification-scope)は次のとおり�
 
 検証処理の順序は、[Site Profile の検証プロセス](../site-profile.md#verification)にしたがいます。
 
-SP は、`sites` プロパティおよび `originators` プロパティに複数言語の VC を含みえます ([Site Profile の国際化](../site-profile.md#internationalization))。言語によって検証する VC を絞った場合、その検証結果の検証範囲は、適用しうる検証の一部のみを含みます。
+SP は、`originators` プロパティの `annotations` プロパティおよび `media` プロパティに複数言語の VC を含みえます ([Site Profile の国際化](../site-profile.md#internationalization))。言語によって検証する VC を絞った場合、その検証結果の検証範囲は、適用しうる検証の一部のみを含みます。
 
 :::note
 
 言語によって検証する VC を絞ると、同一のサイトについて、利用者の言語設定によって検証範囲の異なる検証結果が得られます。[提示](./index.mdx#presentation)の要件により、利用者はその違いを識別できます。
+
+:::
+
+### 提示対象による絞り込み {/* #presentation-target */}
+
+SP は、`sites` プロパティに複数言語の WSP を含みえます ([Site Profile の国際化](../site-profile.md#internationalization))。また、`originators` プロパティには、WSP の発行者のほかに、CA の検証に用いる組織の OP も含みえます。検証者は、提示する WSP を[提示対象](./index.mdx#presentation-target)として、検証範囲を絞り込んでかまいません (MAY)。
+
+その検証に必要な部分は次のとおりです。
+
+- 提示する WSP の発行者の OP ID を `core` の `credentialSubject.id` にもつ、`originators` プロパティの要素のすべて
+- 必要な部分の要素の PA および WMP の発行者の OP ID を `core` の `credentialSubject.id` にもつ、`originators` プロパティの要素のすべて。これを推移的に適用します。`originators` プロパティに要素のない発行者では、適用を止めます
+
+検証者は、PA、WMP、および WSP の検証鍵を、検証を通過した必要な部分の CP、または検証者があらかじめ保持する OP の CP からのみ得なければなりません (MUST)。必要な部分の外にある、検証していない CP から検証鍵を得てはなりません (MUST NOT)。
+
+提示する WSP を言語によって選ぶ場合、検証者は、検証を開始する時点で選び、検証の結果によって選び直してはなりません (MUST NOT)。
+
+:::note
+
+言語によって提示する WSP を選ぶと、同一のサイトについて、利用者の言語設定によって検証範囲の異なる検証結果が得られます。提示対象の外の WSP の不備は、その検証結果には現れません ([提示対象の外の不備](./index.mdx#security-considerations))。
 
 :::
 
@@ -110,7 +129,7 @@ SP の検証入力の[入力同一性](./index.mdx#input-identity)は、次の�
 - 検証者がそのオリジンから最後に取得した SP が、検証入力の SP と同一であること
 - 検証に用いた CP 発行者の検証鍵と OP ID を、検証者が引き続き認めていること
 
-検証者は、同一オリジンの別の Document に対して、検証結果を再利用してかまいません (MAY)。
+検証者は、同一オリジンの別の Document に対して、検証結果を再利用してかまいません (MAY)。ただし、[提示対象による絞り込み](#presentation-target)をおこなった検証結果は、提示対象が同一の場合に限ります。言語によって提示する WSP を選んだ場合、選択に用いた言語が同一であることによって判定してかまいません (MAY)。
 
 ### 無効化 {/* #invalidation */}
 
