@@ -88,7 +88,7 @@ _このセクションは非規範的です。_
 - OpsVerifyFailed
 - 検証済み OPS
 
-CP / PA / WMP の検証プロセスの詳細は [OP VC Data Model に準拠した VC の検証](./op-vc-data-model.md#verification) に準じます。ただし、CP 検証ではあらかじめ認めた CP 発行者の検証鍵と CP 発行者の OP ID で検証を行い、OPS から検証鍵の取得は行いません。PA / WMP の検証鍵は、検証を通過した CP と、検証済みの OP (レジストリなど) の CP から取得します。検証していない CP や、検証に失敗した CP からは取得しません。
+CP / PA / WMP の検証プロセスの詳細は [OP VC Data Model に準拠した VC の検証](./op-vc-data-model.md#verification) に準じます。ただし、CP 検証ではあらかじめ認めた CP 発行者の検証鍵と CP 発行者の OP ID で検証を行い、OPS から検証鍵の取得は行いません。PA / WMP の検証鍵は、検証を通過した CP から取得します。対象は、OPS の CP と、検証者があらかじめ保持する OPS の CP です。検証していない CP や、検証に失敗した CP からは取得しません。
 
 ```mermaid
 flowchart TD
