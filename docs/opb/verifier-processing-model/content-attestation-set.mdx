@@ -122,7 +122,7 @@ CA に[適用しうる検証](./index.mdx#verification-scope)は次のとおり�
 
 検証処理の順序は、[Content Attestation の検証プロセス](../ca.md#verification)および [Originator Profile Set の検証プロセス](../originator-profile-set.md#verification)にしたがいます。
 
-Document がトップレベル文書であり、CA の発行者の OP を [Site Profile](./site-profile.mdx) の `originators` プロパティから得る場合、検証者はその OP について改めて検証をおこなわず、SP の検証結果を用いてかまいません (MAY)。ただし、その SP の結果状態が検証済みであり、その OP がその検証結果の検証範囲に含まれる場合に限ります。このとき、CA の検証結果の検証範囲は、用いた SP の検証結果の検証範囲を含みます。
+Document がトップレベル文書であり、CA の発行者の OP を [Site Profile](./site-profile.mdx) の `originators` プロパティから得る場合、検証者はその OP について改めて検証を行わず、SP の検証結果を用いてかまいません (MAY)。ただし、その SP の結果状態が検証済みであり、その OP がその検証結果の検証範囲に含まれる場合に限ります。このとき、CA の検証結果の検証範囲は、用いた SP の検証結果の検証範囲を含みます。
 
 ### 提示対象による絞り込み {/* #presentation-target */}
 

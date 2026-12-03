@@ -100,7 +100,7 @@ VCs への言語の指定方法は [OP VC Data Model の国際化](/opb/op-vc-da
 
 _このセクションは非規範的です。_
 
-@originator-profile/verify において実装されている検証処理は次のプロセスでおこなわれます。
+@originator-profile/verify において実装されている検証処理は次のプロセスで行われます。
 
 検証プロセスで扱うデータの構造については次のリファレンスを確認してください。
 
@@ -127,7 +127,7 @@ flowchart TD
     VerifiedSp --> End
 ```
 
-提示する WSP を指定して検証範囲を絞り込む場合 ([提示対象による絞り込み](./verifier-processing-model/site-profile.mdx#presentation-target)) の検証処理は、次のプロセスでおこなわれます。
+提示する WSP を指定して検証範囲を絞り込む場合 ([提示対象による絞り込み](./verifier-processing-model/site-profile.mdx#presentation-target)) の検証処理は、次のプロセスで行われます。
 
 ```mermaid
 flowchart TD
