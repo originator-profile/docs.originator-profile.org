@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <title>Originator Profile Framework &mdash; Web Media Use Case Specification v0.2 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Web Media Use Case Specification v0.3 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/ja/web-media/",
         shortName: "op-web-media",
-        publishDate: "2026-10-27",
+        publishDate: "2026-12-06",
         github: "https://github.com/originator-profile/doc-opf-web-media",
         lang: "ja",
 
@@ -80,9 +80,9 @@
             status: "Not yet published"
           },
           "OPF-DNS": {
-            title: "Using Secure DNS for Originator Profile",
+            title: "DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles",
             href: "https://datatracker.ietf.org/doc/draft-shigeya-dns-opkey/",
-            date: "2026-10-23",
+            date: "2026-12-06",
             status: "Individual Internet-Draft, work in progress"
           },
           "Originator Profile Blueprints": {
@@ -304,13 +304,14 @@
           </li>
           <li>
             Core Specification [[OPF-CORE]] は、[=Originator Profile=] を
-            検証する規範的な手続き、DNS レコードの内容と形式、
-            [=Key Identifier=] の導出とそこで用いるダイジェストアルゴリズムを
-            定めている。また、2 つのドメイン名を比較する規則、名前解決の各結果の
-            意味、そして validity をどの時点を基準として判断するかの一般規則も
-            定めている。このユースケースで比較する 2 つの名前は、
-            [=Page Origin=] の host と [=Originator=] の [=Identity=] である。
-            リソースレコード型は [[?OPF-DNS]] が定めている。
+            検証する規範的な手続き、framework の DNS レコードが何を意味するかと
+            それを置く名前、[=Key Identifier=] の導出とそこで用いるダイジェスト
+            アルゴリズムを定めている。また、2 つのドメイン名を比較する規則、
+            名前解決の各結果の意味、そして validity をどの時点を基準として
+            判断するかの一般規則も定めている。このユースケースで比較する 2 つの
+            名前は、[=Page Origin=] の host と [=Originator=] の [=Identity=]
+            である。framework の DNS レコードが DNS の上でどう表されるか（その型と、
+            運ぶ文字列の文法を含む）は、[[?OPF-DNS]] が定める。
           </li>
           <li>
             電子メールについての対応する仕様は [[OPF-EMAIL]] である。この 2 つ
@@ -391,9 +392,7 @@
       <p>
         [[?RFC4035]] の DNSSEC の validation state は、<span class="dns-state">Secure</span>
         や <span class="dns-state">Insecure</span> のように italic で書き、
-        名詞を修飾する形で使う場合も同じとする。SVCB レコード [[?RFC9460]] の
-        フィールド名は、<code>ServiceMode</code> や <code>TargetName</code>
-        のように code の書体で書く。
+        名詞を修飾する形で使う場合も同じとする。
       </p>
     </section>
 
@@ -736,7 +735,11 @@
           （<a href="#page-delivery"></a>）。[=Core Profile Issuer=] と各
           [=Profile Annotation Issuer=] の [=Core Profile=] は、それぞれの
           [=Accreditation Chain=] とともに [=Originator Profile Bundle=] の
-          中にある。ただし [=Verifier=] が持つ [=Root Core Profile=] は除く。
+          中にある。ただし、それらのうちの [=Root Core Profile=] は
+          [=Verifier=] が持つものであり、[=Originator Profile Bundle=] は
+          運ばなくてよく、運んでも用いられない (<a
+          data-cite="OPF-CORE#root-core-profile-and-accreditation-chain">[[OPF-CORE]],
+          Root Core Profile, Issuer Accreditation and Accreditation Chain</a>)。
         </p>
         <p>
           <strong>Verifier が使わない文書は失敗ではない。</strong>
@@ -1824,8 +1827,9 @@
               なければならない (MUST)。[=Originator Profile=] の外側にある文書は、
               それに署名した鍵が [=current=] である間しか用をなさないからである
               （<a href="#validity-layers"></a>）。[=Content Attestation=] は、
-              判断の基準時点においてそれ自身の署名の有効期間の内になければ
-              ならない (MUST)。その署名の有効期間がその時点を含まない
+              <a data-cite="OPF-CORE#procedure">[[OPF-CORE]], Procedure</a>
+              の手順 7 が求めるとおり、判断の基準時点においてそれ自身の
+              署名の有効期間の内にある。その署名の有効期間がその時点を含まない
               [=Content Attestation=] や [=Website Profile=] は、手続きが用いない
               文書である（<a href="#validity-layers"></a>）。
             </p>
@@ -2432,8 +2436,8 @@
       <p>
         ユースケースに依存しない framework の security 上の性質は、Core
         Specification [[OPF-CORE]] の security considerations にあり、ここでは
-        繰り返さない。レコードそのもの、そのサイズ、移行期の形式に関わるものは
-        [[?OPF-DNS]] にある。
+        繰り返さない。レコードが DNS の上でどう表されるか、そのサイズに
+        関わるものは [[?OPF-DNS]] にある。
       </p>
 
       <section id="security-delivery">
