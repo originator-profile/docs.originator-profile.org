@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Originator Profile Framework &mdash; Email Use Case Specification v0.2 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Email Use Case Specification v0.3 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/email/",
         shortName: "op-email",
-        publishDate: "2026-10-27",
+        publishDate: "2026-12-06",
         github: "https://github.com/originator-profile/doc-opf-email",
 
         editors: [ {
@@ -43,9 +43,9 @@
             publisher: "Originator Profile Collaborative Innovation Partnership"
           },
           "OPF-DNS": {
-            title: "Using Secure DNS for Originator Profile",
+            title: "DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles",
             href: "https://datatracker.ietf.org/doc/draft-shigeya-dns-opkey/",
-            date: "2026-10-23",
+            date: "2026-12-06",
             status: "Individual Internet-Draft, work in progress"
           },
           "OPF-OPS": {
@@ -291,14 +291,19 @@
           </li>
           <li>
             The normative procedures for verifying an [=Originator Profile=],
-            the contents and format of the DNS records, the derivation of a
+            the meaning of the framework's DNS records, the derivation of a
             [=Key Identifier=] and the digest algorithm it uses, the rule by
             which two domain names are compared (in this use case, the
             [=Sending Domain=] of a message and the [=Identity=] of the
             [=Originator=]), and the general rule for the time as of which
             validity is judged, are defined in the Core Specification
-            [[OPF-CORE]]. The resource record type is defined in
-            [[?OPF-DNS]].
+            [[OPF-CORE]]. How those records are represented in the DNS, that
+            is, their resource record types, the fields of their data and the
+            reading of their text strings, is specified in [[?OPF-DNS]], and
+            the Core Specification gathers their names in one table. This
+            document refers to each record by its role, such as the
+            [=Issuer Pinning Record=], and does not restate that
+            representation.
           </li>
           <li>
             The cryptographic verification of an S/MIME signature, and the
@@ -1735,8 +1740,12 @@
               step 6 lists its [=Key Identifier=]. In this specification the
               [=Key Identifier=] is derived by the [=Verifier=] from the
               signer's certificate (<a href="#message-certificate"></a>)
-              rather than named by a [=Content Attestation=]; in every other
-              respect this step is as in the general procedure.
+              rather than named by a [=Content Attestation=], and the check of
+              the period that the general procedure makes is not made, since
+              the S/MIME signature states no [=Signature Validity Period=]
+              (<a data-cite="OPF-CORE#procedure">[[OPF-CORE]], Procedure</a>,
+              step 7); in every other respect this step is as in the general
+              procedure.
             </p>
 
           </li>
@@ -2197,7 +2206,7 @@
         The security properties of the framework that do not depend on the use
         case are in the security considerations of the Core Specification
         [[OPF-CORE]] and are not repeated here; those that concern the records
-        themselves, their size and their transitional form are in [[?OPF-DNS]].
+        themselves and their size are in [[?OPF-DNS]].
         The security of the mechanisms this specification builds upon, namely
         S/MIME [[RFC8551]] and DMARC [[RFC9989]] as evaluated from DKIM
         [[RFC6376]] (<a href="#alignment"></a>), is that of those

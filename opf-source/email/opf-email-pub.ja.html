@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <title>Originator Profile Framework &mdash; Email Use Case Specification v0.2 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Email Use Case Specification v0.3 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/ja/email/",
         shortName: "op-email",
-        publishDate: "2026-10-27",
+        publishDate: "2026-12-06",
         github: "https://github.com/originator-profile/doc-opf-email",
         lang: "ja",
 
@@ -44,9 +44,9 @@
             publisher: "Originator Profile Collaborative Innovation Partnership"
           },
           "OPF-DNS": {
-            title: "Using Secure DNS for Originator Profile",
+            title: "DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles",
             href: "https://datatracker.ietf.org/doc/draft-shigeya-dns-opkey/",
-            date: "2026-10-23",
+            date: "2026-12-06",
             status: "Individual Internet-Draft, work in progress"
           },
           "OPF-OPS": {
@@ -302,13 +302,16 @@
             web media の use case の用語は [[OPF-WEB-MEDIA]] が定める。
           </li>
           <li>
-            [=Originator Profile=] を検証する規範的な手順、DNS レコードの内容と
-            形式、[=Key Identifier=] の導出とそれが用いるダイジェストアルゴリズム、
+            [=Originator Profile=] を検証する規範的な手順、この枠組みの DNS
+            レコードの意味、[=Key Identifier=] の導出とそれが用いるダイジェストアルゴリズム、
             2 つのドメイン名（本ユースケースでは、メッセージの [=Sending
             Domain=] と [=Originator=] の [=Identity=]）を比較する規則、および
             有効性をどの時点を基準に判断するかの一般の規則は、Core
-            Specification [[OPF-CORE]] が定める。リソースレコード型は
-            [[?OPF-DNS]] が定める。
+            Specification [[OPF-CORE]] が定める。それらのレコードが DNS の上で
+            どう表されるか、すなわちリソースレコード型、データの欄、テキスト文字列の
+            読みは [[?OPF-DNS]] が定め、それらの名前は Core Specification が 1 つの
+            表にまとめている。本文書は各レコードを [=Issuer Pinning Record=]
+            のような役割の名で指し、その表し方を述べ直さない。
           </li>
           <li>
             S/MIME 署名の暗号学的な検証と、signer の certificate の certificate
@@ -1638,8 +1641,10 @@
               [=Originator Key Record=] がその [=Key Identifier=] を列挙している
               ことを確かめる。本仕様において [=Key Identifier=] は、
               [=Content Attestation=] が名指すのではなく、[=Verifier=] が署名者の
-              certificate から導出する（<a href="#message-certificate"></a>）。
-              それ以外の点では、この手順は一般の手順と同じである。
+              certificate から導出し（<a href="#message-certificate"></a>）、
+              S/MIME の署名は署名の有効期間を述べないので、一般の手順が行う
+              期間の検査は行わない（<a data-cite="OPF-CORE#procedure">[[OPF-CORE]], Procedure</a>
+              の手順 7）。それ以外の点では、この手順は一般の手順と同じである。
             </p>
           </li>
           <li>
@@ -2037,8 +2042,9 @@
       <p>
         ユースケースに依らないこの枠組みのセキュリティ上の性質は Core
         Specification [[OPF-CORE]] の security considerations にあり、ここでは
-        繰り返さない。レコードそのもの、その大きさ、および移行期の形に関わる
-        ものは [[?OPF-DNS]] にある。本仕様が土台とする機構、すなわち S/MIME
+        繰り返さない。レコードそのものとその大きさに関わる
+        ものは [[?OPF-DNS]] にある。
+        本仕様が土台とする機構、すなわち S/MIME
         [[RFC8551]] と、DKIM [[RFC6376]] から評価する DMARC [[RFC9989]]
         （<a href="#alignment"></a>）のセキュリティは、それらの仕様のものであり、述べ直さない。
         DKIM の署名の強さは、そのアルゴリズムと鍵長において、[[RFC8301]] と
