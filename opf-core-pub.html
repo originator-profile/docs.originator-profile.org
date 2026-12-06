@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Originator Profile Framework &mdash; Core Specification v0.2 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Core Specification v0.3 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/core/",
         shortName: "op-core",
-        publishDate: "2026-10-27",
+        publishDate: "2026-12-06",
         github: "https://github.com/originator-profile/doc-opf-core-specification",
 
         editors: [ {
@@ -45,10 +45,10 @@
             status: "Not yet published"
           },
           "OPF-DNS": {
-            title: "Using Secure DNS for Originator Profile",
+            title: "DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles",
             href: "https://datatracker.ietf.org/doc/draft-shigeya-dns-opkey/",
             authors: ["Shigeya Suzuki"],
-            date: "2026-10-23",
+            date: "2026-12-06",
             status: "Individual Internet-Draft, work in progress"
           },
           "Originator Profile Blueprints": {
@@ -195,8 +195,9 @@
           This document does not specify the following.
         </p>
         <ul>
-          <li>The wire format of the DNS record type it relies on. That is
-            defined in [[OPF-DNS]].</li>
+          <li>How the DNS records it relies on are represented in the DNS:
+            their record types, their fields and the syntax of their text.
+            That is specified in [[OPF-DNS]].</li>
           <li>How an [=Originator Profile=] is delivered to the
             [=Recipient=], how the identity under which content is presented
             is bound to the [=Originator=], and where and when verification
@@ -217,9 +218,9 @@
           build on this one.
         </p>
         <p>
-          The Internet-Draft [[OPF-DNS]] defines
-          the OPKEY record type, its placement and its transitional
-          publication, and is a normative reference of this document. Where
+          The Internet-Draft [[OPF-DNS]] specifies how the records of this
+          framework are represented in the DNS, and is a normative reference
+          of this document. Where
           [[OPF-DNS]] speaks of a record publisher, a CP issuer or a PA
           issuer publishing records under <code>_op</code>, this document
           speaks of an [=issuer=] (<a href="#issuer-identity"></a>). An
@@ -228,6 +229,19 @@
           issue are [=Profile Annotations=]. A [=Root Issuer=] is also a CP
           issuer in those terms, for the [=Core Profiles=] it issues
           (<a href="#root-core-profile-and-accreditation-chain"></a>).
+        </p>
+        <p>
+          How a record is represented in the DNS, that is, its record type,
+          the fields of its data and their values, the syntax of a TXT
+          record and how its text is read, is specified in [[OPF-DNS]]. This
+          document states what each record means, how a [=Verifier=] judges
+          its presence and absence, and who publishes it, in the terms of
+          the records themselves. It gives the representation in one place
+          only, the table of names and records of <a href="#namespace"></a>
+          with the same values as [[OPF-DNS]], and shows it in the examples
+          of <a href="#examples"></a>, which are informative. Other sections
+          refer to that
+          table or to [[OPF-DNS]] rather than restate it.
         </p>
         <p>
           Each
@@ -332,14 +346,13 @@
           <code>&lt;name&gt;</code>, is explained where it is used.
         </p>
         <p>
-          <strong>Validation states and SVCB field names.</strong> The
+          <strong>Validation states.</strong> The
           DNSSEC validation states of [[RFC4035]] are written in italics, as
           in <span class="dns-state">Secure</span> and
           <span class="dns-state">Insecure</span>, also where they qualify a
-          noun, and the field names of the SVCB record [[RFC9460]], such as
-          <code>ServiceMode</code> and <code>TargetName</code>, are written
-          in code type.
+          noun.
         </p>
+
 
 
       </section>
@@ -620,7 +633,9 @@
           <a href="#ordering-and-parallelism"></a>, the [=Profile
           Annotations=] presented with them, the [=Accreditation Chain=]
           of each [=Core Profile Issuer=] and of each [=Profile Annotation
-          Issuer=], ending at the [=Root Core Profile=], and any document a
+          Issuer=], short of the [=Root Core Profile=] at which it ends,
+          which the [=Verifier=] holds and the [=Originator Profile Bundle=]
+          need not carry and, where it does, is not used, and any document a
           [=Use Case Specification=] adds to the [=Originator Profile=]. How the
           [=Originator Profile Bundle=] is carried to the [=Verifier=] is
           defined by the [=Use Case Specification=].
@@ -872,8 +887,9 @@
         <p>
           <strong>A name that is not in canonical form.</strong> A
           [=Verifier=] MUST accept a name that the DNS returned and that is
-          not in canonical form, such as the TargetName of an SVCB record
-          written with upper-case letters or a trailing dot, by putting it
+          not in canonical form, such as the name of a [=Core Profile
+          Issuer=] in an [=Issuer Pinning Record=] written with upper-case
+          letters or a trailing dot, by putting it
           into canonical form first. A difference of case or a trailing dot
           in such a name is not a failure. A [=Verifier=] MAY accept, in the
           same way, a value that is not in canonical form in a document. In
@@ -972,8 +988,9 @@
           it; see <a href="#data-model"></a>.
         </p>
         <p>
-          <strong>The records in the DNS.</strong> An OPKEY record set under
-          this document carries [=Key Identifiers=] and nothing else. A
+          <strong>The records in the DNS.</strong> An [=Issuer Key Record=]
+          or an [=Originator Key Record=] carries [=Key Identifiers=] and
+          nothing else. A
           record is usable for a [=Verifier=] only where its field values are
           those [[OPF-DNS]] accepts and the [=Verifier=] supports its
           Matching Type. The accepted values are Certificate Usage 3,
@@ -1416,8 +1433,11 @@
         </div>
         <p>
           <strong>Where a Root Core Profile comes from.</strong> A
-          [=Verifier=] holds the [=Root Core Profiles=] it accepts, and accepts
-          no others (<a href="#verifier-prerequisites"></a>). They reach it
+          [=Verifier=] holds the [=Root Core Profiles=] it accepts and accepts
+          no others (<a href="#verifier-prerequisites"></a>), so that a [=Root
+          Core Profile=] an [=Originator Profile Bundle=] carries, whether or
+          not it is the same as one the [=Verifier=] holds, is a document it
+          does not use (<a href="#originator-profile-bundle"></a>). They reach it
           with its verification software; this document defines no way to
           obtain a [=Root Core Profile=] through the protocol, and no record in
           the DNS points from an issuer to its parent issuer. A
@@ -1453,10 +1473,12 @@
           would publish the [=Originator Key Record=] of a [=Core Profile=]
           the [=Root Issuer=] issues. A [=Verifier=] would read the absence
           as revocation, and no such [=Core Profile=] could be used; were the
-          check waived for them instead, they could not be revoked. Such
-          [=Core Profiles=] always exist, since the [=Core Profile=] of the
-          issuer at the topmost step of a chain can come only from the
-          [=Root Issuer=].
+          check waived for them instead, they could not be revoked. This
+          holds wherever such a [=Core Profile=] is checked in step 6 of
+          <a href="#procedure"></a>, as when the issuer it is about signs
+          [=Content=] as an [=Originator=]; at a step of an [=Accreditation
+          Chain=] the record is not consulted (<a
+          href="#chain-verification"></a>).
         </div>
         <p>
           <strong>Who accredits, and what accrediting does not give.</strong>
@@ -1582,7 +1604,9 @@
               <li>the complete [=Accreditation Chain=] of the [=Core Profile
                 Issuer=] of each of those [=Core Profiles=] and of each of
                 those [=Profile Annotation Issuers=], including the [=Core
-                Profile=] of every issuer along each chain.</li>
+                Profile=] of every issuer along each chain other than the
+                [=Root Core Profile=] at which it ends, which the [=Verifier=]
+                already holds (<a href="#verifier-prerequisites"></a>).</li>
             </ul>
           </li>
         </ul>
@@ -1726,19 +1750,21 @@
           <code>_op</code> label, and the label immediately below
           <code>_op</code>, where there is one, says which part of the
           framework the name concerns. The names are the following,
-          and this document defines no others.
+          and this document defines no others. The RR type column gives
+          the type of the record set at each name, with the values of
+          [[OPF-DNS]].
         </p>
         <table class="simple">
           <thead>
             <tr>
-              <th>Name</th><th>Published by</th><th>Record</th><th>Meaning</th>
+              <th>Name</th><th>Published by</th><th>RR type</th><th>Meaning</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><code>_issuer-key._op.&lt;issuer&gt;</code></td>
               <td>any issuer (<a href="#issuer-identity"></a>)</td>
-              <td>OPKEY [[OPF-DNS]]</td>
+              <td>TLSA</td>
               <td>the issuer's [=Issuer Key Record=]
                 (<a href="#issuer-key-record"></a>)</td>
             </tr>
@@ -1747,7 +1773,7 @@
               <td>[=Core Profile Issuer=], a [=Root Issuer=] included for the
                 [=Core Profiles=] it issues
                 (<a href="#root-core-profile-and-accreditation-chain"></a>)</td>
-              <td>OPKEY [[OPF-DNS]]</td>
+              <td>TLSA</td>
               <td>an [=Originator Key Record=]: presence means that the
                 [=Core Profile=] that carries this name has not been
                 revoked (<a href="#originator-key-records"></a>)</td>
@@ -1763,16 +1789,18 @@
             <tr>
               <td><code>_op.&lt;originator&gt;</code></td>
               <td>[=Originator=]</td>
-              <td>SVCB [[RFC9460]]</td>
-              <td>which [=Core Profile Issuers=] may issue for this
-                [=Originator=], or that it has none
+              <td>TXT</td>
+              <td>the [=Issuer Pinning Record=]: which [=Core Profile
+                Issuers=] may issue for this [=Originator=], or that it has
+                none
                 (<a href="#originator-records"></a>)</td>
             </tr>
             <tr>
               <td><code>&lt;host&gt;._site._op.&lt;originator&gt;</code></td>
               <td>[=Originator=]</td>
               <td>TXT</td>
-              <td>a TXT record reading <code>v=op1</code> permits that host
+              <td>a [=Permitted Host Record=]: a record reading
+                <code>v=op1</code> permits that host
                 to present the [=Originator Profile=] of this [=Originator=]
                 (<a href="#originator-records"></a>)</td>
             </tr>
@@ -1797,7 +1825,15 @@
           at these names and at no others. An [=Originator=] or an issuer
           MUST NOT publish a CNAME, DNAME or wildcard record whose owner
           name is <code>_op.&lt;name&gt;</code> or any name below it, where
-          <code>&lt;name&gt;</code> is its own name.
+          <code>&lt;name&gt;</code> is its own name. An [=Originator=] MUST
+          NOT publish a TXT record of the form that [[OPF-DNS]] specifies
+          for a [=Permitted Host Record=], or one that begins with the
+          version tag of an [=Issuer Pinning Record=] ([[OPF-DNS]]), at any
+          name in its zone none of whose labels begins with an underscore,
+          a wildcard included: a host is permitted only by a record of its
+          own at its [=Permitted Host Record=] name
+          (<a href="#originator-records"></a>), and an [=Originator=] is
+          pinned only by the record at <code>_op.&lt;originator&gt;</code>.
         </p>
         <div class="note" title="What an alias or a wildcard would do">
           <p>
@@ -1851,7 +1887,9 @@
           alike. A wildcard or a DNAME elsewhere in an
           [=Originator=]'s zone, such as one at its apex, is outside the
           prohibition of this section on aliases
-          and wildcards at <code>_op.&lt;name&gt;</code> and below. A
+          and wildcards at <code>_op.&lt;name&gt;</code> and below, except
+          for the two kinds of TXT record named above, which
+          this section forbids at such names as well. A
           wildcard does not reach <code>_op.&lt;originator&gt;</code> once
           that name exists, and an [=Originator=] that publishes any record
           at or below that name creates it.
@@ -1860,13 +1898,17 @@
           <strong>A wildcard at the apex before
           <code>_op.&lt;originator&gt;</code> exists.</strong> Until an
           [=Originator=] creates <code>_op.&lt;originator&gt;</code>, a wildcard TXT
-          record at the apex that reads <code>v=op1</code> is synthesized at
-          every [=Permitted Host Record=] name and permits every host. That
-          is what the wildcard under <code>_site._op</code> that this section
-          forbids would do, and a [=Verifier=] does not distinguish the two
-          (<a href="#dnssec-and-resolution-outcomes"></a>). A wildcard TXT
-          record with any other content, such as an SPF record, permits
-          nothing (<a href="#originator-records"></a>).
+          record at its apex is synthesized at every name below it, and a
+          [=Verifier=] does not distinguish the synthesized answer
+          (<a href="#dnssec-and-resolution-outcomes"></a>). A record of
+          another protocol, such as an SPF record, is not a [=Permitted Host Record=] and
+          permits nothing (<a href="#originator-records"></a>), and it is
+          not an [=Issuer Pinning Record=] ([[OPF-DNS]]); one of the form of
+          either is forbidden above. An [=Originator=]
+          that permits a host publishes a [=Permitted Host Record=] for that
+          host at <code>&lt;host&gt;._site._op.&lt;originator&gt;</code>;
+          doing so creates <code>_op.&lt;originator&gt;</code>, and the
+          wildcard at the apex reaches no name below it.
         </p>
         <p>
           <strong>A DNAME at the apex of an Originator's zone.</strong> An
@@ -1882,14 +1924,19 @@
           without the wildcard.
         </p>
         <p>
-          <strong>What the OPKEY specification defines, and what this
-          document defines.</strong> The OPKEY record type, its transitional
-          publication and the registration of the <code>_op</code> underscored name are defined
-          in [[OPF-DNS]]. The meaning of each name in the table of this
-          section, and what a
+          <strong>What [[OPF-DNS]] defines, and what this
+          document defines.</strong> How each record is represented in the
+          DNS, that is, the fields of a TLSA record and their values, the
+          syntax of the TXT records and how their text is read, and the
+          registration of the <code>_op</code> underscored name, are specified
+          in [[OPF-DNS]]. The names and the RR types in the table of this
+          section are the same as those of [[OPF-DNS]], and the other
+          sections of this document do not restate them. The meaning of each
+          name in the table, and what a
           [=Verifier=] does with the records found there, are defined by
           this document.
         </p>
+
       </section>
 
       <section id="issuer-key-record">
@@ -1899,10 +1946,11 @@
           that is, a [=Core Profile Issuer=], a [=Profile
           Annotation Issuer=], an [=Accreditation Body=] or a [=Root Issuer=]
           (<a href="#issuer-identity"></a>), MUST publish its [=Issuer Key
-          Record=] as an OPKEY record set at
+          Record=] at
           <code>_issuer-key._op.&lt;issuer&gt;</code>, where
           <code>&lt;issuer&gt;</code> is the name by which the issuer is
-          identified (<a href="#issuer-identity"></a>).
+          identified (<a href="#issuer-identity"></a>), in the form that
+          the table of <a href="#namespace"></a> gives.
         </p>
         <p>
           <strong>What presence means.</strong> The record set lists
@@ -1973,8 +2021,9 @@
           <strong>What the record is, and what it does not carry.</strong> A
           [=Core Profile Issuer=] MUST publish an [=Originator Key
           Record=] for each [=Core Profile=] it has issued and has not
-          revoked. The record is an OPKEY record set at the [=Originator Key
-          Record Name=] carried in that [=Core Profile=]; it contains one
+          revoked. The record is published at the [=Originator Key
+          Record Name=] carried in that [=Core Profile=], in the form that
+          the table of <a href="#namespace"></a> gives; it contains one
           record for each form of the [=Key Identifier=] of each
           [=Originator Verification Key=] in that [=Core Profile=]
           (<a href="#key-identifier"></a>). A [=Verifier=]
@@ -2014,9 +2063,13 @@
           Issuer=] ends it by removing all of them.
         </p>
         <p>
-          <strong>The Verifier's rule.</strong> A [=Verifier=] MUST NOT
-          accept a key that appears in the [=Core Profile=] but not in its
-          [=Originator Key Record=]. A [=Verifier=] MUST NOT accept a key that
+          <strong>The Verifier's rule.</strong> Wherever it consults the
+          [=Originator Key Record=] of a [=Core Profile=], which it does in
+          step 6 of <a href="#procedure"></a> and not at a step of an
+          [=Accreditation Chain=] (<a href="#chain-verification"></a>), a
+          [=Verifier=] MUST NOT accept a key that appears in the [=Core
+          Profile=] but not in that [=Originator Key Record=]. A [=Verifier=]
+          MUST NOT accept a key that
           appears in the [=Originator Key Record=] but not in the [=Core
           Profile=] either, since the [=Verifier=] verifies signatures with
           the keys the [=Core Profile=] carries.
@@ -2127,19 +2180,17 @@
           that is simply not renewed needs none.
         </div>
         <p>
-          <strong>The form of the record.</strong> The record set holds one
-          TXT record of one character-string. A [=Profile Annotation
-          Issuer=] MUST give it the form
-          <code>v=op1; revoked=&lt;time&gt;</code>, where <code>op1</code>
-          is the version of the content defined here and
-          <code>&lt;time&gt;</code> is the time at which the annotation was
-          revoked, written as an Internet date and time [[RFC3339]]. This
+          <strong>The form of the record.</strong> A [=Profile Annotation
+          Issuer=] MUST give the record the form that [[OPF-DNS]] specifies
+          for a Revocation Record, which carries the version of its content
+          and the time at which the annotation was revoked. This
           document defines no judgement as of the time of signing
           (<a href="#outcome"></a>), and nothing in
-          <a href="#procedure"></a> reads the value. No other field is
-          defined; in particular the record carries no reason for the
+          <a href="#procedure"></a> reads the time. The record carries
+          nothing else; in particular it carries no reason for the
           revocation.
         </p>
+
         <div class="note" title="The recorded time, and the missing reason">
           The time is recorded so that a later revision of this document
           could judge validity as of the time of signing. A reason is not
@@ -2149,7 +2200,8 @@
         <p>
           <strong>The Verifier's rules.</strong> A [=Verifier=] MUST decide
           on presence alone. It MUST treat a record set whose content it
-          cannot parse, or whose version is not <code>op1</code>, as a
+          cannot read as [[OPF-DNS]] specifies, or whose content is of a
+          version other than the one [[OPF-DNS]] defines, as a
           revocation, so that an error in the content cannot turn a
           revocation into silence. It treats the two forms
           of a <span class="dns-state">Secure</span> proof that the name holds no such record set as
@@ -2162,7 +2214,7 @@
         <div class="note" title="A later version of the record content">
           A [=Verifier=] of this version reads any later version of the
           content as a revocation. A revision that changes the content will
-          therefore have to keep a record in the <code>op1</code> form
+          therefore have to keep a record in the present form
           readable, since otherwise a record could not be changed without
           being read as a revocation by [=Verifiers=] already deployed.
         </div>
@@ -2230,47 +2282,50 @@
         <p>
           <strong>The Issuer Pinning Record.</strong> The first, the
           [=Issuer Pinning Record=], names the [=Core Profile Issuers=] that
-          are permitted to issue for this [=Originator=]. It is an SVCB record set [[RFC9460]] at
-          <code>_op.&lt;originator&gt;</code>; [[OPF-DNS]] is the protocol
-          mapping document that [[RFC9460]] requires for it, and what each
-          record means for verification is defined here. In what follows,
-          "the root" is the root of the DNS (<code>.</code>).
+          are permitted to issue for this [=Originator=]. It is published at
+          <code>_op.&lt;originator&gt;</code>, in the form that the table of
+          <a href="#namespace"></a> gives. How a record of it is written,
+          and which records at that name are records of it, are specified
+          in [[OPF-DNS]]; what each record means for verification is defined
+          here. A record of the [=Issuer Pinning Record=] takes one of two
+          forms.
         </p>
         <ul>
-          <li>A record in <code>ServiceMode</code> names in its <code>TargetName</code> one permitted
+          <li>A record of the first form names one permitted
             [=Core Profile Issuer=].</li>
-          <li>A record in <code>ServiceMode</code> names no issuer at all if its
-            <code>TargetName</code> is the root.</li>
-          <li>A record in <code>AliasMode</code> whose <code>TargetName</code> is the root declares
-            that this [=Originator=] has no [=Originator Profile=] (the
-            denying form of the record set).</li>
+          <li>A record of the second form declares that this [=Originator=]
+            has no [=Originator Profile=]. A record set that holds a record
+            of this form is the denying form of the [=Issuer Pinning
+            Record=].</li>
         </ul>
         <p>
           An [=Originator=]
-          MUST NOT publish records in <code>ServiceMode</code> and a
-          record in <code>AliasMode</code> at the same name.
+          MUST NOT publish records of the two forms at the same name.
         </p>
         <p>
           <strong>How a Verifier reads the records.</strong> A [=Verifier=]
-          MUST NOT follow an <code>AliasMode</code> <code>TargetName</code>; a record in
-          <code>AliasMode</code> whose <code>TargetName</code> is not the root is read as the
-          declaration of the denying form, and verification fails. A record
-          that carries the <code>mandatory</code> parameter
-          ([[RFC9460]], Section 8) is unusable, since this document defines
-          no parameter a [=Verifier=] could recognize; other parameters are
-          ignored. A <span class="dns-state">Secure</span> <code>ServiceMode</code> record set in which no record is usable is a
+          reads the records at <code>_op.&lt;originator&gt;</code> as
+          [[OPF-DNS]] specifies. A record that [[OPF-DNS]] does not read as a
+          record of the [=Issuer Pinning Record=], such as a record of
+          another protocol (an SPF record, for one), is disregarded, and a
+          record set that holds no record of it leaves the [=Originator=]
+          unpinned, as a <span class="dns-state">Secure</span> proof of
+          absence does. A record of the [=Issuer Pinning Record=] that is of
+          neither form is unusable. A
+          <span class="dns-state">Secure</span> record set that holds records
+          of the [=Issuer Pinning Record=] of which none is usable is a
           failure; it does not leave the [=Originator=] unpinned.
         </p>
         <p>
-          <strong>How a Verifier compares the TargetNames.</strong> A
-          [=Verifier=] MUST compare each <code>TargetName</code> with the issuer of the
+          <strong>How a Verifier compares the named issuers.</strong> A
+          [=Verifier=] MUST compare each [=Core Profile Issuer=] named in the
+          [=Issuer Pinning Record=] with the issuer of the
           [=Core Profile=] as a domain name
           (<a href="#originator-identity"></a>) and MUST NOT resolve the
-          <code>TargetName</code>. The records in <code>ServiceMode</code> are read as a set: the
-          <code>SvcPriority</code> of a record ([[RFC9460]]) carries no meaning here
-          beyond telling <code>ServiceMode</code> from <code>AliasMode</code>, and a [=Verifier=] MUST
-          NOT prefer one <code>TargetName</code> to another, or disregard one, on account
-          of <code>SvcPriority</code>.
+          names. The records of the first form are read as a set: their
+          order carries no meaning, and a [=Verifier=] MUST NOT prefer one
+          named issuer to another, or disregard one, on account of the
+          record that names it.
         </p>
         <p>
           <strong>The name queried.</strong> A [=Verifier=] MUST build the
@@ -2292,18 +2347,21 @@
           record set MUST treat the outcomes as follows.
         </p>
         <ul>
-          <li>A <span class="dns-state">Secure</span> <code>ServiceMode</code> answer: the [=Originator=] is pinned. If
-            the issuer of the [=Core Profile=] is not among the <code>TargetName</code>s,
-            verification fails. A record set in which no record is usable
-            names no issuer, and verification fails; a record set whose only
-            <code>TargetName</code> is the root (<code>.</code>) is one.</li>
-          <li>A <span class="dns-state">Secure</span> <code>AliasMode</code> answer, whatever its <code>TargetName</code>:
+          <li>A <span class="dns-state">Secure</span> answer that holds records of the first form
+            and none of the second: the [=Originator=] is pinned. If
+            the issuer of the [=Core Profile=] is not among the issuers they
+            name, verification fails. A record set of the [=Issuer Pinning
+            Record=] in which no record is usable names no issuer, and
+            verification fails.</li>
+          <li>A <span class="dns-state">Secure</span> answer in the denying form:
             verification fails. This holds also where the record set,
-            contrary to the [=Originator=]'s requirement on the two modes,
-            holds records in <code>ServiceMode</code> as well: a
-            [=Verifier=] MUST NOT read such a record set as a <code>ServiceMode</code>
-            answer.</li>
-          <li>A <span class="dns-state">Secure</span> proof of absence, or an <span class="dns-state">Insecure</span> answer: the
+            contrary to the [=Originator=]'s requirement on the two forms,
+            holds records of the first form as well: a
+            [=Verifier=] MUST NOT read such a record set as one that names
+            permitted issuers.</li>
+          <li>A <span class="dns-state">Secure</span> proof of absence, a
+            <span class="dns-state">Secure</span> record set that holds no
+            record of the [=Issuer Pinning Record=], or an <span class="dns-state">Insecure</span> answer: the
             [=Originator=] is unpinned. Verification continues and the
             outcome records that it was unpinned
             (<a href="#outcome"></a>). An answer reached through an alias
@@ -2317,11 +2375,11 @@
         </ul>
         <p>
           <strong>The Permitted Host Record.</strong> The second is the
-          [=Permitted Host Record=], a TXT record set at
-          <code>&lt;host&gt;._site._op.&lt;originator&gt;</code>, whose
+          [=Permitted Host Record=], published at
+          <code>&lt;host&gt;._site._op.&lt;originator&gt;</code> in the form
+          that the table of <a href="#namespace"></a> gives, whose
           <span class="dns-state">Secure</span> presence permits that host to present the
-          [=Originator Profile=] of this [=Originator=]. The record set
-          holds one TXT record of one character-string. A permission is
+          [=Originator Profile=] of this [=Originator=]. A permission is
           given host by host. An [=Originator=] that permits
           several hosts, including hosts that are subdomains of one another,
           publishes a record for each; a host whose name would make that
@@ -2343,21 +2401,22 @@
           written in the name in lower case, as an A-label, without a
           trailing dot (the canonical form of
           <a href="#originator-identity"></a>). An [=Originator=] MUST give
-          the record the form <code>v=op1</code>: the version of the content
-          defined here, and nothing further, since everything the record
-          says is said by its being there. As <a href="#namespace"></a>
+          the record the form that [[OPF-DNS]] specifies for a Permitted
+          Host Record: the version of its content, and nothing further,
+          since everything the record says is said by its being there. As <a href="#namespace"></a>
           requires, an [=Originator=] publishes no wildcard record under
-          <code>_site._op</code>; a wildcard would permit every host at
-          once.
+          <code>_site._op</code>, and no record of this form at a name
+          without an underscore label, a wildcard at the apex included;
+          either would permit every host at once.
         </p>
         <p>
           <strong>The Verifier's rules.</strong> A [=Verifier=] MUST query
           the name built from the host as presented, and no other name. A
           [=Verifier=] MUST treat the host as permitted only if the record
-          set holds a TXT record whose single character-string is
-          <code>v=op1</code>; a record set that holds no such record, for
-          example one synthesized from a wildcard elsewhere in the zone, is
-          read as absence. A [=Verifier=] consults the record only for a
+          set holds a record that is a Permitted Host Record as [[OPF-DNS]]
+          reads it; a record set that holds no such record, for
+          example one that holds only records of another protocol (an SPF
+          record, for one), is read as absence. A [=Verifier=] consults the record only for a
           host the [=Use Case Specification=] tells it to check (step 3 of
           <a href="#procedure"></a>). It MUST treat a
           <span class="dns-state">Secure</span> proof of absence, an <span class="dns-state">Insecure</span> answer and an answer reached
@@ -2644,24 +2703,6 @@
         </p>
       </section>
 
-      <section id="transitional-publication">
-        <h3>Transitional Publication</h3>
-        <p>
-          <strong>Until the OPKEY type value is allocated.</strong> Until a
-          type value has been allocated for the OPKEY record, the
-          record cannot be published as such. For that period [[OPF-DNS]]
-          defines a transitional form, and the [=Issuer Key Records=] and
-          [=Originator Key Records=] of this document are published in that form.
-          An [=issuer=] that keeps both forms at a name after the allocation
-          keeps them identical, as [[OPF-DNS]] requires. A [=Verifier=]
-          MUST implement the fallback rule of [[OPF-DNS]], since during that
-          period there is nothing else to find. Nothing else in this
-          document changes during the transition: the
-          names, what presence and absence mean at each of them, and the
-          procedure of <a href="#verification"></a> are the same before and
-          after the allocation.
-        </p>
-      </section>
     </section>
 
     <section id="verification">
@@ -2702,10 +2743,8 @@
           <li>The ability to parse the documents of the [=Originator Profile
             Bundle=] and the document that stands for the [=Content
             Attestation=], and to verify their signatures. A DNS client that
-            can retrieve the record types of <a href="#namespace"></a>,
-            including the
-            transitional form of <a href="#transitional-publication"></a>
-            while it applies.</li>
+            can retrieve the record types of <a href="#namespace"></a>.
+            </li>
         </ul>
         <p>
           <strong>Documents held in advance.</strong> A [=Verifier=] MAY
@@ -2846,8 +2885,11 @@
           carries more than once, as the same sequence of octets, counts
           once toward every bound and is processed once. An [=Issuer
           Accreditation=] about the [=Originator=] that falls within bound 3
-          may also serve as a step of an [=Accreditation Chain=], and is not
-          counted toward bound 4.
+          may also serve as a step of an [=Accreditation Chain=], and a
+          [=Root Core Profile=] that is the same sequence of octets as one the
+          [=Verifier=] holds is not used
+          (<a href="#root-core-profile-and-accreditation-chain"></a>); neither
+          is counted toward bound 4.
         </p>
         <p>
           <strong>Exceeding a bound.</strong> Exceeding a bound is not by
@@ -3079,6 +3121,15 @@
               (<a href="#common-properties"></a>), and verify the signature on
               the [=Content Attestation=] with that key. This needs no query
               (<a href="#ordering-and-parallelism"></a>).
+            </p>
+            <p>
+              <strong>The period.</strong> Check also that the [=Content Attestation=]
+              is within its [=Signature Validity Period=] at the time of judgement
+              (<a href="#outcome"></a>), which needs no query either. Where what the
+              [=Use Case Specification=] has stand for the [=Content Attestation=]
+              (<a href="#use-case-interface"></a>, item 7) states no [=Signature
+              Validity Period=], that specification states what is checked in place
+              of this.
             </p>
             <p>
               <strong>The key is current.</strong> Then check that the key is
@@ -3697,8 +3748,8 @@
         <a href="#verification"></a>, and this section says why those
         requirements are there and what they do not cover. Considerations
         that follow from delivery and identity binding are in the [=Use Case
-        Specifications=]; those specific to the OPKEY record, its size and
-        its transitional form are in [[OPF-DNS]]
+        Specifications=]; those specific to how the records are represented
+        in the DNS, and to the size of the responses, are in [[OPF-DNS]]
         (<a href="#security-elsewhere"></a>).
       </p>
 
@@ -4285,11 +4336,12 @@
                 on.</li>
             </ul>
             </li>
-          <li>In [[OPF-DNS]]: the size of OPKEY responses, the transitional
-            form of the record and the risk of a substitute becoming
-            permanent, and the enumeration of an issuer's [=Originator Key
-            Records=] through DNSSEC
-            denial of existence.</li>
+          <li>In [[OPF-DNS]]: the size of the responses that carry the
+            [=Issuer Key Records=] and [=Originator Key Records=], the use of
+            an existing record type for them, and the enumeration of an
+            issuer's [=Originator Key Records=] through DNSSEC
+            denial of existence.
+            </li>
           <li>In the operational and governance documents of the framework:
             <ul>
               <li>the protection of the issuers' zones and provisioning
@@ -4430,49 +4482,13 @@
     <section id="registrations" class="informative">
       <h2>IANA Considerations</h2>
       <p>
-        This document requests no registration of its own. The record type
-        and the underscored name on which it depends are requested by
-        [[OPF-DNS]], as the table records. A [=Use Case Specification=]
-        whose way of delivering the documents calls for a registration of
-        its own, such as a media type for a part of a message, requests
-        that registration itself.
+        This document requests no registration of its own; the
+        registrations on which it depends are requested in [[OPF-DNS]]. A
+        [=Use Case Specification=] whose way of delivering the documents
+        calls for a registration of its own, such as a media type for a
+        part of a message, requests that registration itself.
       </p>
-      <table class="simple">
-        <thead>
-          <tr>
-            <th>Registration</th><th>Registry</th><th>Requested in</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>The OPKEY record type, in which an [=Issuer Key
-              Record=] (<a href="#issuer-key-record"></a>) and an [=Originator
-              Key Record=] (<a href="#originator-key-records"></a>) are published</td>
-            <td>Resource Record (RR) TYPEs, in the Domain Name System (DNS)
-              Parameters registry</td>
-            <td>[[OPF-DNS]]</td>
-          </tr>
-          <tr>
-            <td>The underscored name <code>_op</code>, below which every
-              name of <a href="#namespace"></a> is placed, for the OPKEY,
-              SVCB and TXT record types</td>
-            <td>Underscored and Globally Scoped DNS Node Names
-              [[?RFC8552]]</td>
-            <td>[[OPF-DNS]]</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>
-        The labels <code>_issuer-key</code>, <code>_originator-key</code>,
-        <code>_revocation</code> and <code>_site</code> appear below
-        <code>_op</code> and are not registered: the registry named above
-        holds the globally scoped name, and what is placed below it is
-        defined by the document that defines the name space
-        (<a href="#namespace"></a>). This document defines no service
-        parameters for the SVCB record set of
-        <a href="#originator-records"></a> and therefore asks for no entry
-        in the registry of those parameters.
-      </p>
+
     </section>
 
     <section id="examples" class="appendix informative">
@@ -4536,7 +4552,7 @@
         </p>
         <pre class="example" title="news-publisher.example">
 ; optional: this Originator names one permitted Core Profile Issuer
-_op.news-publisher.example.   3600  IN  SVCB  1 cp-issuer.example.
+_op.news-publisher.example.   3600  IN  TXT  "v=oppin1; issuer=cp-issuer.example"
 </pre>
         <p>
           No [=Permitted Host Record=] appears in this example: the content
@@ -4555,21 +4571,16 @@ _op.news-publisher.example.   3600  IN  SVCB  1 cp-issuer.example.
           The zone carries the issuer's [=Issuer Key Record=] and, at a
           separate name, the [=Originator Key Record=] of this
           [=Originator=]'s [=Core Profile=]. The
-          fields of the OPKEY record, and the form in which a [=Key
-          Identifier=] is carried in it, are defined in [[OPF-DNS]]; the
-          TLSA record sets are the transitional form of
-          <a href="#transitional-publication"></a> and are published only
-          until a type value has been allocated.
+          fields of these records, and the form in which a [=Key
+          Identifier=] is carried in them, are specified in [[OPF-DNS]].
         </p>
         <pre class="example" title="cp-issuer.example">
 ; the Issuer Key Record: the key with which this issuer signs
-_issuer-key._op.cp-issuer.example.   3600  IN  OPKEY  3 1 1 ( c9d1...cip-key-spki-sha256...02 )
-_issuer-key._op.cp-issuer.example.   3600  IN  TLSA   3 1 1 ( c9d1...cip-key-spki-sha256...02 )   ; transitional
+_issuer-key._op.cp-issuer.example.   3600  IN  TLSA  3 1 1 ( c9d1...cip-key-spki-sha256...02 )
 
 ; the Originator Key Record of the Core Profile of news-publisher.example, one record per current key
 ; (the leftmost label, a UUID, is the record label)
-7f3e1c2a-9b4d-4e8f-a1c5-2d6b8e0f4a91._originator-key._op.cp-issuer.example.   3600  IN  OPKEY  3 1 1 ( 1f3a...key1-spki-sha256...9c )
-7f3e1c2a-9b4d-4e8f-a1c5-2d6b8e0f4a91._originator-key._op.cp-issuer.example.   3600  IN  TLSA   3 1 1 ( 1f3a...key1-spki-sha256...9c )   ; transitional
+7f3e1c2a-9b4d-4e8f-a1c5-2d6b8e0f4a91._originator-key._op.cp-issuer.example.   3600  IN  TLSA  3 1 1 ( 1f3a...key1-spki-sha256...9c )
 </pre>
         <p>
           The [=record label=] <code>7f3e1c2a-9b4d-4e8f-a1c5-2d6b8e0f4a91</code>
@@ -4596,16 +4607,16 @@ _issuer-key._op.cp-issuer.example.   3600  IN  TLSA   3 1 1 ( c9d1...cip-key-spk
         </p>
         <pre class="example" title="press-assoc.example and factcheck.example">
 ; press-assoc.example: nothing revoked, so no record below _revocation
-_issuer-key._op.press-assoc.example.   3600  IN  OPKEY  3 1 1 ( 55ae...pa1-key-spki-sha256...71 )
+_issuer-key._op.press-assoc.example.   3600  IN  TLSA  3 1 1 ( 55ae...pa1-key-spki-sha256...71 )
 
 ; factcheck.example: one annotation revoked before its expiry (record label 3a9f6d1e-...-e6d7)
-_issuer-key._op.factcheck.example.     3600  IN  OPKEY  3 1 1 ( 8c40...pa2-key-spki-sha256...d3 )
+_issuer-key._op.factcheck.example.     3600  IN  TLSA  3 1 1 ( 8c40...pa2-key-spki-sha256...d3 )
 3a9f6d1e-5c2b-4a7e-9e0d-b4f1c8a2e6d7._revocation._op.factcheck.example.   600  IN  TXT  "v=op1; revoked=2026-11-15T09:30:00Z"
 </pre>
         <p>
-          The content of the record is the form that
-          <a href="#revocation-records"></a> defines: the version and the
-          time of the revocation. A [=Verifier=] decides on the presence of
+          The content of the record is the form that [[OPF-DNS]] specifies
+          and <a href="#revocation-records"></a> requires: the version and
+          the time of the revocation. A [=Verifier=] decides on the presence of
           the record set alone, so the value above changes nothing in the
           procedure; it is there for the operator who reads the zone and
           for a later use that may want the time.
@@ -4706,9 +4717,9 @@ _issuer-key._op.factcheck.example.     3600  IN  OPKEY  3 1 1 ( 8c40...pa2-key-s
             </tr>
             <tr>
               <td>4 Consult the [=Issuer Pinning Record=]</td>
-              <td><code>_op.news-publisher.example</code> SVCB</td>
-              <td>A <span class="dns-state">Secure</span> answer in <code>ServiceMode</code> whose <code>TargetName</code>
-                <code>cp-issuer.example</code> is the issuer of the [=Core
+              <td><code>_op.news-publisher.example</code> TXT</td>
+              <td>A <span class="dns-state">Secure</span> answer whose one record names
+                <code>cp-issuer.example</code>, the issuer of the [=Core
                 Profile=]: the [=Originator=] is pinned. A <span class="dns-state">Secure</span> proof of
   absence, or an <span class="dns-state">Insecure</span> answer, would leave it unpinned and
                 the verification would continue; a failure to resolve would
@@ -4716,7 +4727,7 @@ _issuer-key._op.factcheck.example.     3600  IN  OPKEY  3 1 1 ( 8c40...pa2-key-s
             </tr>
             <tr>
               <td>5 Check the [=Core Profile=]</td>
-              <td><code>_issuer-key._op.cp-issuer.example</code> OPKEY</td>
+              <td><code>_issuer-key._op.cp-issuer.example</code> TLSA</td>
               <td>The signature verifies with the key the issuer's own
                 [=Core Profile=] carries, the [=Core Profile=] is within
                 its [=Signature Validity Period=], and the [=Key Identifier=]
@@ -4726,7 +4737,7 @@ _issuer-key._op.factcheck.example.     3600  IN  OPKEY  3 1 1 ( 8c40...pa2-key-s
             <tr>
               <td>6 Check the [=Originator Key Record=]</td>
               <td><code>7f3e1c2a-&hellip;-4a91._originator-key._op.cp-issuer.example</code>
-                OPKEY</td>
+                TLSA</td>
               <td>The name lies below the issuer's Originator Key Record node and the
                 record set is present, carrying
                 <code>1f3a&hellip;9c</code>: the [=Core Profile=] has not been
@@ -4737,14 +4748,15 @@ _issuer-key._op.factcheck.example.     3600  IN  OPKEY  3 1 1 ( 8c40...pa2-key-s
               <td>nothing</td>
               <td>The signature verifies with the key of the [=Core
                 Profile=] whose [=Key Identifier=]
-                <code>1f3a&hellip;9c</code> the attestation names, and that
+                <code>1f3a&hellip;9c</code> the attestation names, the
+                attestation is within its [=Signature Validity Period=], and that
                 [=Key Identifier=] is in the [=Originator Key Record=]</td>
             </tr>
             <tr>
               <td>8 Check each [=Profile Annotation=]</td>
-              <td><code>_issuer-key._op.press-assoc.example</code> OPKEY and
+              <td><code>_issuer-key._op.press-assoc.example</code> TLSA and
                 <code>b2c4e8a0-&hellip;-0a94._revocation._op.press-assoc.example</code>
-                TXT; <code>_issuer-key._op.factcheck.example</code> OPKEY and
+                TXT; <code>_issuer-key._op.factcheck.example</code> TLSA and
                 <code>3a9f6d1e-&hellip;-e6d7._revocation._op.factcheck.example</code>
                 TXT</td>
               <td>Both annotations name the [=Identity=] the [=Core Profile=]

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <title>Originator Profile Framework &mdash; Core Specification v0.2 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Core Specification v0.3 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/ja/core/",
         shortName: "op-core",
-        publishDate: "2026-10-27",
+        publishDate: "2026-12-06",
         github: "https://github.com/originator-profile/doc-opf-core-specification",
         lang: "ja",
 
@@ -46,10 +46,10 @@
             status: "Not yet published"
           },
           "OPF-DNS": {
-            title: "Using Secure DNS for Originator Profile",
+            title: "DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles",
             href: "https://datatracker.ietf.org/doc/draft-shigeya-dns-opkey/",
             authors: ["Shigeya Suzuki"],
-            date: "2026-10-23",
+            date: "2026-12-06",
             status: "Individual Internet-Draft, work in progress"
           },
           "Originator Profile Blueprints": {
@@ -214,8 +214,9 @@
           本文書は次のものを規定しない。
         </p>
         <ul>
-          <li>本文書が依拠する DNS レコード型のワイヤフォーマット。これは
-            [[OPF-DNS]] が定義する。</li>
+          <li>本文書が依拠する DNS レコードが DNS の上でどう表されるか。すなわち
+            そのレコード型、その欄、その文字列の文法。これは [[OPF-DNS]] が
+            定める。</li>
           <li>[=Originator Profile=] が [=Recipient=] にどのように配送されるか、
             コンテンツが提示される際の identity がどのように [=Originator=]
             に結びつけられるか、検証がどこでいつ行われるか。これらは
@@ -235,8 +236,8 @@
         </p>
         <p>
           Internet-Draft
-          [[OPF-DNS]] は、OPKEY というレコード型、その配置、移行期の公開を
-          定義しており、本文書の規範的な参照である。[[OPF-DNS]] が record
+          [[OPF-DNS]] は、この枠組みのレコードが DNS の上でどう表されるかを
+          定めており、本文書の規範的な参照である。[[OPF-DNS]] が record
           publisher、すなわち <code>_op</code> の下にレコードを公開する CP issuer
           または PA issuer と言うところを、本文書は [=issuer=]
           (<a href="#issuer-identity"></a>) と言う。[=Accreditation Body=] と
@@ -245,6 +246,15 @@
           である。また [=Root Issuer=] は、自らが発行する [=Core Profiles=]
           については、同じ語で CP issuer である
           (<a href="#root-core-profile-and-accreditation-chain"></a>)。
+        </p>
+        <p>
+          レコードが DNS の上でどう表されるか、すなわちそのレコード型、データの
+          欄とその値、TXT レコードの文法とその文字列の読みは、[[OPF-DNS]] が
+          定める。本文書は、各レコードが何を意味するか、その存在と不在を
+          [=Verifier=] がどう判断するか、誰がそれを公開するかを、レコードそのものの
+          語で述べる。表し方は 1 か所、<a href="#namespace"></a> の名前とレコードの
+          表にだけ [[OPF-DNS]] と同じ値で持ち、<a href="#examples"></a> の例
+          （informative）で示す。他の節はその表か [[OPF-DNS]] を参照し、言い直さない。
         </p>
         <p>
           個々の
@@ -333,12 +343,10 @@
           ラベルでそれ以外のものは、使う箇所で説明する。
         </p>
         <p>
-          <strong>validation state と SVCB のフィールド名。</strong>[[RFC4035]] の
+          <strong>validation state。</strong>[[RFC4035]] の
           DNSSEC の validation state は、<span class="dns-state">Secure</span>
           や <span class="dns-state">Insecure</span> のように italic で書き、
-          名詞を修飾する形で使う場合も同じとする。SVCB レコード [[RFC9460]] の
-          フィールド名は、<code>ServiceMode</code> や <code>TargetName</code>
-          のように code の書体で書く。
+          名詞を修飾する形で使う場合も同じとする。
         </p>
 
       </section>
@@ -603,7 +611,9 @@
           で、<a href="#ordering-and-parallelism"></a> の上限の範囲で、その中から
           選ぶ）、それらとともに提示される [=Profile Annotations=]、各
           [=Core Profile Issuer=] と各 [=Profile Annotation Issuer=] の
-          [=Accreditation Chain=]（[=Root Core Profile=] で終わる）、および
+          [=Accreditation Chain=]（それが終わる [=Root Core Profile=] は除く。
+          [=Verifier=] がそれを持ち、[=Originator Profile Bundle=] はそれを運ばなくてよく、
+          運んでも用いられない）、および
           [=Use Case Specification=] が [=Originator Profile=] に加える文書である。
           [=Originator Profile Bundle=] がどのように [=Verifier=] へ運ばれるかは
           [=Use Case Specification=] が定義する。
@@ -843,8 +853,8 @@
         <p>
           <strong>canonical form にない名前。</strong>
           [=Verifier=] は、DNS が返した名前が canonical
-          form にないとき、たとえば SVCB record の TargetName が大文字や末尾の
-          点を含むとき、まずそれを canonical form にした上で受け入れなければ
+          form にないとき、たとえば [=Issuer Pinning Record=] の中の
+          [=Core Profile Issuer=] の名前が大文字や末尾の点を含むとき、まずそれを canonical form にした上で受け入れなければ
           ならない (MUST)。そうした名前における大文字小文字の違いや末尾の点は、
           失敗ではない。[=Verifier=] は、文書の中の canonical form にない値も、
           同じようにして受け入れてもよい (MAY)。いずれの場合も、canonical form
@@ -940,7 +950,8 @@
         </p>
         <p>
           <strong>DNS のレコード。</strong>
-          本文書に従う OPKEY の record set は [=Key Identifiers=] だけを保持する。
+          本文書に従う [=Issuer Key Record=] と [=Originator Key Record=] は
+          [=Key Identifiers=] だけを保持する。
           レコードが [=Verifier=] にとって使える (usable) のは、その field values
           が [[OPF-DNS]] の受け入れるものであり、かつ [=Verifier=] がその
           Matching Type をサポートする場合に限られる。受け入れられる値は
@@ -1347,7 +1358,10 @@
         <p>
           <strong>Root Core Profile がどこから来るか。</strong>
           [=Verifier=] は、自らが受け入れる [=Root Core Profiles=] を保持し、それ
-          以外を受け入れない (<a href="#verifier-prerequisites"></a>)。それら
+          以外を受け入れない (<a href="#verifier-prerequisites"></a>)。したがって
+          [=Originator Profile Bundle=] が運ぶ [=Root Core Profile=] は、[=Verifier=] が
+          保持するものと同じであってもなくても、用いない文書である
+          (<a href="#originator-profile-bundle"></a>)。それら
           は検証ソフトウェアとともに届く。本文書は、プロトコル
           を通じて [=Root Core Profile=] を得る手段を定義しないし、ある issuer から
           その parent issuer を指す DNS のレコードも無い。したがって chain
@@ -1384,8 +1398,10 @@
           発行する [=Core Profile=] の [=Originator Key Record=] を公開する者は無い。
           [=Verifier=] はその不在を revoke と読み、そのような [=Core Profile=] は
           どれも使えない。代わりにそれらについて検査を免除すれば、revoke できなく
-          なる。そのような [=Core Profiles=] は必ず存在する。chain の最上段の
-          issuer の [=Core Profile=] は、[=Root Issuer=] からしか来ないからである。
+          なる。このことは、そのような [=Core Profile=] が <a href="#procedure"></a> の
+          段取り 6 で検査される場面、たとえばそれが対象とする issuer が [=Originator=] として
+          [=Content=] に署名する場面で成り立ち、[=Accreditation Chain=] の段ではそのレコードは
+          参照されない (<a href="#chain-verification"></a>)。
         </div>
         <p>
           <strong>誰が accredit するか、accredit が与えないもの。</strong>
@@ -1505,7 +1521,8 @@
                 [=Core Profiles=] の [=Core Profile Issuer=] と上記の各
                 [=Profile Annotation Issuers=] の完全な [=Accreditation Chain=]
                 （各 chain の途中にあるすべての issuer の [=Core Profile=] を
-                含む）。</li>
+                含む。ただしその chain が終わる [=Root Core Profile=] は、[=Verifier=] が
+                既に持つ (<a href="#verifier-prerequisites"></a>)）。</li>
             </ul>
           </li>
         </ul>
@@ -1634,19 +1651,19 @@
           この枠組みが DNS で用いる名前はすべて <code>_op</code> の label の
           下に置かれ、<code>_op</code> のすぐ下の label が、ある場合には、
           その名前が枠組みのどの部分に関わるかを述べる。名前は次のとおりであり、本文書はこれ以外を定義
-          しない。
+          しない。RR 型の列は、各名前の record set の型を [[OPF-DNS]] の値で示す。
         </p>
         <table class="simple">
           <thead>
             <tr>
-              <th>名前</th><th>公開する者</th><th>レコード</th><th>意味</th>
+              <th>名前</th><th>公開する者</th><th>RR 型</th><th>意味</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><code>_issuer-key._op.&lt;issuer&gt;</code></td>
               <td>いずれの issuer も (<a href="#issuer-identity"></a>)</td>
-              <td>OPKEY [[OPF-DNS]]</td>
+              <td>TLSA</td>
               <td>当該 issuer の [=Issuer Key Record=]
                 (<a href="#issuer-key-record"></a>)</td>
             </tr>
@@ -1655,7 +1672,7 @@
               <td>[=Core Profile Issuer=]。自らが発行する [=Core Profiles=]
                 については [=Root Issuer=] を含む
                 (<a href="#root-core-profile-and-accreditation-chain"></a>)</td>
-              <td>OPKEY [[OPF-DNS]]</td>
+              <td>TLSA</td>
               <td>[=Originator Key Record=]。存在することは、この名前を保持する
                 [=Core Profile=] が revoke されていないことを意味する
                 (<a href="#originator-key-records"></a>)</td>
@@ -1673,8 +1690,8 @@
             <tr>
               <td><code>_op.&lt;originator&gt;</code></td>
               <td>[=Originator=]</td>
-              <td>SVCB [[RFC9460]]</td>
-              <td>この [=Originator=] に対してどの
+              <td>TXT</td>
+              <td>[=Issuer Pinning Record=]。この [=Originator=] に対してどの
                 [=Core Profile Issuers=] が発行してよいか、あるいはどの issuer
                 も持たないこと
                 (<a href="#originator-records"></a>)</td>
@@ -1683,7 +1700,7 @@
               <td><code>&lt;host&gt;._site._op.&lt;originator&gt;</code></td>
               <td>[=Originator=]</td>
               <td>TXT</td>
-              <td><code>v=op1</code> と読める TXT レコードが、当該 host が
+              <td>[=Permitted Host Record=]。<code>v=op1</code> と読めるレコードが、当該 host が
                 この [=Originator=] の [=Originator Profile=] を提示することを許す
                 (<a href="#originator-records"></a>)</td>
             </tr>
@@ -1709,6 +1726,14 @@
           <code>_op.&lt;name&gt;</code> またはその配下のいずれかの名前である
           CNAME、DNAME、wildcard のレコードを公開してはならない (MUST NOT)。
           ここで <code>&lt;name&gt;</code> は自らの名前である。
+          [=Originator=] は、[[OPF-DNS]] が [=Permitted Host Record=] について
+          定める形の TXT レコードと、[=Issuer Pinning Record=] の版のタグで始まる
+          TXT レコード（[[OPF-DNS]]）を、自らの zone の、アンダースコアで始まる
+          ラベルを 1 つも持たない名前に、wildcard を含めて、公開してはならない
+          (MUST NOT)。host を許すのは、その host の [=Permitted Host Record=]
+          の名前にある、その host 自身のレコードだけであり
+          (<a href="#originator-records"></a>)、[=Originator=] を pin するのは
+          <code>_op.&lt;originator&gt;</code> にあるレコードだけである。
         </p>
         <div class="note" title="別名や wildcard がもたらすもの">
           <p>
@@ -1763,7 +1788,9 @@
           <span class="dns-state">Secure</span> なものは同じに読まれる。
           [=Originator=] の zone の他の場所にある wildcard や DNAME、たとえば
           その apex にあるものは、<code>_op.&lt;name&gt;</code> とその配下に
-          ついての、本節の別名と wildcard の禁止の外である。wildcard は、
+          ついての、本節の別名と wildcard の禁止の外である。ただし
+          上で名指した 2 種の TXT レコードは、本節がそうした名前でも
+          禁じている。wildcard は、
           <code>_op.&lt;originator&gt;</code> という名前がひとたび存在すれば
           そこには及ばず、その名前またはその配下に何らかのレコードを公開する
           [=Originator=] は、その名前を作り出している。
@@ -1771,13 +1798,16 @@
         <p>
           <strong><code>_op.&lt;originator&gt;</code> が存在する前の apex の wildcard。</strong>
           [=Originator=] が <code>_op.&lt;originator&gt;</code> を作り出すまでは、
-          apex にある <code>v=op1</code> と読める wildcard の TXT レコードは、
-          すべての [=Permitted Host Record=] の名前で合成され、すべての host
-          を許す。これは、本節が禁じる <code>_site._op</code> の下の wildcard
-          がするのと同じことであり、[=Verifier=] は両者を区別しない
-          (<a href="#dnssec-and-resolution-outcomes"></a>)。他の内容を持つ
-          wildcard の TXT レコード、たとえば SPF のレコードは、何も許さない
-          (<a href="#originator-records"></a>)。
+          apex にある wildcard の TXT レコードはその配下のすべての名前で合成され、
+          [=Verifier=] は合成された応答を区別しない
+          (<a href="#dnssec-and-resolution-outcomes"></a>)。他のプロトコルのレコード、
+          たとえば SPF のレコードは [=Permitted Host Record=] ではなく何も許さず
+          (<a href="#originator-records"></a>)、[=Issuer Pinning Record=] でもない
+          ([[OPF-DNS]])。どちらかの形のものは上で禁じている。
+          host を許す [=Originator=] は、その host の [=Permitted Host Record=] を
+          <code>&lt;host&gt;._site._op.&lt;originator&gt;</code> に公開する。
+          それにより <code>_op.&lt;originator&gt;</code> が作られ、apex の
+          wildcard はその配下のどの名前にも届かなくなる。
         </p>
         <p>
           <strong>Originator の zone の apex にある DNAME。</strong>
@@ -1792,11 +1822,13 @@
           無い場合と同じである。
         </p>
         <p>
-          <strong>OPKEY の仕様が定義するものと、本文書が定義するもの。</strong>
-          OPKEY のレコード型、その移行期の公開、および <code>_op</code> という
-          アンダースコア付きの名前の登録は [[OPF-DNS]] が定義する。本節の表の
-          各名前の意味と、そこで見つかったレコードを [=Verifier=] がどう扱うかは
-          本文書が定義する。
+          <strong>[[OPF-DNS]] が定義するものと、本文書が定義するもの。</strong>
+          各レコードが DNS の上でどう表されるか、すなわち TLSA レコードの欄と
+          その値、TXT レコードの文法とその文字列の読み、および <code>_op</code>
+          というアンダースコア付きの名前の登録は [[OPF-DNS]] が定める。本節の表の
+          名前と RR 型は [[OPF-DNS]] のものと同じであり、本文書の他の節はそれを
+          言い直さない。表の各名前の意味と、そこで見つかったレコードを
+          [=Verifier=] がどう扱うかは本文書が定義する。
         </p>
       </section>
 
@@ -1807,10 +1839,11 @@
           [=issuer=]、すなわち [=Core Profile Issuer=]、[=Profile Annotation
           Issuer=]、[=Accreditation Body=]、[=Root Issuer=]
           (<a href="#issuer-identity"></a>) は、自らの [=Issuer Key Record=]
-          を <code>_issuer-key._op.&lt;issuer&gt;</code> における OPKEY の record set
-          として公開しなければならない (MUST)。ここで
+          を <code>_issuer-key._op.&lt;issuer&gt;</code> に
+          公開しなければならない (MUST)。ここで
           <code>&lt;issuer&gt;</code> は当該 issuer を識別する名前である
-          (<a href="#issuer-identity"></a>)。
+          (<a href="#issuer-identity"></a>)。その形は
+          <a href="#namespace"></a> の表が示すとおりである。
         </p>
         <p>
           <strong>存在が意味すること。</strong>
@@ -1882,7 +1915,8 @@
           [=Core Profile Issuer=] は、自らが発行し、revoke していない
           [=Core Profile=] ごとに [=Originator Key Record=] を公開しなければ
           ならない (MUST)。これは、その [=Core Profile=] が保持する
-          [=Originator Key Record Name=] における OPKEY の record set であり、その
+          [=Originator Key Record Name=] に、<a href="#namespace"></a> の表が
+          示す形で公開され、その
           [=Core Profile=] にある各 [=Originator Verification Key=] の
           [=Key Identifier=] の形ごとに 1 レコードを含む
           (<a href="#key-identifier"></a>)。[=Verifier=] は、[=Core Profile=]
@@ -1924,7 +1958,9 @@
         </p>
         <p>
           <strong>Verifier の規則。</strong>
-          [=Verifier=] は、[=Core Profile=] には現れるがその
+          [=Verifier=] は、[=Core Profile=] の [=Originator Key Record=] を参照する場面、
+          すなわち <a href="#procedure"></a> の段取り 6 では（[=Accreditation Chain=] の段では
+          参照しない。<a href="#chain-verification"></a>）、[=Core Profile=] には現れるがその
           [=Originator Key Record=] には現れない鍵を受け入れてはならない (MUST NOT)。
           [=Verifier=] は、[=Originator Key Record=] には現れるが [=Core Profile=]
           には現れない鍵も、受け入れてはならない (MUST NOT)。[=Verifier=] が
@@ -2034,15 +2070,12 @@
         </div>
         <p>
           <strong>レコードの形。</strong>
-          この record set は、一つの character-string から成る TXT レコードを
-          一つ持つ。[=Profile Annotation Issuer=] はそれを
-          <code>v=op1; revoked=&lt;time&gt;</code> の形にしなければならない
-          (MUST)。ここで <code>op1</code> はここで定義される内容の版であり、
-          <code>&lt;time&gt;</code> は当該 annotation が revoke された時刻で
-          あって、Internet date and time [[RFC3339]] として書かれる。
+          [=Profile Annotation Issuer=] はこのレコードを、[[OPF-DNS]] が
+          Revocation Record について定める形にしなければならない (MUST)。その形は、
+          内容の版と、当該 annotation が revoke された時刻を運ぶ。
           本文書は署名時点での判定を定義せず (<a href="#outcome"></a>)、
-          <a href="#procedure"></a> のどこもこの値を読まない。他のフィールドは
-          定義されない。とくに、このレコードは revocation の理由を保持しない。
+          <a href="#procedure"></a> のどこもこの時刻を読まない。このレコードは
+          それ以外を運ばない。とくに、revocation の理由を保持しない。
         </p>
         <div class="note" title="記録される時刻と、無い理由">
           この時刻は、本文書の後の改訂が署名時点での有効性を判定できるように
@@ -2052,8 +2085,8 @@
         <p>
           <strong>Verifier の規則。</strong>
           [=Verifier=] は存在だけで判断しなければならない (MUST)。内容を
-          解釈できない record set、あるいはその版が <code>op1</code> でない
-          record set は、revocation として扱わなければならない (MUST)。こうして、
+          [[OPF-DNS]] の定めるとおりに読めない record set、あるいはその内容が
+          [[OPF-DNS]] の定める版でない record set は、revocation として扱わなければならない (MUST)。こうして、
           内容の誤りが revocation を沈黙に変えてしまうことがない。その名前にその
           ような record set が無いという <span class="dns-state">Secure</span> な証明の二つの形は、同等の
           ものとして扱う。
@@ -2064,7 +2097,7 @@
         </p>
         <div class="note" title="レコードの内容の後の版">
           この版の [=Verifier=] は、内容の後の版をすべて revocation として
-          読む。したがって内容を変える改訂は、<code>op1</code> の形のレコードを
+          読む。したがって内容を変える改訂は、今の形のレコードを
           読めるまま保たなければならなくなる。そうしなければ、すでに配備された
           [=Verifiers=] に revocation として読まれることなくレコードを変える
           ことができないからである。
@@ -2133,48 +2166,48 @@
           <strong>Issuer Pinning Record。</strong>
           一つめは [=Issuer Pinning Record=] であり、この [=Originator=] に対して発行することを許された
           [=Core Profile Issuers=] を名指す。これは
-          <code>_op.&lt;originator&gt;</code> における SVCB の record set
-          [[RFC9460]] である。[[RFC9460]] がそれに求める protocol mapping
-          document は [[OPF-DNS]] であり、各レコードが検証にとって何を
-          意味するかはここで定義する。以下で「root」とは DNS のルート
-          （<code>.</code>）である。
+          <code>_op.&lt;originator&gt;</code> に、<a href="#namespace"></a> の
+          表が示す形で公開される。そのレコードをどう書くか、その名前のどのレコードが
+          そのレコードであるかは [[OPF-DNS]] が定め、各レコードが検証にとって何を
+          意味するかはここで定義する。[=Issuer Pinning Record=] のレコードは、
+          二つの形のどちらかをとる。
         </p>
         <ul>
-          <li><code>ServiceMode</code> のレコードは、その <code>TargetName</code> において許された
-            [=Core Profile Issuer=] を一つ名指す。</li>
-          <li><code>ServiceMode</code> のレコードは、<code>TargetName</code> が root であれば、どの
-            issuer も名指さない。</li>
-          <li><code>TargetName</code> が root である <code>AliasMode</code> のレコードは、この
-            [=Originator=] が [=Originator Profile=] を持たないことを宣言する
-            （この record set の denying form）。</li>
+          <li>一つめの形のレコードは、許された [=Core Profile Issuer=] を
+            一つ名指す。</li>
+          <li>二つめの形のレコードは、この [=Originator=] が
+            [=Originator Profile=] を持たないことを宣言する。この形のレコードを
+            保持する record set が、[=Issuer Pinning Record=] の denying form
+            である。</li>
         </ul>
         <p>
-          [=Originator=] は、同じ名前において <code>ServiceMode</code> のレコードと
-          <code>AliasMode</code> のレコードを公開してはならない (MUST NOT)。
+          [=Originator=] は、同じ名前において二つの形のレコードを
+          公開してはならない (MUST NOT)。
         </p>
         <p>
           <strong>Verifier がレコードをどう読むか。</strong>
-          [=Verifier=] は <code>AliasMode</code> の <code>TargetName</code> を辿ってはならない
-          (MUST NOT)。
-          <code>TargetName</code> が root でない <code>AliasMode</code> のレコードは、denying form の
-          宣言として読まれ、検証は失敗する。
-          <code>mandatory</code> parameter ([[RFC9460]] Section 8) を持つ
-          レコードは使えない。本文書は、[=Verifier=] が認識しうる parameter を
-          一つも定義しないからである。その他の parameter は無視される。使える
-          レコードを一つも持たない <span class="dns-state">Secure</span> な <code>ServiceMode</code> の record set は
+          [=Verifier=] は <code>_op.&lt;originator&gt;</code> のレコードを
+          [[OPF-DNS]] の定めるとおりに読む。[[OPF-DNS]] が
+          [=Issuer Pinning Record=] のレコードとして読まないレコード、たとえば
+          他のプロトコルのレコード（SPF のレコードなど）は顧みられず、
+          そのレコードを一つも持たない record set は、<span class="dns-state">Secure</span>
+          な不在の証明と同じく、[=Originator=] を pin されていない状態にする。
+          二つの形のどちらでもない [=Issuer Pinning Record=] のレコードは
+          使えない。[=Issuer Pinning Record=] のレコードを持つが、その
+          どれも使えない <span class="dns-state">Secure</span> な record set は
           失敗であり、それによって [=Originator=] が pin されていない状態に
           なることはない。
         </p>
         <p>
-          <strong>Verifier が TargetName をどう比較するか。</strong>
-          [=Verifier=] は各 <code>TargetName</code> を [=Core Profile=] の issuer と
+          <strong>Verifier が名指された issuer をどう比較するか。</strong>
+          [=Verifier=] は、[=Issuer Pinning Record=] が名指す各
+          [=Core Profile Issuer=] を [=Core Profile=] の issuer と
           ドメイン名として比較しなければならず (MUST)
-          (<a href="#originator-identity"></a>)、<code>TargetName</code> を名前解決しては
-          ならない (MUST NOT)。<code>ServiceMode</code> のレコードは集合として読まれる。
-          レコードの <code>SvcPriority</code> ([[RFC9460]]) は、<code>ServiceMode</code> と <code>AliasMode</code>
-          を見分けること以外に、ここでは何の意味も持たない。[=Verifier=] は、
-          <code>SvcPriority</code> を理由にある <code>TargetName</code> を他より優先したり、
-          そのうちのどれかを無視したりしてはならない (MUST NOT)。
+          (<a href="#originator-identity"></a>)、それらの名前を名前解決しては
+          ならない (MUST NOT)。一つめの形のレコードは集合として読まれる。
+          その順序は何の意味も持たず、[=Verifier=] は、それを名指すレコードを
+          理由にある issuer を他より優先したり、そのうちのどれかを無視したり
+          してはならない (MUST NOT)。
         </p>
         <p>
           <strong>問い合わせる名前。</strong>
@@ -2197,18 +2230,20 @@
           扱わなければならない (MUST)。
         </p>
         <ul>
-          <li><span class="dns-state">Secure</span> な <code>ServiceMode</code> の応答: この [=Originator=] は pin されて
-            いる。[=Core Profile=] の issuer が <code>TargetName</code> の中に無ければ、
-            検証は失敗する。使えるレコードを一つも持たない record set は
-            どの issuer も名指さず、検証は失敗する。<code>TargetName</code> が root
-            (<code>.</code>) だけの record set はその一つである。</li>
-          <li><code>TargetName</code> が何であれ、<span class="dns-state">Secure</span> な <code>AliasMode</code> の応答: 検証は
+          <li>一つめの形のレコードを保持し、二つめの形のレコードを保持しない
+            <span class="dns-state">Secure</span> な応答: この [=Originator=] は pin されて
+            いる。[=Core Profile=] の issuer がそれらの名指す issuer の中に無ければ、
+            検証は失敗する。使えるレコードを一つも持たない [=Issuer Pinning
+            Record=] の record set はどの issuer も名指さず、検証は失敗する。</li>
+          <li>denying form の <span class="dns-state">Secure</span> な応答: 検証は
             失敗する。
-            record set が、二つのモードについての [=Originator=] への要求に反して
-            <code>ServiceMode</code> のレコードも保持して
+            record set が、二つの形についての [=Originator=] への要求に反して
+            一つめの形のレコードも保持して
             いる場合も同じである。[=Verifier=] は、そのような record set を
-            <code>ServiceMode</code> の応答として読んではならない (MUST NOT)。</li>
-          <li><span class="dns-state">Secure</span> な不在の証明、または <span class="dns-state">Insecure</span> な応答: この
+            許された issuer を名指すものとして読んではならない (MUST NOT)。</li>
+          <li><span class="dns-state">Secure</span> な不在の証明、
+            [=Issuer Pinning Record=] のレコードを一つも持たない
+            <span class="dns-state">Secure</span> な record set、または <span class="dns-state">Insecure</span> な応答: この
             [=Originator=] は pin されていない。検証は続き、その結果には
             pin されていなかったことが記録される
             (<a href="#outcome"></a>)。別名を経て到達した応答は、この場合
@@ -2223,11 +2258,11 @@
         <p>
           <strong>Permitted Host Record。</strong>
           二つめは [=Permitted Host Record=] であり、
-          <code>&lt;host&gt;._site._op.&lt;originator&gt;</code> における TXT
-          の record set である。それが <span class="dns-state">Secure</span> に存在することは、当該 host が
+          <code>&lt;host&gt;._site._op.&lt;originator&gt;</code> に
+          <a href="#namespace"></a> の表が示す形で公開される。それが
+          <span class="dns-state">Secure</span> に存在することは、当該 host が
           この [=Originator=] の [=Originator Profile=] を提示することを許す。
-          この record set は、一つの character-string から成る TXT
-          レコードを一つ持つ。許可は host ごとに与えられる。複数の host を許す
+          許可は host ごとに与えられる。複数の host を許す
           [=Originator=] は、互いのサブドメインである host も含め、host ごとに
           レコードを公開する。そのレコードの名前が DNS の許す長さを超えることに
           なる host は、レコードによって許すことはできない。
@@ -2245,24 +2280,25 @@
           <strong>Originator への要求。</strong>
           host は名前の中に小文字で、A-label として、末尾のドットを付けずに
           書かれなければならない (MUST)（<a href="#originator-identity"></a>
-          の canonical form）。[=Originator=] はレコードを
-          <code>v=op1</code> の形にしなければならない (MUST)。すなわち、ここで
-          定義される内容の版だけであって、それ以上は何も無い。このレコードが
+          の canonical form）。[=Originator=] はレコードを、[[OPF-DNS]] が
+          Permitted Host Record について定める形にしなければならない (MUST)。
+          すなわち、内容の版だけであって、それ以上は何も無い。このレコードが
           述べることはすべて、それがそこに在ることによって述べられているからで
           ある。
           <a href="#namespace"></a> が求めるとおり、[=Originator=] は
-          <code>_site._op</code> の下に wildcard のレコードを公開しない。
-          wildcard はすべての host を一度に許してしまう。
+          <code>_site._op</code> の下に wildcard のレコードを公開せず、
+          アンダースコアで始まるラベルを持たない名前（apex の wildcard を含む）に
+          この形のレコードを公開しない。どちらもすべての host を一度に許してしまう。
         </p>
         <p>
           <strong>Verifier の規則。</strong>
           [=Verifier=] は、提示された host そのものから組み立てた名前を問い
           合わせなければならず (MUST)、それ以外の名前は問い合わせない。
-          [=Verifier=] は、record set が <code>v=op1</code> という
-          一つの character-string から成る TXT レコードを持つ場合に限り、
+          [=Verifier=] は、record set が、[[OPF-DNS]] の読みで Permitted Host
+          Record となるレコードを持つ場合に限り、
           その host を許されたものとして扱わなければならない (MUST)。そのような
-          レコードを持たない record set、たとえば zone の他の場所にある
-          wildcard から合成されたものは、不在として読まれる。
+          レコードを持たない record set、たとえば他のプロトコルのレコード
+          （SPF のレコードなど）だけを持つものは、不在として読まれる。
           [=Verifier=] は、[=Use Case Specification=] が検査せよと言う host
           についてのみ、このレコードを参照する（<a href="#procedure"></a> の
           段取り 3）。<span class="dns-state">Secure</span> な不在の証明、<span class="dns-state">Insecure</span> な応答、および
@@ -2539,23 +2575,6 @@
         </p>
       </section>
 
-      <section id="transitional-publication">
-        <h3>移行期の公開</h3>
-        <p>
-          <strong>OPKEY の type value が割り当てられるまで。</strong>
-          OPKEY レコードに type value が割り当てられるまで、そのレコードを
-          OPKEY として公開することはできない。その期間について [[OPF-DNS]] は
-          移行期の形式を定義しており、本文書の [=Issuer Key Records=] と
-          [=Originator Key Records=] はその形式で公開される。割り当ての後も一つの
-          名前に両方の形式を保つ [=issuer=] は、[[OPF-DNS]] が求めるとおり、
-          両者を同一に保つ。[=Verifier=] は
-          [[OPF-DNS]] の fallback の規則を実装しなければならない (MUST)。
-          その期間には他に見つかるものが無いからである。
-          移行の間、本文書の他の部分は何も変わらない。名前、各名前における
-          存在と不在の意味、および <a href="#verification"></a> の手続きは、
-          割り当ての前後で同じである。
-        </p>
-      </section>
     </section>
 
     <section id="verification">
@@ -2594,9 +2613,7 @@
             </li>
           <li>[=Originator Profile Bundle=] の文書と、[=Content
             Attestation=] に当たる文書を解析し、その署名を検証する能力。
-            <a href="#namespace"></a> のレコード型を取得できる DNS クライアント。
-            <a href="#transitional-publication"></a> の移行期の形式が適用される
-            間はそれも含む。</li>
+            <a href="#namespace"></a> のレコード型を取得できる DNS クライアント。</li>
         </ul>
         <p>
           <strong>あらかじめ持つ文書。</strong>
@@ -2732,8 +2749,10 @@
           文書をすべて、運ばれる順序で数える。[=Originator Profile Bundle=] が同じオクテット列
           として複数回運ぶ文書は、どの上限に対しても 1 つと数え、一度だけ
           処理する。上限 3 の内側に
-          ある [=Originator=] についての [=Issuer Accreditation=] は、
-          [=Accreditation Chain=] の段としても用いてよく、上限 4 には
+          ある [=Originator=] についての [=Issuer Accreditation=] は
+          [=Accreditation Chain=] の段としても用いてよく、[=Verifier=] が保持するものと
+          同じオクテット列である [=Root Core Profile=] は用いられない
+          (<a href="#root-core-profile-and-accreditation-chain"></a>)。どちらも上限 4 には
           数えない。
         </p>
         <p>
@@ -2950,6 +2969,14 @@
               [=Originator Verification Key=] を [=Core Profile=] から選び、
               その鍵で [=Content Attestation=] の署名を検証する。これに問い合わせは
               要らない (<a href="#ordering-and-parallelism"></a>)。
+            </p>
+            <p>
+              <strong>期間。</strong>あわせて、判断の時点（<a href="#outcome"></a>）に
+              おいて [=Content Attestation=] が署名の有効期間の内側にあることを検査する。
+              これにも問い合わせは要らない。[=Use Case Specification=] が
+              [=Content Attestation=] の代わりに置くもの (<a href="#use-case-interface"></a>、
+              第 7 項) が署名の有効期間を持たないときは、その仕様が、この検査に代えて
+              何を検査するかを述べる。
             </p>
             <p>
               <strong>鍵が現行であること。</strong>その上で、
@@ -3527,8 +3554,8 @@
         <a href="#dns-layer"></a> と <a href="#verification"></a> に書かれて
         おり、本節はそれらの要求がなぜそこにあるのか、そして何を覆っていない
         のかを述べる。配送と identity の結びつけから導かれる考慮事項は
-        [=Use Case Specifications=] にあり、OPKEY レコードそのもの、その
-        大きさ、その移行期の形式に固有のものは [[OPF-DNS]] にある
+        [=Use Case Specifications=] にあり、レコードが DNS の上でどう表されるか
+        と応答の大きさに固有のものは [[OPF-DNS]] にある
         (<a href="#security-elsewhere"></a>)。
       </p>
 
@@ -4071,8 +4098,9 @@
                 結論を他の当事者から受け取った当事者が何に依拠してよいか。</li>
             </ul>
           </li>
-          <li>[[OPF-DNS]] において: OPKEY の応答の大きさ、レコードの移行期の
-            形式と、その代用が恒久化する危険、および DNSSEC の不在証明を通じた
+          <li>[[OPF-DNS]] において: [=Issuer Key Records=] と
+            [=Originator Key Records=] を運ぶ応答の大きさ、それらに既存の
+            レコード型を使うこと、および DNSSEC の不在証明を通じた
             issuer の [=Originator Key Records=] の列挙。</li>
           <li>この枠組みの運用文書とガバナンス文書において:
             <ul>
@@ -4211,45 +4239,10 @@
     <section id="registrations" class="informative">
       <h2>IANA Considerations</h2>
       <p>
-        本文書は自らの登録を何も要請しない。本文書が依存するレコード型と
-        アンダースコア付きの名前は、表のとおり [[OPF-DNS]] が要請する。文書の
+        本文書は自らの登録を何も要請せず、本文書が依存する登録は [[OPF-DNS]]
+        が要請する。文書の
         配送の形が独自の登録（メッセージのパートのメディア型など）を要する
         [=Use Case Specification=] は、その登録を自身で要請する。
-      </p>
-      <table class="simple">
-        <thead>
-          <tr>
-            <th>登録の対象</th><th>レジストリ</th><th>要請する文書</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>OPKEY のレコード型。[=Issuer Key Record=]
-              (<a href="#issuer-key-record"></a>) と [=Originator Key Record=]
-              (<a href="#originator-key-records"></a>) がこれで公開される</td>
-            <td>Resource Record (RR) TYPEs, in the Domain Name System (DNS)
-              Parameters registry</td>
-            <td>[[OPF-DNS]]</td>
-          </tr>
-          <tr>
-            <td>アンダースコア付きの名前 <code>_op</code>。
-              <a href="#namespace"></a> のすべての名前がこの下に置かれる。
-              OPKEY、SVCB、TXT の各レコード型について</td>
-            <td>Underscored and Globally Scoped DNS Node Names
-              [[?RFC8552]]</td>
-            <td>[[OPF-DNS]]</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>
-        label <code>_issuer-key</code>、<code>_originator-key</code>、<code>_revocation</code>、
-        <code>_site</code> は <code>_op</code> の下に現れるが、登録されない。
-        上に挙げたレジストリが保持するのは globally scoped な名前であり、その
-        下に何が置かれるかは、その名前空間を定義する文書が定義する
-        (<a href="#namespace"></a>)。本文書は
-        <a href="#originator-records"></a> の SVCB の record set について
-        service parameter を定義しないので、それらのパラメータのレジストリに
-        何の項目も求めない。
       </p>
     </section>
 
@@ -4314,7 +4307,7 @@
         </p>
         <pre class="example" title="news-publisher.example">
 ; optional: this Originator names one permitted Core Profile Issuer
-_op.news-publisher.example.   3600  IN  SVCB  1 cp-issuer.example.
+_op.news-publisher.example.   3600  IN  TXT  "v=oppin1; issuer=cp-issuer.example"
 </pre>
         <p>
           この例に [=Permitted Host Record=] は現れない。コンテンツは [=Identity=]
@@ -4331,21 +4324,17 @@ _op.news-publisher.example.   3600  IN  SVCB  1 cp-issuer.example.
         <p>
           この zone は、当該 issuer の [=Issuer Key Record=] と、それとは別の
           名前でこの [=Originator=] の [=Core Profile=] の
-          [=Originator Key Record=] を保持する。OPKEY
-          レコードのフィールド、およびその中で [=Key Identifier=] が保持される
-          形式は [[OPF-DNS]] が定義する。TLSA の record set は
-          <a href="#transitional-publication"></a> の移行期の形式であり、
-          type value が割り当てられるまでの間だけ公開される。
+          [=Originator Key Record=] を保持する。これらの
+          レコードの欄、およびその中で [=Key Identifier=] が保持される
+          形式は [[OPF-DNS]] が定める。
         </p>
         <pre class="example" title="cp-issuer.example">
 ; the Issuer Key Record: the key with which this issuer signs
-_issuer-key._op.cp-issuer.example.   3600  IN  OPKEY  3 1 1 ( c9d1...cip-key-spki-sha256...02 )
-_issuer-key._op.cp-issuer.example.   3600  IN  TLSA   3 1 1 ( c9d1...cip-key-spki-sha256...02 )   ; transitional
+_issuer-key._op.cp-issuer.example.   3600  IN  TLSA  3 1 1 ( c9d1...cip-key-spki-sha256...02 )
 
 ; the Originator Key Record of the Core Profile of news-publisher.example, one record per current key
 ; (the leftmost label, a UUID, is the record label)
-7f3e1c2a-9b4d-4e8f-a1c5-2d6b8e0f4a91._originator-key._op.cp-issuer.example.   3600  IN  OPKEY  3 1 1 ( 1f3a...key1-spki-sha256...9c )
-7f3e1c2a-9b4d-4e8f-a1c5-2d6b8e0f4a91._originator-key._op.cp-issuer.example.   3600  IN  TLSA   3 1 1 ( 1f3a...key1-spki-sha256...9c )   ; transitional
+7f3e1c2a-9b4d-4e8f-a1c5-2d6b8e0f4a91._originator-key._op.cp-issuer.example.   3600  IN  TLSA  3 1 1 ( 1f3a...key1-spki-sha256...9c )
 </pre>
         <p>
           [=record label=] <code>7f3e1c2a-9b4d-4e8f-a1c5-2d6b8e0f4a91</code> は
@@ -4371,15 +4360,15 @@ _issuer-key._op.cp-issuer.example.   3600  IN  TLSA   3 1 1 ( c9d1...cip-key-spk
         </p>
         <pre class="example" title="press-assoc.example and factcheck.example">
 ; press-assoc.example: nothing revoked, so no record below _revocation
-_issuer-key._op.press-assoc.example.   3600  IN  OPKEY  3 1 1 ( 55ae...pa1-key-spki-sha256...71 )
+_issuer-key._op.press-assoc.example.   3600  IN  TLSA  3 1 1 ( 55ae...pa1-key-spki-sha256...71 )
 
 ; factcheck.example: one annotation revoked before its expiry (record label 3a9f6d1e-...-e6d7)
-_issuer-key._op.factcheck.example.     3600  IN  OPKEY  3 1 1 ( 8c40...pa2-key-spki-sha256...d3 )
+_issuer-key._op.factcheck.example.     3600  IN  TLSA  3 1 1 ( 8c40...pa2-key-spki-sha256...d3 )
 3a9f6d1e-5c2b-4a7e-9e0d-b4f1c8a2e6d7._revocation._op.factcheck.example.   600  IN  TXT  "v=op1; revoked=2026-11-15T09:30:00Z"
 </pre>
         <p>
-          このレコードの内容は <a href="#revocation-records"></a> が定義する
-          形式である。すなわち版と revocation の時刻である。[=Verifier=] は
+          このレコードの内容は、[[OPF-DNS]] が定め
+          <a href="#revocation-records"></a> が求める形式である。すなわち版と revocation の時刻である。[=Verifier=] は
           record set の存在だけで判断するので、上の値は手続きの何も変えない。
           それがそこにあるのは、zone を読む運用者のためであり、その時刻を
           必要としうる後の用途のためである。
@@ -4482,8 +4471,8 @@ _issuer-key._op.factcheck.example.     3600  IN  OPKEY  3 1 1 ( 8c40...pa2-key-s
             </tr>
             <tr>
               <td>4 [=Issuer Pinning Record=] を参照する</td>
-              <td><code>_op.news-publisher.example</code> SVCB</td>
-              <td><code>ServiceMode</code> の <span class="dns-state">Secure</span> な応答であり、その <code>TargetName</code>
+              <td><code>_op.news-publisher.example</code> TXT</td>
+              <td><span class="dns-state">Secure</span> な応答であり、その一つのレコードが名指す
                 <code>cp-issuer.example</code> は [=Core Profile=] の
                 issuer である。この [=Originator=] は pin されている。
                 <span class="dns-state">Secure</span> な不在の証明、または <span class="dns-state">Insecure</span> な応答であれば pin されて
@@ -4492,7 +4481,7 @@ _issuer-key._op.factcheck.example.     3600  IN  OPKEY  3 1 1 ( 8c40...pa2-key-s
             </tr>
             <tr>
               <td>5 [=Core Profile=] を検査する</td>
-              <td><code>_issuer-key._op.cp-issuer.example</code> OPKEY</td>
+              <td><code>_issuer-key._op.cp-issuer.example</code> TLSA</td>
               <td>署名は、当該 issuer 自身の [=Core Profile=] が保持する鍵で
                 検証され、[=Core Profile=] は署名の有効期間の内側にあり、その鍵の
                 [=Key Identifier=] <code>c9d1&hellip;02</code> は
@@ -4501,7 +4490,7 @@ _issuer-key._op.factcheck.example.     3600  IN  OPKEY  3 1 1 ( 8c40...pa2-key-s
             <tr>
               <td>6 [=Originator Key Record=] を検査する</td>
               <td><code>7f3e1c2a-&hellip;-4a91._originator-key._op.cp-issuer.example</code>
-                OPKEY</td>
+                TLSA</td>
               <td>この名前は当該 issuer の Originator Key Record node の配下にあり、
                 record set は存在して
                 <code>1f3a&hellip;9c</code> を保持している。その
@@ -4513,14 +4502,15 @@ _issuer-key._op.factcheck.example.     3600  IN  OPKEY  3 1 1 ( 8c40...pa2-key-s
               <td>無し</td>
               <td>attestation が名指す [=Key Identifier=]
                 <code>1f3a&hellip;9c</code> の [=Core Profile=] の鍵で署名が
-                検証され、その [=Key Identifier=] は [=Originator Key Record=] に
+                検証され、attestation は署名の有効期間の内側にあり、その
+                [=Key Identifier=] は [=Originator Key Record=] に
                 ある</td>
             </tr>
             <tr>
               <td>8 各 [=Profile Annotation=] を検査する</td>
-              <td><code>_issuer-key._op.press-assoc.example</code> OPKEY と
+              <td><code>_issuer-key._op.press-assoc.example</code> TLSA と
                 <code>b2c4e8a0-&hellip;-0a94._revocation._op.press-assoc.example</code>
-                TXT。<code>_issuer-key._op.factcheck.example</code> OPKEY と
+                TXT。<code>_issuer-key._op.factcheck.example</code> TLSA と
                 <code>3a9f6d1e-&hellip;-e6d7._revocation._op.factcheck.example</code>
                 TXT</td>
               <td>どちらの annotation も [=Core Profile=] の保持する [=Identity=]
