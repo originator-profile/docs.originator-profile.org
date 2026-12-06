@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <title>Originator Profile Framework &mdash; Architectural Overview v0.2 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Architectural Overview v0.3 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/ja/aov/",
         shortName: "op-aov",
-        publishDate: "2026-10-27",
+        publishDate: "2026-12-06",
         github: "https://github.com/originator-profile/doc-opf-architectural-overview",
         lang: "ja",
 
@@ -77,10 +77,10 @@
             publisher: "Originator Profile Collaborative Innovation Partnership"
           },
           "OPF-DNS": {
-            title: "Using Secure DNS for Originator Profile",
+            title: "DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles",
             href: "https://datatracker.ietf.org/doc/draft-shigeya-dns-opkey/",
             authors: ["Shigeya Suzuki"],
-            date: "2026-10-23",
+            date: "2026-12-06",
             status: "Individual Internet-Draft, work in progress"
           },
           "RFC9919": {
@@ -358,9 +358,12 @@
         </li>
       </ul>
       <p>
-        Core Specification が用いる DNS resource record type は、枠組みから
-        独立して登録し配備できるように、Internet-Draft
-        draft-shigeya-dns-opkey [[OPF-DNS]] で定義する。
+        枠組みの DNS レコードが DNS の上でどう表されるかは、Internet-Draft
+        draft-shigeya-dns-opkey [[OPF-DNS]] が定める。Core Specification は、
+        レコードの名前と、それぞれの名前に置かれるものを、<code>_op</code> の
+        名前空間の節の 1 つの表にまとめている。本書はレコードを
+        [=Issuer Key Record=] や [=Issuer Pinning Record=] のような役割で指し、
+        その表し方は述べ直さない。
       </p>
 
       <p>
@@ -2727,13 +2730,12 @@
         <p>
           DNS が運ぶのは、原則として、鍵そのものではなく鍵の
           [=Key Identifiers=] であり、これにより鍵のアルゴリズムにかかわらず
-          レコードは小さく保たれる。鍵を運ぶこの record type は、digest の
-          代わりに public key 全体を運ぶ形（Matching Type 0）も許している。
+          レコードは小さく保たれる。鍵のレコードの DNS の上での表し方は、digest の
+          代わりに public key 全体を運ぶ形も許している。
           [=Originator Profile Framework=] はその形を使わない。issuer はそのような
           レコードを公開せず、[=Verifier=] は出会ったものを無視する。鍵そのものは常に
-          [=Core Profile=] から得る。この record type は、枠組みから独立して IANA に
-          登録され DNS ソフトウェアが対応できるよう、Internet-Draft
-          draft-shigeya-dns-opkey で定義する。
+          [=Core Profile=] から得る。これらのレコードの DNS の上での表し方は
+          [[OPF-DNS]] が定める。
         </p>
         <p>
           枠組みは次の道を採らない。この段落はその理由を記録する。
