@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Originator Profile Framework &mdash; Architectural Overview v0.2 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Architectural Overview v0.3 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/aov/",
         shortName: "op-aov",
-        publishDate: "2026-10-27",
+        publishDate: "2026-12-06",
         github: "https://github.com/originator-profile/doc-opf-architectural-overview",
 
         editors: [ {
@@ -76,10 +76,10 @@
             publisher: "Originator Profile Collaborative Innovation Partnership"
           },
           "OPF-DNS": {
-            title: "Using Secure DNS for Originator Profile",
+            title: "DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles",
             href: "https://datatracker.ietf.org/doc/draft-shigeya-dns-opkey/",
             authors: ["Shigeya Suzuki"],
-            date: "2026-10-23",
+            date: "2026-12-06",
             status: "Individual Internet-Draft, work in progress"
           },
           "RFC9919": {
@@ -347,10 +347,13 @@
         </li>
       </ul>
       <p>
-        The DNS resource record type used by the Core Specification is
-        defined in the Internet-Draft draft-shigeya-dns-opkey [[OPF-DNS]],
-        so that it can be registered and deployed independently of the
-        framework.
+        How the framework's DNS records are represented in the DNS is
+        specified by the Internet-Draft draft-shigeya-dns-opkey [[OPF-DNS]];
+        the Core Specification gathers the names of the records and what is
+        published at each in one table, in its section on the
+        <code>_op</code> name space. This overview refers to the records by
+        their roles, such as the [=Issuer Key Record=] and the [=Issuer
+        Pinning Record=], and does not restate how they are represented.
       </p>
 
       <p>
@@ -2897,16 +2900,13 @@
           The DNS carries, as
           a rule, the [=Key Identifiers=] of the keys rather than the keys
           themselves, which keeps the records small regardless of the key
-          algorithm. The record type that carries the keys also admits a
-          form that carries the full public key instead of its digest
-          (Matching Type 0); the [=Originator Profile Framework=] does not
+          algorithm. The representation of the key records in the DNS also
+          admits a form that carries the full public key instead of its
+          digest; the [=Originator Profile Framework=] does not
           use that form: an issuer does not publish such a record, and a
           [=Verifier=] ignores any that it meets. The key itself is always
-          obtained from the [=Core Profile=]. The record type is
-          defined in the Internet-Draft draft-shigeya-dns-opkey so that it
-          can be registered with
-          IANA and supported by DNS software independently of the
-          framework.
+          obtained from the [=Core Profile=]. How these records are
+          represented in the DNS is specified by [[OPF-DNS]].
         </p>
         <p>
           The framework does not take the following path; this paragraph
