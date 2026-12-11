@@ -88,11 +88,11 @@ _このセクションは非規範的です。_
 - OpsVerifyFailed
 - 検証済み OPS
 
-CP / PA / WMP の検証プロセスの詳細は [OP VC Data Model に準拠した VC の検証](./op-vc-data-model.md#verification) に準じます。ただし、CP 検証ではあらかじめ認めた CP 発行者の検証鍵と CP 発行者の OP ID で検証を行い、OPS から検証鍵の取得は行いません。
+CP / PA / WMP の検証プロセスの詳細は [OP VC Data Model に準拠した VC の検証](./op-vc-data-model.md#verification) に準じます。ただし、CP 検証ではあらかじめ認めた CP 発行者の検証鍵と CP 発行者の OP ID で検証を行い、OPS から検証鍵の取得は行いません。PA / WMP の検証鍵は、検証を通過した CP から取得します。対象は、OPS の CP と、検証者があらかじめ保持する OPS の CP です。検証していない CP や、検証に失敗した CP からは取得しません。
 
 ```mermaid
 flowchart TD
-    Start((検証開始)) --> Input[入力:<br>* Originator Profile Set<br>* CP 発行者の検証鍵<br>* CP 発行者の OP ID]
+    Start((検証開始)) --> Input[入力:<br>* Originator Profile Set<br>* CP 発行者の検証鍵<br>* CP 発行者の OP ID<br>* 検証者があらかじめ保持する OPS]
     Input --> Decode{各 VC の復号}
     Decode -- 失敗 --> OpsInvalid[OpsInvalid の返却]
     OpsInvalid --> End((検証終了))
