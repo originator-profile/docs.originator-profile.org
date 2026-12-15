@@ -132,7 +132,7 @@ When narrowing the scope of verification by specifying a WSP to be presented (re
 
 ```mermaid
 flowchart TD
-    Start((Start of verification)) --> Input[Input:<br>* Site Profile<br>* Verification key of CP issuer<br>* OP ID of CP issuer<br>* OPS held in advance by the verifier<br>* Origin of the web page on which the Site Profile is presented]<br>* Language used to select the WSP to be presented]
+    Start((Start of verification)) --> Input[Input:<br>* Site Profile<br>* Verification key of CP issuer<br>* OP ID of CP issuer<br>* OPS held in advance by the verifier<br>* Origin of the web page on which the Site Profile is presented<br>* Language used to select the WSP to be presented]
     Input --> DecodeWsp{Decrypt WSP}
     DecodeWsp -- Failure --> SiteProfileInvalid[Return SiteProfileInvalid]
     SiteProfileInvalid --> End((Verification End))
@@ -147,7 +147,6 @@ flowchart TD
     VerifyWsp -- Failure --> SiteProfileVerifyFailed
     VerifyWsp -- Success --> VerifiedSp[Return of Verified SP]
     VerifiedSp --> End
-
 ```
 
 The verification result does not include the payloads of any WSPs or OPs that were not verified.
