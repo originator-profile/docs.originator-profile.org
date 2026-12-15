@@ -1,6 +1,6 @@
 ---
 sidebar_position: 33
-original: https://github.com/originator-profile/docs.originator-profile.org/blob/5fe8e60/docs/opb/site-profile.md
+original: https://github.com/originator-profile/docs.originator-profile.org/blob/b73b9f1/docs/opb/site-profile.md
 ---
 
 # Site Profile
@@ -113,7 +113,7 @@ Details of OPS verification process are as follows: [OPS verification](./origina
 
 ```mermaid
 flowchart TD
-    Start((Start of verification)) --> Input[Input:<br>* Site Profile<br>* Verification key of CP issuer<br>* OP ID of CP issuer<br>* Origin of the web page on which the Site Profile is presented]
+    Start((Start of verification)) --> Input[Input:<br>* Site Profile<br>* Verification key of CP issuer<br>* OP ID of CP issuer<br>* OPS held in advance by the verifier<br>* Origin of the web page on which the Site Profile is presented]
     Input --> DecodeOps{Decrypting OPS}
     DecodeOps -- Failure --> SiteProfileInvalid[Return of SiteProfileInvalid]
     SiteProfileInvalid --> End
@@ -127,3 +127,26 @@ flowchart TD
     VerifyWsp -- Success --> VerifiedSp[Return of Verified SP]
     VerifiedSp --> End
 ```
+
+When narrowing the scope of verification by specifying a WSP to be presented (referred to as "filtering by presentation target" — see [Filtering by Presentation Target](./verifier-processing-model/site-profile.mdx#presentation-target)), the verification process is carried out as follows:
+
+```mermaid
+flowchart TD
+    Start((Start of verification)) --> Input[Input:<br>* Site Profile<br>* Verification key of CP issuer<br>* OP ID of CP issuer<br>* OPS held in advance by the verifier<br>* Origin of the web page on which the Site Profile is presented]<br>* Language used to select the WSP to be presented]
+    Input --> DecodeWsp{Decrypt WSP}
+    DecodeWsp -- Failure --> SiteProfileInvalid[Return SiteProfileInvalid]
+    SiteProfileInvalid --> End((Verification End))
+    DecodeWsp -- Success --> SelectWsp[Select one WSP to present]
+    SelectWsp --> DecodeOps{Decrypt OPS}
+    DecodeOps -- Failure --> SiteProfileInvalid
+    DecodeOps -- Success --> Range[Trace from the WSP issuer to the PA/WMP issuer to determine OP to be verified]
+    Range --> VerifyOps{Verify OP within the scope}
+    VerifyOps -- Failure --> SiteProfileVerifyFailed[Return SiteProfileVerifyFailed]
+    SiteProfileVerifyFailed --> End
+    VerifyOps -- Success --> VerifyWsp{Verify the presented WSP}
+    VerifyWsp -- Failure --> SiteProfileVerifyFailed
+    VerifyWsp -- Success --> VerifiedSp[Return of Verified SP]
+    VerifiedSp --> End
+```
+
+The verification result does not include the payloads of any WSPs or OPs that were not verified.
