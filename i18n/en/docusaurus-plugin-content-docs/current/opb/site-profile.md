@@ -147,6 +147,7 @@ flowchart TD
     VerifyWsp -- Failure --> SiteProfileVerifyFailed
     VerifyWsp -- Success --> VerifiedSp[Return of Verified SP]
     VerifiedSp --> End
+
 ```
 
 The verification result does not include the payloads of any WSPs or OPs that were not verified.
