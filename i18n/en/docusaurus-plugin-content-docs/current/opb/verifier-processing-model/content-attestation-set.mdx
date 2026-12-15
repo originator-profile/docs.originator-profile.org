@@ -1,5 +1,5 @@
 ---
-original: https://github.com/originator-profile/docs.originator-profile.org/blob/799d3ff/docs/opb/verifier-processing-model/content-attestation-set.mdx
+original: https://github.com/originator-profile/docs.originator-profile.org/blob/b73b9f1/docs/opb/verifier-processing-model/content-attestation-set.mdx
 sidebar_position: 2
 ---
 
@@ -123,7 +123,26 @@ The [applicable verifications](./index.mdx#verification-scope) for a CA are as f
 
 The order of verification processing follows the [Content Attestation verification process](../ca.md#verification) and the [Originator Profile Set verification process](../originator-profile-set.md#verification).
 
-If the Document is a top-level document and the OP of the CA's issuer is obtained from the `originators` property of the [Site Profile](./site-profile.mdx), a verifier MAY use the verification outcome of the SP instead of verifying that OP again, but only if the outcome state of that SP is Verified. In that case, the verification scope of the CA's verification outcome includes the verification scope of the SP's verification outcome used.
+If the Document is a top-level document and the OP of the CA's issuer is obtained from the `originators` property of the [Site Profile](./site-profile.mdx), a verifier MAY use the verification outcome of the SP instead of verifying that OP again, but this applies only if the result state of the SP has been verified and the OP falls within the scope of that verification result. In this case, the scope of the CA’s verification result encompasses the scope of the verification result for the SP used.
+
+### Narrowing Down Based on Presentation Target {/* #presentation-target */}
+
+A verifier may narrow the scope of verification by using the CA of the CAS as the [presentation target](./index.mdx#presentation-target). The components required for this verification, drawn from the OPS within the [input scope](#input-scope), are as follows:
+
+- All elements where the issuer's OP ID matches the `credentialSubject.id` in the `core` section.
+- All elements where the issuer's OP ID—for the PAs and WMPs associated with the aforementioned elements—matches the `credentialSubject.id` in the `core` section. This process is applied transitively; the application stops when an issuer has no corresponding elements within the OPS.
+
+These required components are determined based on the OPS located within the same document. If the document is a top-level document, and the issuer of the CA (or the issuer of the PAs and WMPs associated with the required components) is not found within the OPS in the same document, the OPS pre-held by the verifier, or the verification scope of the SP's verification result, the verifier shall determine the required components by tracing from that issuer via the `originators` property of the SP. In this case, the SP whose `originators` property is read must be the same SP used in the input for the SP's verification result.
+
+The verifier must obtain the verification keys for the CA, PA, and WMP exclusively from one of the following CPs that has successfully passed verification:
+
+- A CP included in the required components.
+- A CP from the OPS pre-held by the verifier.
+- A CP included within the verification scope of the SP's verification result.
+
+However, verification keys for PAs and WMPs—which are determined via the `originators` property of an SP—must not be obtained from CPs derived from the OPS located within the same document. The `originators` property of an SP shall be treated as a set that can be verified solely using the OPS pre-held by the verifier and that specific SP. It is permissible for an OPS located within the same Document to depend on an OP that is an `originators` property of an SP, but the reverse is not permitted.
+
+### Filtering by language
 
 An OPS can contain VCs in multiple languages in its `annotations` and `media` properties ([Originator Profile Set internationalization](../originator-profile-set.md#internationalization)). If the verifier narrows down the VCs to verify by language, the verification scope of that outcome includes only some of the applicable verifications.
 
