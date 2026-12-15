@@ -1,6 +1,6 @@
 ---
 sidebar_position: 31
-original: https://github.com/originator-profile/docs.originator-profile.org/blob/e574a50/docs/opb/originator-profile-set.md
+original: https://github.com/originator-profile/docs.originator-profile.org/blob/b73b9f1/docs/opb/originator-profile-set.md
 ---
 
 # Originator Profile Set
@@ -89,11 +89,11 @@ Please refer to the following reference for the structure of the data handled in
 - OpsVerifyFailed
 - Verified OPS
 
-Details of the CP / PA / WMP verification process are in accordance with [Verification of VCs Compliant with the OP VC Data Model](./op-vc-data-model.md#verification). However, CP verification is performed using the validation key and OP ID of a pre-approved CP issuer, and does not require obtaining a verification key from the OPS.
+Details of the CP / PA / WMP verification process are in accordance with [Verification of VCs Compliant with the OP VC Data Model](./op-vc-data-model.md#verification). However, CP verification is performed using the validation key and OP ID of a pre-approved CP issuer, and does not require obtaining a verification key from the OPS. The verification key for a PA/WMP is obtained from a CP that has successfully passed verification. This applies to the CP of the OPS in question, as well as an OPS CP already held by the verifier. Keys are not obtained from CPs that have not undergone verification or that have failed verification.
 
 ```mermaid
 flowchart TD
-   Start((Verification start)) --> Input[Input:<br>* Originator Profile Set<br>* CP issuer verification key<br>* CP issuer OP ID]
+   Start((Verification start)) --> Input[Input:<br>* Originator Profile Set<br>* CP issuer verification key<br>* CP issuer OP ID<br>* OPS held in advance by the verifier]
    Input --> Decode{Decode each VC}
    Decode -- Failure --> OpsInvalid[Return OpsInvalid]
    OpsInvalid --> End((Verification End))
