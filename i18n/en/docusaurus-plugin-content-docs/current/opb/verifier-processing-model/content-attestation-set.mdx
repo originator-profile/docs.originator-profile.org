@@ -130,7 +130,7 @@ If the Document is a top-level Document and the OP of the CA's issuer is obtaine
 A verifier MAY narrow the scope of verification by using the CA of the CAS as the [presentation target](./index.mdx#presentation-target). The components required for this verification, drawn from the OPS within the [input scope](#input-scope), are as follows:
 
 - All elements whose `core` has a `credentialSubject.id` equal to the OP ID of the CA's issuer.
-- All elements whose `core` has a `credentialSubject.id` equal to the OP ID of the CA issuer's PA and WMP issuers associated with the aforementioned elements. This process is applied transitively; the application stops when an issuer has no corresponding elements within the OPS.
+- All elements whose `core` has a `credentialSubject.id` equal to the OP ID of the PA and WMP issuers of the aforementioned elements. This process is applied transitively; the application stops when an issuer has no corresponding elements within the OPS.
 
 These required components are determined based on the OPS located within the same Document. If the Document is a top-level Document, and the issuer of the CA (or the issuer of the PAs and WMPs associated with the required components) is not found within the OPS in the same Document, the OPS pre-held by the verifier, or the verification scope of the SP's verification outcome, the verifier MUST determine the required components by tracing from that issuer via the `originators` property of the SP. In this case, the SP whose `originators` property is read MUST be the same SP used in the input for the SP's verification result.
 
