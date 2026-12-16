@@ -114,13 +114,13 @@ Details of OPS verification process are as follows: [OPS verification](./origina
 ```mermaid
 flowchart TD
     Start((Start of verification)) --> Input[Input:<br>* Site Profile<br>* Verification key of CP issuer<br>* OP ID of CP issuer<br>* Origin of the web page on which the Site Profile is presented]
-    Input --> DecodeOps{Decode OPS}
+    Input --> DecodeOps{Decrypting OPS}
     DecodeOps -- Failure --> SiteProfileInvalid[Return of SiteProfileInvalid]
     SiteProfileInvalid --> End
     DecodeOps -- Success --> VerifyOps{Verfification of OPS}
     VerifyOps -- Failure --> SiteProfileVerifyFailed[Return of <br>SiteProfileVerifyFailed]
     SiteProfileVerifyFailed --> End((Verification complete))
-    VerifyOps -- Success --> DecodeWsp{Decode WSP}
+    VerifyOps -- Success --> DecodeWsp{Decrypting WSP}
     DecodeWsp -- Failure --> SiteProfileInvalid
     DecodeWsp -- Success --> VerifyWsp{Verfification of WSP}
     VerifyWsp -- Failure --> SiteProfileVerifyFailed
