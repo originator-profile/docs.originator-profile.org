@@ -7,15 +7,15 @@ sidebar_position: 2
 
 ## Scope
 
-This document concretizes the [Verifier Processing Model](./index.mdx) for the verification of [Content Attestation Sets](../content-attestation-set.md) (CAS) in HTML documents, and for the handling of [Originator Profile Sets](../originator-profile-set.md) (OPS) as input to that verification. This document defines what the Verifier Processing Model requires of a [Verifier Processing Document](./index.mdx#verifier-processing-document).
+This Document concretizes the [Verifier Processing Model](./index.mdx) for the verification of [Content Attestation Sets](../content-attestation-set.md) (CAS) in HTML Documents, and for the handling of [Originator Profile Sets](../originator-profile-set.md) (OPS) as input to that verification. This Document defines what the Verifier Processing Model requires of a [Verifier Processing Document](./index.mdx#verifier-processing-document).
 
-The verification procedure of a CA itself follows the [Content Attestation verification process](../ca.md#verification), and the verification procedure of the OPS used to verify a CA follows the [Originator Profile Set verification process](../originator-profile-set.md#verification). This document defines when those verifications start, how long their outcomes remain effective, and how they are presented.
+The verification procedure of a CA itself follows the [Content Attestation verification process](../ca.md#verification), and the verification procedure of the OPS used to verify a CA follows the [Originator Profile Set verification process](../originator-profile-set.md#verification). This Document defines when those verifications start, how long their outcomes remain effective, and how they are presented.
 
 ## Terminology
 
-For terms not explained in this document, see [Terminology](../terminology.md), the [Verifier Processing Model](./index.mdx), and the [terminology of Site Profile Verifier Processing in HTML Documents](./site-profile.mdx#terminology).
+For terms not explained in this Document, see [Terminology](../terminology.md), the [Verifier Processing Model](./index.mdx), and the [terminology of Site Profile Verifier Processing in HTML Documents](./site-profile.mdx#terminology).
 
-In addition, this document uses the following terms:
+In addition, this Document uses the following terms:
 
 - Input Dependency: the kind of Document state on which the verification input of a Content Integrity Descriptor depends. Defined in [Input Dependency](#dependency)
 - Distributor: a party that places the script elements of a CAS and an OPS in a Document. It is not necessarily the same as the issuer of the CA or the holder of an OP contained in the OPS
@@ -60,7 +60,7 @@ The OPs that may be used to verify a CA in a Document are limited to the followi
 
 - OPSs placed in the same Document
 - OPSs the verifier holds in advance
-- If the Document is a top-level document, the `originators` property of the [Site Profile](./site-profile.mdx) of its origin
+- If the Document is a top-level Document, the `originators` property of the [Site Profile](./site-profile.mdx) of its origin
 
 CPs are verified with the verification keys and OP IDs of CP issuers that the verifier has accepted in advance.
 
@@ -84,7 +84,7 @@ The other is preventing [input contamination](./index.mdx#security-consideration
 
 :::note
 
-Under this section, the same content may pass verification when accessed as a top-level document but not when embedded in a subframe, because the `originators` property of the Site Profile can be used for a top-level document but not for a subframe. This also applies to same-origin subframes. Tests of verifiers should cover both top-level documents and subframes.
+Under this section, the same content may pass verification when accessed as a top-level Document but not when embedded in a subframe, because the `originators` property of the Site Profile can be used for a top-level Document but not for a subframe. This also applies to same-origin subframes. Tests of verifiers should cover both top-level Documents and subframes.
 
 :::
 
@@ -123,16 +123,16 @@ The [applicable verifications](./index.mdx#verification-scope) for a CA are as f
 
 The order of verification processing follows the [Content Attestation verification process](../ca.md#verification) and the [Originator Profile Set verification process](../originator-profile-set.md#verification).
 
-If the Document is a top-level document and the OP of the CA's issuer is obtained from the `originators` property of the [Site Profile](./site-profile.mdx), a verifier MAY use the verification outcome of the SP instead of verifying that OP again, but this applies only if the outcome state of the SP is Verified and the OP falls within the scope of that verification outcome. In this case, the verification scope of the CA's verification outcome encompasses the verification scope of the SP's verification outcome used.
+If the Document is a top-level Document and the OP of the CA's issuer is obtained from the `originators` property of the [Site Profile](./site-profile.mdx), a verifier MAY use the verification outcome of the SP instead of verifying that OP again, but this applies only if the outcome state of the SP is Verified and the OP falls within the scope of that verification outcome. In this case, the verification scope of the CA's verification outcome encompasses the verification scope of the SP's verification outcome used.
 
 ### Narrowing Down Based on Presentation Target {/* #presentation-target */}
 
 A verifier MAY narrow the scope of verification by using the CA of the CAS as the [presentation target](./index.mdx#presentation-target). The components required for this verification, drawn from the OPS within the [input scope](#input-scope), are as follows:
 
 - All elements whose `core` has a `credentialSubject.id` equal to the OP ID of the CA's issuer.
-- All elements whose `core` has a `credentialSubject.id` equal to the OP ID of the issuer of the PAs and WMPs associated with the aforementioned elements. This process is applied transitively; the application stops when an issuer has no corresponding elements within the OPS.
+- All elements whose `core` has a `credentialSubject.id` equal to the OP ID of the CA issuer's PA and WMP issuers associated with the aforementioned elements. This process is applied transitively; the application stops when an issuer has no corresponding elements within the OPS.
 
-These required components are determined based on the OPS located within the same Document. If the document is a top-level document, and the issuer of the CA (or the issuer of the PAs and WMPs associated with the required components) is not found within the OPS in the same Document, the OPS pre-held by the verifier, or the verification scope of the SP's verification outcome, the verifier MUST determine the required components by tracing from that issuer via the `originators` property of the SP. In this case, the SP whose `originators` property is read MUST be the same SP used in the input for the SP's verification result.
+These required components are determined based on the OPS located within the same Document. If the Document is a top-level Document, and the issuer of the CA (or the issuer of the PAs and WMPs associated with the required components) is not found within the OPS in the same Document, the OPS pre-held by the verifier, or the verification scope of the SP's verification outcome, the verifier MUST determine the required components by tracing from that issuer via the `originators` property of the SP. In this case, the SP whose `originators` property is read MUST be the same SP used in the input for the SP's verification result.
 
 The verifier MUST obtain the verification keys for the CA, PA, and WMP exclusively from one of the following CPs that has successfully passed verification:
 
@@ -140,7 +140,7 @@ The verifier MUST obtain the verification keys for the CA, PA, and WMP exclusive
 - A CP from the OPS pre-held by the verifier.
 - A CP included within the verification scope of the SP's verification outcome.
 
-However, verification keys for PAs and WMPs—which are determined via the `originators` property of an SP—MUST not be obtained from CPs derived from the OPS located within the same document. The `originators` property of an SP MUST be treated as a set that can be verified solely using the OPS pre-held by the verifier and that specific SP. It is permissible for an OPS located within the same Document to depend on an OP that is an `originators` property of an SP, but the reverse MUST NOT be permitted.
+However, verification keys for PAs and WMPs—which are determined via the `originators` property of an SP—MUST NOT be obtained from CPs derived from the OPS located within the same Document. The `originators` property of an SP MUST be treated as a set that can be verified solely using the OPS pre-held by the verifier and that specific SP. It is permissible for an OPS located within the same Document to depend on an OP that is an `originators` property of an SP, but the reverse MUST NOT be permitted.
 
 ### Filtering by language
 
@@ -154,7 +154,7 @@ Narrowing down the VCs to verify by language yields, for the same originator, ve
 
 ### Evaluating `allowedUrl`
 
-The "URL of the web page on which the CA is presented" in [validation of `allowedUrl`](../ca.md#allowed-url-validation) is the document's URL at the time the input snapshot was taken (MUST).
+The "URL of the web page on which the CA is presented" in [validation of `allowedUrl`](../ca.md#allowed-url-validation) is the Document's URL at the time the input snapshot was taken (MUST).
 
 ### When Verification Starts {/* #verification-start */}
 
@@ -164,7 +164,7 @@ A verifier MUST NOT start verification of a CA until all of the following are sa
 - For the script elements of OPSs inserted into the Document that are external references through the `src` attribute, their retrieval has completed
 - For every `target` of the CA, the [input dependency](#dependency) has reached its verifiable point
 
-A verifier takes the [input snapshot](./index.mdx#input-identity) at the time verification starts. In this document, "the time the input snapshot was taken" refers to the time verification starts.
+A verifier takes the [input snapshot](./index.mdx#input-identity) at the time verification starts. In this Document, "the time the input snapshot was taken" refers to the time verification starts.
 
 If, at that point, any `target` does not pass verification of its Content Integrity Descriptor, including the case where no element matches the `target`, the outcome state of the CA is Failed.
 
@@ -198,7 +198,7 @@ The verification input of a single CA MUST be a single input snapshot of a singl
 - The CAS containing the CA is the same under the identity for each retrieval route
 - The OPSs used for verification are the same under the identity for each retrieval route
 - The input dependencies of all `target`s have not changed
-- `allowedUrl` also matches the current document's URL
+- `allowedUrl` also matches the current Document's URL
 - The verifier continues to accept the verification keys and OP IDs of the CP issuers used for verification
 
 The identity of a CAS and an OPS is determined per [retrieval route](#resolution) as follows. The input scope is as defined in [Input Scope](#input-scope) regardless of the retrieval route.
@@ -217,9 +217,9 @@ In addition to the conditions of [invalidation](./index.mdx#invalidation) in the
 - The verifier no longer accepts a verification key or OP ID of a CP issuer used for verification
 - The CAS containing the CA, or an OPS used for verification, is no longer the same under the identity for each retrieval route
 - The content of the Document has been replaced by `document.open()`
-- The document's URL has changed through a same-document navigation, and re-evaluation of `allowedUrl` no longer matches
+- The Document's URL has changed through a same-document navigation, and re-evaluation of `allowedUrl` no longer matches
 
-A verifier MUST re-evaluate `allowedUrl` when a same-document navigation occurs.
+A verifier MUST re-evaluate `allowedUrl` when a same-Document navigation occurs.
 
 After invalidation, a verifier MAY start verification of the CA again. This produces a new verification outcome.
 
@@ -251,7 +251,7 @@ For the rendered result, the approximation cannot detect changes that alter the 
 | --------------------------------------- | ---------------------------------------------------- |
 | Navigation to another URL               | Discover again for the destination Document          |
 | Reload                                  | Discover again for the destination Document          |
-| same-document navigation                | Re-evaluate `allowedUrl`                             |
+| same-Document navigation                | Re-evaluate `allowedUrl`                             |
 | `document.open()`                       | Invalidate                                           |
 | Restoration from the back/forward cache | Handle according to the input dependency (see below) |
 
@@ -294,14 +294,14 @@ Starting verification before the verifiable point of an input dependency can cau
 
 _This section is non-normative._
 
-For the correspondence of Document identity, lifecycle, and frame types, see [Appendix A of Site Profile Verifier Processing in HTML Documents](./site-profile.mdx#appendix-a). In addition, the concepts in this document correspond as follows:
+For the correspondence of Document identity, lifecycle, and frame types, see [Appendix A of Site Profile Verifier Processing in HTML Documents](./site-profile.mdx#appendix-a). In addition, the concepts in this Document correspond as follows:
 
-| This document                                   | Corresponding API                                                                                                                 |
+| This Document                                   | Corresponding API                                                                                                                 |
 | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Insertion of a script element into the Document | Changes to `childList` observed by a `MutationObserver` with `subtree` specified                                                  |
 | Readiness of the Document                       | `document.readyState` and the `readystatechange` event                                                                            |
 | Change in an input dependency (parsed DOM)      | Changes observed by a `MutationObserver` on the Document with `subtree`, `childList`, `attributes`, and `characterData` specified |
 | Change in the viewport size                     | The `resize` event                                                                                                                |
 | Change in the size of the matched elements      | A `ResizeObserver` observing the matched elements and comparing reported sizes with baselines captured when observation starts    |
-| same-document navigation                        | `webNavigation.onHistoryStateUpdated` and `webNavigation.onReferenceFragmentUpdated` of the WebExtensions API                     |
+| same-Document navigation                        | `webNavigation.onHistoryStateUpdated` and `webNavigation.onReferenceFragmentUpdated` of the WebExtensions API                     |
 | Restoration from the back/forward cache         | A `pageshow` event whose `persisted` is `true`                                                                                    |
