@@ -117,12 +117,12 @@ flowchart TD
     Input --> DecodeOps{Decrypting OPS}
     DecodeOps -- Failure --> SiteProfileInvalid[Return of SiteProfileInvalid]
     SiteProfileInvalid --> End
-    DecodeOps -- Success --> VerifyOps{Verfification of OPS}
+    DecodeOps -- Success --> VerifyOps{Verification of OPS}
     VerifyOps -- Failure --> SiteProfileVerifyFailed[Return of <br>SiteProfileVerifyFailed]
     SiteProfileVerifyFailed --> End((Verification complete))
     VerifyOps -- Success --> DecodeWsp{Decrypting WSP}
     DecodeWsp -- Failure --> SiteProfileInvalid
-    DecodeWsp -- Success --> VerifyWsp{Verfification of WSP}
+    DecodeWsp -- Success --> VerifyWsp{Verification of WSP}
     VerifyWsp -- Failure --> SiteProfileVerifyFailed
     VerifyWsp -- Success --> VerifiedSp[Return of Verified SP]
     VerifiedSp --> End
@@ -133,15 +133,15 @@ When narrowing the scope of verification by specifying a WSP to be presented (re
 ```mermaid
 flowchart TD
     Start((Start of verification)) --> Input[Input:<br>* Site Profile<br>* Verification key of CP issuer<br>* OP ID of CP issuer<br>* OPS held in advance by the verifier<br>* Origin of the web page on which the Site Profile is presented<br>* Language used to select the WSP to be presented]
-    Input --> DecodeWsp{Decrypt WSP}
-    DecodeWsp -- Failure --> SiteProfileInvalid[Return SiteProfileInvalid]
-    SiteProfileInvalid --> End((Verification End))
+    Input --> DecodeWsp{Decode WSP}
+    DecodeWsp -- Failure --> SiteProfileInvalid[Return of SiteProfileInvalid]
+    SiteProfileInvalid --> End((Verification Complete))
     DecodeWsp -- Success --> SelectWsp[Select one WSP to present]
-    SelectWsp --> DecodeOps{Decrypt OPS}
+    SelectWsp --> DecodeOps{Decode OPS}
     DecodeOps -- Failure --> SiteProfileInvalid
     DecodeOps -- Success --> Range[Trace from the WSP issuer to the PA/WMP issuer to determine OP to be verified]
     Range --> VerifyOps{Verify OP within the scope}
-    VerifyOps -- Failure --> SiteProfileVerifyFailed[Return SiteProfileVerifyFailed]
+    VerifyOps -- Failure --> SiteProfileVerifyFailed[Return of SiteProfileVerifyFailed]
     SiteProfileVerifyFailed --> End
     VerifyOps -- Success --> VerifyWsp{Verify the presented WSP}
     VerifyWsp -- Failure --> SiteProfileVerifyFailed
