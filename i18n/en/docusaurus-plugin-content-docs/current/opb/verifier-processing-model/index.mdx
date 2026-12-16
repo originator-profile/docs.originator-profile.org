@@ -173,7 +173,7 @@ For example, signature verification is identified as one verification per VC, an
 
 Presentation Target: The portion of the item under verification that the verifier presents to the user.
 
-A verifier may (MAY) narrow the verification scope to the presentation target and the parts necessary for its verification. The verifier-specific documentation defines what constitutes the parts necessary for such verification.
+A verifier may (MAY) narrow the verification scope to the presentation target and the parts necessary for its verification. Verifier Processing Document defines what constitutes the parts necessary for such verification.
 
 In a narrowed verification result, any verification that does not apply to the presentation target or the parts necessary for its verification is not counted among the applicable verifications. Therefore, if all applicable verifications for the presentation target and the parts necessary for its verification have been performed, the verification scope is considered to encompass all applicable verifications.
 
@@ -253,7 +253,7 @@ A Verifier Processing Document that concretizes this document MUST define all of
 
 - Discovery: how targets are identified, and the discovery trigger
 - Resolution: the routes through which the [verification input](#verification-input) is obtained, and the [input scope](#input-scope)
-- Verification: the [applicable verifications](#verification-scope) and the unit by which each is identified, the order of verification processing, and when verification starts, If [filtering by presentation target](#presentation-target) is permitted, the portions necessary for its verification
+- Verification: the [applicable verifications](#verification-scope) and the unit by which each is identified, the order of verification processing, and when verification starts, if [narrowing by presentation target](#presentation-target) is permitted, the portions necessary for its verification
 - Retention: how [input identity](#input-identity) is determined, how [invalidation](#invalidation) is determined, any materials that have a freshness lifetime, and concrete reuse conditions
 - Presentation: any specific constraints
 
@@ -271,7 +271,7 @@ When the verification scope includes only some of the applicable verifications a
 
 ### Flaws Outside the Scope of Verification
 
-Verification results obtained by [filtering by presentation target](#presentation-target) will not detect flaws in components that fall outside the presentation target or the parts necessary for the verification itself. For example, if the verification of a Site Profile is scoped to a specific Website Profile and its issuer, the result may indicate a "verified" status even if the `allowedOrigin` of a different (unpresented) Website Profile does not match. A verifier MUST NOT use such a verification result as evidence that components outside the presentation target—or those not required for the verification—have passed validation.
+Verification results obtained by [filtering by presentation target](#presentation-target) will not detect flaws in components that belong to neither the presentation target nor the parts necessary for its verification. For example, if the verification of a Site Profile is scoped to a specific Website Profile and its issuer, the result may indicate a "verified" status even if the `allowedOrigin` of a different (unpresented) Website Profile does not match. A verifier MUST NOT use such a verification result as evidence that components belonging to neither the presentation target nor the parts necessary for its verification have passed validation.
 
 ### Misperceiving the Correspondence Between Content and Verification Targets
 
