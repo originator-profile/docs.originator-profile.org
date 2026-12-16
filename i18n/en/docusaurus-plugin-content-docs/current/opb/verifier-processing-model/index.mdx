@@ -271,7 +271,7 @@ When the verification scope includes only some of the applicable verifications a
 
 ### Flaws Outside the Scope of Verification
 
-Verification results obtained by [filtering by presentation target](#presentation-target) will not detect flaws in components that belong to neither the presentation target nor the parts necessary for its verification. For example, if the verification of a Site Profile is scoped to a specific Website Profile and its issuer, the result may indicate a "verified" status even if the `allowedOrigin` of a different (unpresented) Website Profile does not match. A verifier MUST NOT use such a verification result as evidence that components belonging to neither the presentation target nor the parts necessary for its verification have passed validation.
+Verification results obtained by [narrowing by presentation target](#presentation-target) will not detect flaws in components that belong to neither the presentation target nor the parts necessary for its verification. For example, if the verification of a Site Profile is scoped to a specific Website Profile and its issuer, the result may indicate a "verified" status even if the `allowedOrigin` of a different (unpresented) Website Profile does not match. A verifier MUST NOT use such a verification result as evidence that components belonging to neither the presentation target nor the parts necessary for its verification have passed validation.
 
 ### Misperceiving the Correspondence Between Content and Verification Targets
 
