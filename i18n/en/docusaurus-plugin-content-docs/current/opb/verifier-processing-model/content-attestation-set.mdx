@@ -123,18 +123,18 @@ The [applicable verifications](./index.mdx#verification-scope) for a CA are as f
 
 The order of verification processing follows the [Content Attestation verification process](../ca.md#verification) and the [Originator Profile Set verification process](../originator-profile-set.md#verification).
 
-If the Document is a top-level document and the OP of the CA's issuer is obtained from the `originators` property of the [Site Profile](./site-profile.mdx), a verifier MAY use the verification outcome of the SP instead of verifying that OP again, but this applies only if the outcome state of the SP is Verified and the OP falls within the scope of that verification outcome. In this case, scope of the CA's verification outcome encompasses scope of the CA's verification outcome for the SP used.
+If the Document is a top-level document and the OP of the CA's issuer is obtained from the `originators` property of the [Site Profile](./site-profile.mdx), a verifier MAY use the verification outcome of the SP instead of verifying that OP again, but this applies only if the outcome state of the SP is Verified and the OP falls within the scope of that verification outcome. In this case, the verification scope of the CA's verification outcome encompasses the verification scope of the SP's verification outcome used.
 
 ### Narrowing Down Based on Presentation Target {/* #presentation-target */}
 
 A verifier MAY narrow the scope of verification by using the CA of the CAS as the [presentation target](./index.mdx#presentation-target). The components required for this verification, drawn from the OPS within the [input scope](#input-scope), are as follows:
 
 - All elements whose `core` has a `credentialSubject.id` equal to the OP ID of the CA's issuer.
-- All elements where the issuer's OP ID—for the PAs and WMPs associated with the aforementioned elements—matches the `credentialSubject.id` in the `core` section. This process is applied transitively; the application stops when an issuer has no corresponding elements within the OPS.
+- All elements whose `core` has a `credentialSubject.id` equal to the OP ID of the issuer of the PAs and WMPs associated with the aforementioned elements. This process is applied transitively; the application stops when an issuer has no corresponding elements within the OPS.
 
 These required components are determined based on the OPS located within the same Document. If the document is a top-level document, and the issuer of the CA (or the issuer of the PAs and WMPs associated with the required components) is not found within the OPS in the same Document, the OPS pre-held by the verifier, or the verification scope of the SP's verification outcome, the verifier MUST determine the required components by tracing from that issuer via the `originators` property of the SP. In this case, the SP whose `originators` property is read MUST be the same SP used in the input for the SP's verification result.
 
-The verifier must obtain the verification keys for the CA, PA, and WMP exclusively from one of the following CPs that has successfully passed verification:
+The verifier MUST obtain the verification keys for the CA, PA, and WMP exclusively from one of the following CPs that has successfully passed verification:
 
 - A CP included in the required components.
 - A CP from the OPS pre-held by the verifier.
