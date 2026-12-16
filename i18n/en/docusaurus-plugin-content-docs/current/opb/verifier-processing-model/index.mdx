@@ -175,7 +175,7 @@ Presentation Target: The portion of the item under verification that the verifie
 
 A verifier may (MAY) narrow the verification scope to the presentation target and the parts necessary for its verification. Verifier Processing Document defines what constitutes the parts necessary for such verification.
 
-In a narrowed verification result, any verification that does not apply to the presentation target or the parts necessary for its verification is not counted among the applicable verifications. Therefore, if all applicable verifications for the presentation target and the parts necessary for its verification have been performed, the verification scope is considered to encompass all applicable verifications.
+In a narrowed verification result, any verification that applies to neither the presentation target nor the parts necessary for its verification is not counted among the applicable verifications. Therefore, if all applicable verifications for the presentation target and the parts necessary for its verification have been performed, the verification scope is considered to encompass all applicable verifications.
 
 The presentation target is determined at the start of the verification process and must (MUST) remain constant throughout the resulting verification. The verifier must (MUST) record the fact that the scope was narrowed, the presentation target, and the verification scope itself. Verification results with different presentation targets do not share the same verification scope.
 
@@ -253,7 +253,7 @@ A Verifier Processing Document that concretizes this document MUST define all of
 
 - Discovery: how targets are identified, and the discovery trigger
 - Resolution: the routes through which the [verification input](#verification-input) is obtained, and the [input scope](#input-scope)
-- Verification: the [applicable verifications](#verification-scope) and the unit by which each is identified, the order of verification processing, and when verification starts, if [narrowing by presentation target](#presentation-target) is permitted, the portions necessary for its verification
+- Verification: the [applicable verifications](#verification-scope) and the unit by which each is identified, the order of verification processing, and when verification starts; if [narrowing by presentation target](#presentation-target) is permitted, the portions necessary for its verification
 - Retention: how [input identity](#input-identity) is determined, how [invalidation](#invalidation) is determined, any materials that have a freshness lifetime, and concrete reuse conditions
 - Presentation: any specific constraints
 
