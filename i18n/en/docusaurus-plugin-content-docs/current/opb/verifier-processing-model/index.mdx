@@ -1,5 +1,5 @@
 ---
-original: https://github.com/originator-profile/docs.originator-profile.org/blob/32fa9b1/docs/opb/verifier-processing-model/index.mdx
+original: https://github.com/originator-profile/docs.originator-profile.org/blob/b73b9f1/docs/opb/verifier-processing-model/index.mdx
 ---
 
 # Verifier Processing Model
@@ -169,6 +169,24 @@ For example, signature verification is identified as one verification per VC, an
 
 :::
 
+### Narrowing by Presentation Target {/* #presentation-target */}
+
+Presentation Target: The portion of the item under verification that the verifier presents to the user.
+
+A verifier may (MAY) narrow the verification scope to the presentation target and the parts necessary for its verification. Verifier Processing Document defines what constitutes the parts necessary for such verification.
+
+In a narrowed verification result, any verification that applies to neither the presentation target nor the parts necessary for its verification is not counted among the applicable verifications. Therefore, if all applicable verifications for the presentation target and the parts necessary for its verification have been performed, the verification scope is considered to encompass all applicable verifications.
+
+The presentation target is determined at the start of the verification process and must (MUST) remain constant throughout the resulting verification. The verifier must (MUST) record the fact that the scope was narrowed, the presentation target, and the verification scope itself. Verification results with different presentation targets do not share the same verification scope.
+
+:::note
+
+If the verification scope includes only a subset of the applicable verifications, the requirements for [presentation](#presentation) ensure that the user can identify categories of verifications that are not included in the scope. For example, a verifier that cannot evaluate a `target` dependent on a "rendered result" would lack the verifications—such as those defined by a Content Integrity Descriptor—that should apply to the presented content.
+
+When narrowing by presentation target, content outside the presentation target is not shown to the user. Since no verifications applicable to the presented content are omitted, no additional presentation is required.
+
+:::
+
 ## Effectiveness of an Outcome {/* #outcome-effectiveness */}
 
 Effectiveness: the property that a verification outcome holds at a certain point in time.
@@ -235,7 +253,7 @@ A Verifier Processing Document that concretizes this document MUST define all of
 
 - Discovery: how targets are identified, and the discovery trigger
 - Resolution: the routes through which the [verification input](#verification-input) is obtained, and the [input scope](#input-scope)
-- Verification: the [applicable verifications](#verification-scope) and the unit by which each is identified, the order of verification processing, and when verification starts
+- Verification: the [applicable verifications](#verification-scope) and the unit by which each is identified, the order of verification processing, and when verification starts; if [narrowing by presentation target](#presentation-target) is permitted, the portions necessary for its verification
 - Retention: how [input identity](#input-identity) is determined, how [invalidation](#invalidation) is determined, any materials that have a freshness lifetime, and concrete reuse conditions
 - Presentation: any specific constraints
 
@@ -250,6 +268,10 @@ If the presentation is not updated even though the verification outcome has been
 ### Misperceiving the Verification Scope
 
 When the verification scope includes only some of the applicable verifications and this is not presented, users may believe that more verifications passed than actually did. For example, suppose the verification outcome of a Content Attestation that passed signature and `allowedUrl` verification, but to which verification of the Content Integrity Descriptor was not applied, is presented simply as Verified. Users may then take tampered content to have been confirmed as untampered. The [presentation](#presentation) requirements are defined to prevent such misperceptions.
+
+### Flaws Outside the Scope of Verification
+
+Verification results obtained by [narrowing by presentation target](#presentation-target) will not detect flaws in components that belong to neither the presentation target nor the parts necessary for its verification. For example, if the verification of a Site Profile is scoped to a specific Website Profile and its issuer, the result may indicate a "verified" status even if the `allowedOrigin` of a different (unpresented) Website Profile does not match. A verifier MUST NOT use such a verification result as evidence that components belonging to neither the presentation target nor the parts necessary for its verification have passed validation.
 
 ### Misperceiving the Correspondence Between Content and Verification Targets
 
