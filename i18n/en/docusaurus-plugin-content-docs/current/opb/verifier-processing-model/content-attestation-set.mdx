@@ -219,7 +219,7 @@ In addition to the conditions of [invalidation](./index.mdx#invalidation) in the
 - The content of the Document has been replaced by `document.open()`
 - The Document's URL has changed through a same-document navigation, and re-evaluation of `allowedUrl` no longer matches
 
-A verifier MUST re-evaluate `allowedUrl` when a same-Document navigation occurs.
+A verifier MUST re-evaluate `allowedUrl` when a same-document navigation occurs.
 
 After invalidation, a verifier MAY start verification of the CA again. This produces a new verification outcome.
 
