@@ -1,5 +1,5 @@
 ---
-original: https://github.com/originator-profile/docs.originator-profile.org/blob/32fa9b1/docs/opb/verifier-processing-model/site-profile.mdx
+original: https://github.com/originator-profile/docs.originator-profile.org/blob/b73b9f1/docs/opb/verifier-processing-model/site-profile.mdx
 sidebar_position: 1
 ---
 
@@ -74,6 +74,7 @@ The verification input of an SP is limited to the following:
 
 - The SP retrieved from the origin of the top-level document
 - The verification keys and OP IDs of CP issuers that the verifier has accepted in advance
+- OPS held by the verifier in advance
 
 ## Verification {/* #verification */}
 
@@ -87,11 +88,35 @@ The [applicable verifications](./index.mdx#verification-scope) for an SP are as 
 
 The order of verification processing follows the [Site Profile verification process](../site-profile.md#verification).
 
-An SP can contain VCs in multiple languages in its `sites` and `originators` properties ([Site Profile internationalization](../site-profile.md#internationalization)). If the verifier narrows down the VCs to verify by language, the verification scope of that outcome includes only some of the applicable verifications.
+An SP may contain VCs in multiple languages within the `annotations` and `media` properties of the `originators` property (see [Internationalization of Site Profile](../site-profile.md#internationalization)). If the VCs to be validated are restricted based on language, the scope of the resulting validation covers only a portion of the total potential validation.
 
 :::note
 
 Narrowing down the VCs to verify by language yields, for the same site, verification outcomes with different verification scopes depending on the user's language settings. The [presentation](./index.mdx#presentation) requirements allow users to distinguish them.
+
+:::
+
+### Filtering by Presentation Target {/* #presentation-target */}
+
+SP may contain WSPs in multiple languages within its `sites` property (see [Internationalization of Site Profiles](../site-profile.md#internationalization)). Additionally, the `originators` property may include not only the issuer of a WSP but also OP of organizations used for CA verification. A verifier MAY narrow the scope of verification, treating the presented WSP as the [presentation target](./index.mdx#presentation-target).
+
+The components required for this verification are as follows:
+
+- All elements within the `originators` property whose `credentialSubject.id` (in the `core` object) matches the OP ID of the issuer of the presented WSP.
+- All elements within the `originators` property whose `credentialSubject.id` (in the `core` object) matches the OP ID of the issuer of any PA or WMP associated with the aforementioned required elements. This process is applied transitively; the recursion stops when an issuer has no corresponding element in the `originators` property.
+
+A verifier MUST obtain the verification keys for PAs, WMPs, and WSPs exclusively from one of the following sources, provided that the source itself has passed verification:
+
+- CP that is part of the required components.
+- A CP belonging to OPS already held by the verifier.
+
+A verifier MUST NOT obtain verification keys from unverified CPs that fall outside the scope of the required components.
+
+If a WSP is selected based on language, the verifier MUST make this selection at the start of the verification process and MUST NOT change the selection based on the outcome of the verification.
+
+:::note
+
+Selecting a WSP based on language means that, for the same site, the scope of verification—and thus the verification result—may vary depending on the user's language settings. Any flaws in a WSP that is not presented will not be reflected in the verification result (see [Flaws Outside the Scope of Verification](./index.mdx#security-considerations)).
 
 :::
 
@@ -110,8 +135,9 @@ A verifier uses the SP whose retrieval has completed as the [input snapshot](./i
 - The origin is the same
 - The SP that the verifier last retrieved from that origin is identical to the SP in the verification input
 - The verifier continues to accept the verification keys and OP IDs of the CP issuers used for verification
+- The OPS held by the verifier in advance and used for verification continues to be held and accepted by the verifier.
 
-A verifier MAY reuse a verification outcome for another Document of the same origin.
+A verifier MAY reuse a verification outcome for another Document of the same origin. However, verification outcomes obtained after [filtering by presentation target](#presentation-target) are only valid when the presentation target is the same. In cases where the WSP to be presented is selected based on language, it is acceptable (MAY) to determine that the targets are the same if the language used for the selection is identical.
 
 ### Invalidation {/* #invalidation */}
 
@@ -121,6 +147,7 @@ In addition to the conditions of [invalidation](./index.mdx#invalidation) in the
 
 - The verifier retrieves the SP of the origin again and it differs from the previous verification input
 - The verifier no longer accepts a verification key or OP ID of a CP issuer used for verification
+- The OPS held by the verifier in advance and used for verification is no longer held or accepted by the verifier.
 
 ### Document Lifecycle and Reuse
 
@@ -140,6 +167,8 @@ Reuse in the following table is always subject to the [reuse](./index.mdx#reuse)
 In addition to the [presentation](./index.mdx#presentation) requirements, the following requirements apply:
 
 - The language of the VCs to present is selected at the time of presentation. The selection SHOULD follow the Lookup scheme in [RFC 4647 Section 3](https://www.rfc-editor.org/rfc/rfc4647.html#section-3)
+
+However, in the case of verification outcomes obtained by [filtering by presentation target](#presentation-target), the WSP presented was the one selected at the time the verification began. If a user’s language settings change—leading to the selection of a different WSP—those verification outcomes cannot be reused, as the presentation target is no longer the same. In such cases, the verifier conducts a new verification using the newly selected WSP as the presentation target.
 
 SP distributors SHOULD include VCs that are treated as the default.
 
