@@ -1,6 +1,6 @@
 ---
 sidebar_position: 310
-original: https://github.com/originator-profile/docs.originator-profile.org/blob/e2aae06/docs/inspector.md
+original: https://github.com/originator-profile/docs.originator-profile.org/blob/732cd0b/docs/inspector.md
 ---
 
 # OP Inspector
