@@ -135,9 +135,9 @@ A verifier uses the SP whose retrieval has completed as the [input snapshot](./i
 - The origin is the same
 - The SP that the verifier last retrieved from that origin is identical to the SP in the verification input
 - The verifier continues to accept the verification keys and OP IDs of the CP issuers used for verification
-- The fact that the OPS, which was used for verification and held by the verifier in advance, continues to be held and acknowledged by the verifier.
+- The OPS held by the verifier in advance and used for verification continues to be held and accepted by the verifier.
 
-A verifier MAY reuse a verification outcome for another Document of the same origin. But, verification outcomes obtained after [filtering by presentation target](#presentation-target) are only valid when the presentation target is the same. In cases where the WSP to be presented is selected based on language, it is acceptable (MAY) to determine that the targets are the same if the language used for the selection is identical.
+A verifier MAY reuse a verification outcome for another Document of the same origin. However, verification outcomes obtained after [filtering by presentation target](#presentation-target) are only valid when the presentation target is the same. In cases where the WSP to be presented is selected based on language, it is acceptable (MAY) to determine that the targets are the same if the language used for the selection is identical.
 
 ### Invalidation {/* #invalidation */}
 
@@ -147,7 +147,7 @@ In addition to the conditions of [invalidation](./index.mdx#invalidation) in the
 
 - The verifier retrieves the SP of the origin again and it differs from the previous verification input
 - The verifier no longer accepts a verification key or OP ID of a CP issuer used for verification
-- The OPS, which was held by the verifier in advance and used for verification, is no longer held by the verifier or is no longer accepted by them.
+- The OPS held by the verifier in advance and used for verification is no longer held or accepted by the verifier.
 
 ### Document Lifecycle and Reuse
 
