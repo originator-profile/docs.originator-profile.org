@@ -98,7 +98,7 @@ Narrowing down the VCs to verify by language yields, for the same site, verifica
 
 ### Filtering by Presentation Target {/* #presentation-target */}
 
-SP may contain WSPs in multiple languages within its `sites` property (see [Internationalization of Site Profiles](../site-profile.md#internationalization)). Additionally, the `originators` property may include not only the issuer of a WSP but also OP of organizations used for CA verification. A verifier MAY narrow the scope of verification based on the WSP being presented (as the [presentation target](./index.mdx#presentation-target).
+SP may contain WSPs in multiple languages within its `sites` property (see [Internationalization of Site Profiles](../site-profile.md#internationalization)). Additionally, the `originators` property may include not only the issuer of a WSP but also OP of organizations used for CA verification. A verifier MAY narrow the scope of verification, treating the presented WSP as the [presentation target](./index.mdx#presentation-target).
 
 The components required for this verification are as follows:
 
@@ -168,7 +168,7 @@ In addition to the [presentation](./index.mdx#presentation) requirements, the fo
 
 - The language of the VCs to present is selected at the time of presentation. The selection SHOULD follow the Lookup scheme in [RFC 4647 Section 3](https://www.rfc-editor.org/rfc/rfc4647.html#section-3)
 
-However, in the case of verification outcomes obtained by [filtering by presentation target](#presentation-target), the WSP presented was the one selected at the time the verification began. If a user’s language settings change—leading to the selection of a different WSP—those verification outcomes cannot be reused, as the presentation target is no longer the same. In such cases, the verifier MUST conduct a new verification using the newly selected WSP as the presentation target.
+However, in the case of verification outcomes obtained by [filtering by presentation target](#presentation-target), the WSP presented was the one selected at the time the verification began. If a user’s language settings change—leading to the selection of a different WSP—those verification outcomes cannot be reused, as the presentation target is no longer the same. In such cases, the verifier conducts a new verification using the newly selected WSP as the presentation target.
 
 SP distributors SHOULD include VCs that are treated as the default.
 
