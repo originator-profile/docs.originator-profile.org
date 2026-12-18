@@ -1,79 +1,74 @@
 ---
 sidebar_position: 2
+original: https://github.com/originator-profile/docs.originator-profile.org/blob/732cd0b/docs/toolkit/sign.md
 ---
 
 # Sign
 
-:::note
+[Sign](https://playground.originator-profile.org/app/sign) is a tool for issuing [Content Attestations (CAs)](/opb/ca/) and [Site Profiles (SPs)](/opb/site-profile) in Originator Profile.
+For instructions on how to deploy the issued CAs and SPs, see [Content Attestation Setup](../tutorial/cas-setup-guide.md) and [Site Profile Setup](../tutorial/sp-setup-guide.md).
 
-このページは翻訳中です。
-
-:::
-
-[Sign](https://playground.originator-profile.org/app/sign) は、Originator Profile における [Content Attestation (CA)](/opb/ca/) および [Site Profile (SP)](/opb/site-profile) を発行できるツールです。
-発行した CA と SP の設置については [Content Attestation の設置](../tutorial/cas-setup-guide.md) と [Site Profile の設置](../tutorial/sp-setup-guide.md) をご確認ください。
-
-- CA：コンテンツ（記事・広告など）の発行者や内容が改ざんされていないことを示す、署名付きのデータ
-- SP：Web サイトとその運営組織の情報を示し、サイトに設置するデータ
+- CA: Signed data that identifies the publisher of content (such as articles and advertisements) and indicates that the content has not been tampered with
+- SP: Data deployed on a website that provides information about the website and its operating organization
 
 :::note
 
-初めてご利用の方は [Getting Started](../getting-started.md) もしくは [Originator Profile (OP) 対応ガイド](../tutorial/index.mdx)からご参照ください。
+If you are new to Originator Profile, start with [Getting Started](../getting-started.md) or the [Originator Profile (OP) Implementation Guide](../tutorial/index.mdx).
 
 :::
 
-## Sign の使い方
+## How to Use Sign
 
-### 画面の説明
+### User Interface Overview
 
 ![](../assets/sign.png)
 
-Sign の画面は、以下のレイアウトと操作性になっています。
+The Sign interface is organized as follows:
 
-- 画面の左側が入力フォーム、右側が出力結果（発行された結果）です。
-- 必須項目が入力されており、バリデーションを通過すると「Sign」ボタンを押下することができます。
-- 「Sign」ボタンを押下した際、Basic 認証を求められた場合は [Playground](https://playground.originator-profile.org/#description/playgroundoriginator-profileorg) の認証情報を入力してください。
-- 出力された JWT をコピーして、各設置ガイドの手順で使います。
+- The left side of the screen contains the input form, and the right side displays the output (issuance results).
+- The "Sign" button is enabled when all required fields have been filled in and validation has passed.
+- If prompted for Basic authentication when clicking the "Sign" button, enter the [Playground](https://playground.originator-profile.org/#description/playgroundoriginator-profileorg) credentials.
+- Copy the generated JWT and use it as described in the corresponding setup guide.
 
-### Content Attestation タブ
+### Content Attestation Tab
 
-Content Attestation タブでは、CA を発行できます。各項目の仕様は [Content Attestation (CA) データモデル](/opb/ca/#properties)をご確認ください。  
-用途に合わせて以下の2つのモードを提供しています。
+The Content Attestation tab allows you to issue CAs. For the specifications of each field, see the [Content Attestation (CA) Data Model](/opb/ca/#properties).  
+The following two modes are available for different use cases.
 
-#### Playground モード
+#### Playground Mode
 
-Playground モードは試験用の環境です。
-Playground 環境を使用して、CA の発行をテストできます。  
-「CA Server Settings」のチェックボックスがオフ（初期状態）のときは、このモードになります。
-
-:::note
-
-Playground モードで発行した CA は本番環境では使用できません。詳しくは [Playground のガイド](../playground.md)を参照してください。
-
-:::
-
-#### CA Server モード
-
-CA Server モードは本番用の環境です。
-本番環境の CA Server を使って CA を発行します。  
-「CA Server Settings」のチェックボックスをオンにし、以下の項目をすべて入力してください。入力が欠けていると「Sign」ボタンは押下できません。
-
-| 項目   | 内容                                                                                                                                                                                                                                                       | 例                |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| issuer | CA 発行者の [OP ID](../opb/op-id.md) を入力してください。                                                                                                                                                                                                  | `dns:example.com` |
-| ccsp   | ccspConfig の値。ccspConfig の内容や作成の仕方に関しては [CA Client](https://www.npmjs.com/package/@originator-profile/ca-client) を参照してください。**注意:** シークレットを含む値が Playground のサーバーへ送信されるため、取り扱いにはご注意ください。 | `CCSP:eyJ...`     |
+Playground mode is a testing environment.
+You can test CA issuance using the Playground environment.  
+This mode is active when the "CA Server Settings" checkbox is unchecked (the default setting).
 
 :::note
 
-本番環境の CA Server を使用する場合は [Originator Profile (OP) 対応ガイド](../tutorial/index.mdx) を参照してください。
+CAs issued in Playground mode cannot be used in production environments. For details, see the [Playground Guide](../playground.md).
 
 :::
 
-#### 項目入力と JSON 入力
+#### CA Server Mode
 
-入力フォームでは、**項目入力** と **JSON 入力** の両方に対応しています。
-選択する **CA Type** （`Article` など）によって利用できる項目が変化します。各プロパティの詳細な仕様は、[CA Type のドキュメント](../opb/ca-model/index.mdx)および次の各 CA Type のページをご確認ください。
-後述の表にも必須 (REQUIRED) か任意 (OPTIONAL) かを記載していますが、CA Type によって異なる場合があるため、最終的には各 CA Type のページに従ってください。
+CA Server mode is intended for production use.
+CAs are issued using a CA Server in the production environment.  
+Select the "CA Server Settings" checkbox and fill in all of the following fields. The "Sign" button remains disabled if any required field is missing.
+
+| Field  | Description | Example |
+| ------ | ----------- | ------- |
+| issuer | Enter the [OP ID](../opb/op-id.md) of the CA issuer. | `dns:example.com` |
+| ccsp   | The value of ccspConfig. For details on ccspConfig and how to create it, see [CA Client](https://www.npmjs.com/package/@originator-profile/ca-client). **Caution:** This value contains secrets and is transmitted to the Playground server. Handle it with care. | `CCSP:eyJ...` |
+
+:::note
+
+When using a CA Server in a production environment, see the [Originator Profile (OP) Implementation Guide](../tutorial/index.mdx).
+
+:::
+
+#### Field Input and JSON Input
+
+The input form supports both **field input** and **JSON input**.
+The available fields vary depending on the selected **CA Type** (such as `Article`). For detailed specifications of each property, see the [CA Type documentation](../opb/ca-model/index.mdx) and the following pages for each CA Type.
+The tables below indicate whether each field is REQUIRED or OPTIONAL. However, these requirements may vary depending on the CA Type. Always follow the specifications on the corresponding CA Type page.
 
 - `Advertorial`: [Content Attestation of Advertorial](../opb/ca-model/advertorial.md)
 - `Article`: [Content Attestation of Article Type](../opb/ca-model/article.md)
@@ -83,113 +78,115 @@ CA Server モードは本番用の環境です。
 - `OnlineAd`: [Content Attestation of Online Ad Type](../opb/ca-model/online-ad.md)
 - `Video`: [Content Attestation of Video](../opb/ca-model/video.md)
 
-##### 共通項目
+##### Common Fields
 
-| 項目         | プロパティ               | 内容                                                                                                                                                                                                                                                                                                   | 入力例                                                |
-| ------------ | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| 言語         | `@language`              | **SHOULD.** 使用している言語を入力してください。これはトップレベルのプロパティではなく、 `@context` の末尾に入る値です。                                                                                                                                                                               | `en-US`                                               |
-| 発行者       | `issuer`                 | **REQUIRED.** CA 発行者の [OP ID](../opb/op-id.md) を入力してください。                                                                                                                                                                                                                                | `dns:example.com`                                     |
-| 掲載先 URL   | `allowedUrl`             | **REQUIRED.** CA の対象コンテンツが掲載されるページの URL（URL Pattern 形式で `*` が使えます）を入力してください。カンマ区切りで複数指定できます。                                                                                                                                                     | `https://example.com/*`                               |
-| CA ID        | `credentialSubject.id`   | **OPTIONAL.** CA ID を指定すると CA を更新します。CA を新規に発行する場合は指定しないでください。CA ID を未指定にした場合は自動生成されます。                                                                                                                                                          | `urn:uuid:78550fa7-f846-4e0f-ad5c-8d34461cb95b`       |
-| CA Type      | `credentialSubject.type` | **REQUIRED.** CA Type を選択してください。選択した CA Type によって入力できる項目が変わります。                                                                                                                                                                                                        | `Article`                                             |
-| Target Type  | `target.type`            | **REQUIRED.** Content Integrity Type を選択してください。どのタイプを選択するべきかは [Content Integrity Descriptor](../opb/content-integrity-descriptor/index.mdx) や [検証対象のコンテンツ・HTML 要素について](../tutorial/ca-target.md) を参照してください。                                        | `TextTargetIntegrity`                                 |
-| CSS Selector | `target.cssSelector`     | **REQUIRED.** `ExternalResourceTargetIntegrity` の場合は **OPTIONAL.** 対象要素を指定する CSS セレクターを入力してください。 CSS セレクターについては[検証対象のコンテンツ・HTML 要素についての CSS セレクターについてのセクション](../tutorial/ca-target.md#about-css-selectors) を参照してください。 | `#main`                                               |
-| Content      | `target.content`         | **REQUIRED.** `target.integrity` を指定する場合は省略可能です。対象コンテンツのデータを入力してください。 integrity を入力せずこの項目を入力した場合は、この項目に入力されたデータをもとに integrity が自動計算されます。                                                                              | `data:text/html,<div id="main">Hello, world!</div>`   |
-| Integrity    | `target.integrity`       | **OPTIONAL.** 対象コンテンツの integrity 値を入力してください。 integrity 値については[検証対象のコンテンツ・HTML 要素について](../tutorial/ca-target.md#about-integrity-1) を参照してください。                                                                                                       | `sha256-GtNUUolQVlwIkQU9JknWkwkhfdiVmHr/BOnLFFHC5jI=` |
+| Field        | Property                 | Description | Example |
+| ------------ | ------------------------ | ----------- | ------- |
+| Language     | `@language`              | **SHOULD.** Enter the language used. This is not a top-level property but a value included at the end of `@context`. | `en-US` |
+| Issuer       | `issuer`                 | **REQUIRED.** Enter the [OP ID](../opb/op-id.md) of the CA issuer. | `dns:example.com` |
+| Publication URL | `allowedUrl`          | **REQUIRED.** Enter the URL of the page on which the content covered by the CA is published (`*` can be used in URL Pattern format). Multiple values can be specified, separated by commas. | `https://example.com/*` |
+| CA ID        | `credentialSubject.id`   | **OPTIONAL.** Specify a CA ID to update an existing CA. Do not specify a CA ID when issuing a new CA. If omitted, a CA ID is generated automatically. | `urn:uuid:78550fa7-f846-4e0f-ad5c-8d34461cb95b` |
+| CA Type      | `credentialSubject.type` | **REQUIRED.** Select the CA Type. The available input fields vary depending on the selected CA Type. | `Article` |
+| Target Type  | `target.type`            | **REQUIRED.** Select the Content Integrity Type. For guidance on selecting the appropriate type, see [Content Integrity Descriptor](../opb/content-integrity-descriptor/index.mdx) and [Content and HTML Elements Subject to Verification](../tutorial/ca-target.md). | `TextTargetIntegrity` |
+| CSS Selector | `target.cssSelector`     | **REQUIRED.** **OPTIONAL** for `ExternalResourceTargetIntegrity`. Enter the CSS selector that identifies the target element. For details on CSS selectors, see the [CSS Selectors section of Content and HTML Elements Subject to Verification](../tutorial/ca-target.md#about-css-selectors). | `#main` |
+| Content      | `target.content`         | **REQUIRED.** May be omitted if `target.integrity` is specified. Enter the target content data. If this field is provided without an integrity value, the integrity value is automatically calculated from the data entered in this field. | `data:text/html,<div id="main">Hello, world!</div>` |
+| Integrity    | `target.integrity`       | **OPTIONAL.** Enter the integrity value of the target content. For details on integrity values, see [Content and HTML Elements Subject to Verification](../tutorial/ca-target.md#about-integrity-1). | `sha256-GtNUUolQVlwIkQU9JknWkwkhfdiVmHr/BOnLFFHC5jI=` |
 
-##### CA Type ごとの項目（credentialSubject）
+##### CA Type-Specific Fields (credentialSubject)
 
-選択した CA Type に応じて、以下の項目が表示・利用可能になります。プロパティはすべて credentialSubject 配下です。
+The following fields are displayed and made available depending on the selected CA Type. All properties are under `credentialSubject`.
 
-| 項目                       | 対象 CA Type                                                                | プロパティ                       | 内容                                                                                                                                             | 入力例                                                |
-| -------------------------- | --------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| 見出し                     | `Article`、`Advertorial`                                                    | `headline`                       | **REQUIRED.** 記事の見出しを入力してください。                                                                                                   | `<記事のタイトル>`                                    |
-| 説明                       | `Article`、`Advertorial`、`OnlineAd`、`Audio`、`Image`、`Document`、`Video` | `description`                    | **REQUIRED.** コンテンツの説明を入力してください。                                                                                               | `<コンテンツの説明>`                                  |
-| 画像 URL                   | `Article`、`Advertorial`、`OnlineAd`、`Audio`、`Image`、`Document`、`Video` | `image.id`                       | **OPTIONAL.** コンテンツのサムネイル画像の URL を入力してください。                                                                              | `https://media.example.com/image.png`                 |
-| 画像 digestSRI             | `Article`、`Advertorial`、`OnlineAd`、`Audio`、`Image`、`Document`、`Video` | `image.digestSRI`                | **OPTIONAL.** 画像 URL を指定する場合は **REQUIRED.** 画像の完全性を保証するためのハッシュ値を入力してください。省略した場合は自動計算されます。 | `sha256-WNn1owxcJX6uwrNFOhPX+npz4j46s3a1cExjX5wWVxw=` |
-| ジャンル                   | `Article`、`Advertorial`、`OnlineAd`、`Audio`、`Image`、`Document`、`Video` | `genre`                          | **OPTIONAL.** ジャンルを入力してください。                                                                                                       | `Arts & Entertainment`                                |
-| 著者名                     | `Article`、`Advertorial`                                                    | `author`                         | **OPTIONAL.** 著者名を入力してください。カンマ区切りで複数指定できます。                                                                         | `John Doe`                                            |
-| 編集者名                   | `Article`、`Advertorial`                                                    | `editor`                         | **OPTIONAL.** 編集者名を入力してください。カンマ区切りで複数指定できます。                                                                       | `Jane Smith`                                          |
-| 公開日時                   | `Article`、`Advertorial`                                                    | `datePublished`                  | **OPTIONAL.** 公開日時を [`dateTimeStamp` データ型](../opb/context.md#the-datetimestamp-datatype)の形式で入力してください。                      | `2023-07-04T19:14:00Z`                                |
-| 更新日時                   | `Article`、`Advertorial`、`Audio`、`Image`、`Document`、`Video`             | `dateModified`                   | **OPTIONAL.** 更新日時を [`dateTimeStamp` データ型](../opb/context.md#the-datetimestamp-datatype)の形式で入力してください。                      | `2023-07-04T19:14:00Z`                                |
-| 広告タイトルまたはタイトル | `OnlineAd`、`Audio`、`Image`、`Document`、`Video`                           | `name`                           | **REQUIRED.** コンテンツのタイトル名を入力してください。                                                                                         | `<広告のタイトル>`                                    |
-| ランディングページ URL     | `OnlineAd`                                                                  | `landingPageUrl`                 | **OPTIONAL.** ランディングページの URL を入力してください。                                                                                      | `https://advertiser.example.com`                      |
-| 報告窓口 URL               | `OnlineAd`                                                                  | `adReportContact.id`             | **OPTIONAL.** 広告に対する報告窓口の URL を入力してください。                                                                                    | `https://ad.example.com/contact`                      |
-| 報告窓口名                 | `OnlineAd`                                                                  | `adReportContact.name`           | **OPTIONAL.** 広告に対する報告窓口の名前を入力してください。                                                                                     | `広告に対する報告窓口`                                |
-| 審査ガイドライン URL       | `OnlineAd`                                                                  | `adReviewGuidelines.id`          | **OPTIONAL.** 広告審査ガイドラインの URL を入力してください。                                                                                    | `https://ad.example.com/guidelines`                   |
-| 審査ガイドライン名         | `OnlineAd`                                                                  | `adReviewGuidelines.name`        | **OPTIONAL.** 広告審査ガイドラインの名前を入力してください。                                                                                     | `広告審査ガイドライン`                                |
-| ターゲティング方針 URL     | `OnlineAd`                                                                  | `targetingPolicy.id`             | **OPTIONAL.** ターゲティング方針に関するポリシーの URL を入力してください。                                                                      | `https://ad.example.com/targeting`                    |
-| ターゲティング方針名       | `OnlineAd`                                                                  | `targetingPolicy.name`           | **OPTIONAL.** ターゲティング方針に関するポリシーの名前を入力してください。                                                                       | `ターゲティング方針に関するポリシー`                  |
-| データ取扱い説明 URL       | `OnlineAd`                                                                  | `adDataHandlingPolicy.id`        | **OPTIONAL.** 広告配信に関する情報の取り扱いについての説明の URL を入力してください。                                                            | `https://ad.example.com/datahandling`                 |
-| データ取扱い説明名         | `OnlineAd`                                                                  | `adDataHandlingPolicy.name`      | **OPTIONAL.** 広告配信に関する情報の取り扱いについての説明の名前を入力してください。                                                             | `広告配信に関する情報の取り扱いについての説明`        |
-| 表示理由ページ URL         | `OnlineAd`                                                                  | `adDisplayRationale.page.id`     | **OPTIONAL.** 広告が表示されている理由の URL を入力してください。                                                                                | `https://ad.example.com/rationale`                    |
-| 表示理由ページ名           | `OnlineAd`                                                                  | `adDisplayRationale.page.name`   | **OPTIONAL.** 広告が表示されている理由の名前を入力してください。                                                                                 | `この広告が表示されている理由`                        |
-| 表示理由の説明             | `OnlineAd`                                                                  | `adDisplayRationale.description` | **OPTIONAL.** 広告が表示されている理由を入力してください。                                                                                       | `現在閲覧中のコンテンツと関連性が高いため。`          |
-| スポンサー名               | `Advertorial`                                                               | `sponsor`                        | **OPTIONAL.** スポンサー名を入力してください。カンマ区切りで複数入力可能です。                                                                   | `<スポンサー名>`                                      |
-| 作成日時                   | `Audio`、`Image`、`Document`、`Video`                                       | `dateCreated`                    | **OPTIONAL.** コンテンツが作成された日時を [`dateTimeStamp` データ型](../opb/context.md#the-datetimestamp-datatype)の形式で入力してください。    | `2023-07-04T19:14:00Z`                                |
-| 作成者名                   | `Audio`、`Image`、`Document`、`Video`                                       | `creator`                        | **OPTIONAL.** コンテンツの作成者を入力してください。                                                                                             | `山田花子`                                            |
-| 符号化形式                 | `Audio`、`Image`、`Document`、`Video`                                       | `encodingFormat`                 | **OPTIONAL.** コンテンツの符号化形式を入力してください。                                                                                         | `video/mp4`                                           |
+| Field | Applicable CA Types | Property | Description | Example |
+| ----- | ------------------- | -------- | ----------- | ------- |
+| Headline | `Article`, `Advertorial` | `headline` | **REQUIRED.** Enter the article headline. | `<Article headline>` |
+| Description | `Article`, `Advertorial`, `OnlineAd`, `Audio`, `Image`, `Document`, `Video` | `description` | **REQUIRED.** Enter a description of the content. | `<Content description>` |
+| Image URL | `Article`, `Advertorial`, `OnlineAd`, `Audio`, `Image`, `Document`, `Video` | `image.id` | **OPTIONAL.** Enter the URL of the content thumbnail image. | `https://media.example.com/image.png` |
+| Image digestSRI | `Article`, `Advertorial`, `OnlineAd`, `Audio`, `Image`, `Document`, `Video` | `image.digestSRI` | **OPTIONAL.** **REQUIRED** if an image URL is specified. Enter the hash value used to ensure image integrity. If omitted, it is calculated automatically. | `sha256-WNn1owxcJX6uwrNFOhPX+npz4j46s3a1cExjX5wWVxw=` |
+| Genre | `Article`, `Advertorial`, `OnlineAd`, `Audio`, `Image`, `Document`, `Video` | `genre` | **OPTIONAL.** Enter the genre. | `Arts & Entertainment` |
+| Author Name | `Article`, `Advertorial` | `author` | **OPTIONAL.** Enter the author's name. Multiple values can be specified, separated by commas. | `John Doe` |
+| Editor Name | `Article`, `Advertorial` | `editor` | **OPTIONAL.** Enter the editor's name. Multiple values can be specified, separated by commas. | `Jane Smith` |
+| Publication Date and Time | `Article`, `Advertorial` | `datePublished` | **OPTIONAL.** Enter the publication date and time in the format specified by the [`dateTimeStamp` datatype](../opb/context.md#the-datetimestamp-datatype). | `2023-07-04T19:14:00Z` |
+| Modification Date and Time | `Article`, `Advertorial`, `Audio`, `Image`, `Document`, `Video` | `dateModified` | **OPTIONAL.** Enter the modification date and time in the format specified by the [`dateTimeStamp` datatype](../opb/context.md#the-datetimestamp-datatype). | `2023-07-04T19:14:00Z` |
+| Ad Title or Title | `OnlineAd`, `Audio`, `Image`, `Document`, `Video` | `name` | **REQUIRED.** Enter the title of the content. | `<Ad title>` |
+| Landing Page URL | `OnlineAd` | `landingPageUrl` | **OPTIONAL.** Enter the URL of the landing page. | `https://advertiser.example.com` |
+| Ad Reporting Contact URL | `OnlineAd` | `adReportContact.id` | **OPTIONAL.** Enter the URL of the contact point for reporting the ad. | `https://ad.example.com/contact` |
+| Ad Reporting Contact Name | `OnlineAd` | `adReportContact.name` | **OPTIONAL.** Enter the name of the contact point for reporting the ad. | `Ad Reporting Contact` |
+| Ad Review Guidelines URL | `OnlineAd` | `adReviewGuidelines.id` | **OPTIONAL.** Enter the URL of the ad review guidelines. | `https://ad.example.com/guidelines` |
+| Ad Review Guidelines Name | `OnlineAd` | `adReviewGuidelines.name` | **OPTIONAL.** Enter the name of the ad review guidelines. | `Ad Review Guidelines` |
+| Targeting Policy URL | `OnlineAd` | `targetingPolicy.id` | **OPTIONAL.** Enter the URL of the targeting policy. | `https://ad.example.com/targeting` |
+| Targeting Policy Name | `OnlineAd` | `targetingPolicy.name` | **OPTIONAL.** Enter the name of the targeting policy. | `Targeting Policy` |
+| Ad Data Handling Policy URL | `OnlineAd` | `adDataHandlingPolicy.id` | **OPTIONAL.** Enter the URL of the explanation of how information related to ad delivery is handled. | `https://ad.example.com/datahandling` |
+| Ad Data Handling Policy Name | `OnlineAd` | `adDataHandlingPolicy.name` | **OPTIONAL.** Enter the name of the explanation of how information related to ad delivery is handled. | `Ad Data Handling Policy` |
+| Ad Display Rationale Page URL | `OnlineAd` | `adDisplayRationale.page.id` | **OPTIONAL.** Enter the URL of the page explaining why the ad is displayed. | `https://ad.example.com/rationale` |
+| Ad Display Rationale Page Name | `OnlineAd` | `adDisplayRationale.page.name` | **OPTIONAL.** Enter the name of the page explaining why the ad is displayed. | `Why This Ad Is Displayed` |
+| Ad Display Rationale Description | `OnlineAd` | `adDisplayRationale.description` | **OPTIONAL.** Enter the reason why the ad is displayed. | `Because it is highly relevant to the content you are currently viewing.` |
+| Sponsor Name | `Advertorial` | `sponsor` | **OPTIONAL.** Enter the sponsor's name. Multiple values can be specified, separated by commas. | `<Sponsor name>` |
+| Creation Date and Time | `Audio`, `Image`, `Document`, `Video` | `dateCreated` | **OPTIONAL.** Enter the date and time when the content was created in the format specified by the [`dateTimeStamp` datatype](../opb/context.md#the-datetimestamp-datatype). | `2023-07-04T19:14:00Z` |
+| Creator Name | `Audio`, `Image`, `Document`, `Video` | `creator` | **OPTIONAL.** Enter the name of the content creator. | `Hanako Yamada` |
+| Encoding Format | `Audio`, `Image`, `Document`, `Video` | `encodingFormat` | **OPTIONAL.** Enter the encoding format of the content. | `video/mp4` |
 
-:::info[注意]
+:::info[Caution]
 
-`OnlineAd` では `name` 、 `description` 、 `image` プロパティはそれぞれ OPTIONAL ですが、3つのうち少なくとも1つを含まなければなりません (MUST)。
-
-:::
-
-### Site Profile タブ
-
-Site Profile タブでは、SP を発行することができます。各項目の仕様は [Website Profile (WSP) データモデル](/opb/website-profile/#properties)および [Site Profile (SP)](/opb/site-profile/)をご確認ください。
-
-:::note
-
-Site Profile タブでは、Playground 環境を利用した SP のみの発行となるため、発行した SP は本番環境では使用できません。詳しくは [Playground のガイド](../playground.md)を参照してください。
-また、本番用の SP を発行したい場合は [Site Profile の設置](../tutorial/sp-setup-guide.md)を参照してください。
+For `OnlineAd`, the `name`, `description`, and `image` properties are individually OPTIONAL, but at least one of these three properties MUST be included.
 
 :::
 
-#### 項目入力と JSON 入力
+### Site Profile Tab
 
-入力フォームでは、**項目入力** と **JSON 入力** の両方に対応しています。
-各プロパティの詳細な仕様は、[Website Profile (WSP) データモデル](/opb/website-profile/#properties)および [Site Profile (SP)](/opb/site-profile/)をご確認ください。
-
-##### Website Profile の項目
-
-| 項目           | プロパティ                          | 内容                                                                                                                     | 入力例                                                |
-| -------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| 発行者         | `issuer`                            | **REQUIRED.** Web サイト保有組織の [OP ID](../opb/op-id.md) を入力してください。                                         | `dns:example.com`                                     |
-| Web サイト URL | `credentialSubject.id`              | **REQUIRED.** Web サイトの URL を入力してください。                                                                      | `https://example.com`                                 |
-| 掲載オリジン   | `credentialSubject.allowedOrigin`   | **REQUIRED.** SP を配置するオリジンを入力してください。カンマ区切りで複数指定できます。                                  | `https://example.com`                                 |
-| 言語           | `@language`                         | **SHOULD.** 使用している言語を入力してください。これはトップレベルのプロパティではなく、 `@context` の末尾に入る値です。 | `en-US`                                               |
-| サイト名       | `credentialSubject.name`            | **REQUIRED.** Web サイトの名称を入力してください。                                                                       | `サンプル Web サイト`                                 |
-| 説明           | `credentialSubject.description`     | **OPTIONAL.** Web サイトの説明を入力してください。                                                                       | `<Webサイトの説明>`                                   |
-| 画像 URL       | `credentialSubject.image.id`        | **OPTIONAL.** Web サイトのサムネイル画像の URL を入力してください。                                                      | `https://media.example.com/image.png`                 |
-| 画像 digestSRI | `credentialSubject.image.digestSRI` | **OPTIONAL.** 画像 URL を指定する場合は **REQUIRED.** 画像の完全性を保証するためのハッシュ値を入力してください。         | `sha256-Upwn7gYMuRmJlD1ZivHk876vXHzokXrwXj50VgfnMnY=` |
-
-##### Originator Profile Set の項目
-
-Originator Profile Set の項目として使用する Core Profile / Profile Annotation / Web Media Profile については [Playground の `/sp` エンドポイント](https://playground.originator-profile.org/#tag/sp)に記載のある値を使用してください。
-
-| 項目                | プロパティ    | 内容                                                                                | 入力例   |
-| ------------------- | ------------- | ----------------------------------------------------------------------------------- | -------- |
-| Core Profile        | `core`        | **REQUIRED.** [Core Profile](../opb/cp.md) を入力してください。                     | `eyJ...` |
-| Profile Annotations | `annotations` | **OPTIONAL.** [Profile Annotation](../opb/pa.md) を入力してください。               | `eyJ...` |
-| Web Media Profile   | `media`       | **OPTIONAL.** [Web Media Profile](../opb/web-media-profile.md) を入力してください。 | `eyJ...` |
-
-### インポート機能
-
-Content Attestation タブおよび Site Profile タブの右上にある「インポート」ボタンから、発行済み（署名済み）の CA または SP を読み込むことができます。
-
-1. 「インポート」ボタンを押下してダイアログを開きます。
-2. ダイアログに以下の形式でデータを貼り付けます。
-
-- **Content Attestation タブの場合:** JWT 文字列（例: `eyJ...`）
-  ※Playground の出力形式（`["eyJ..."]`）からコピーする場合は、外側の配列の括弧や引用符を除いた文字列のみを貼り付けてください。
-- **Site Profile タブの場合:** JSON（例: `{"originators": [...], "sites": ["eyJ...", ...]}`）
-
-3. 「取り込む」ボタンを押下すると、入力フォームに反映され、内容を再編集することができます。
+The Site Profile tab allows you to issue SPs. For the specifications of each field, see the [Website Profile (WSP) Data Model](/opb/website-profile/#properties) and [Site Profile (SP)](/opb/site-profile/).
 
 :::note
-インポート機能にて既存の CA/SP を読み込むと `integrity` や `CA ID` が残った状態で編集が可能になります。
-`Content` を変更する場合は、古い `integrity` が残ったまま署名されないよう、必要に応じて値を削除（クリア）または更新してください。
-また、`CA ID` が残ったままだと、新規発行ではなく更新として扱われるためご注意ください。
+
+The Site Profile tab supports SP issuance only in the Playground environment. Therefore, SPs issued using this tab cannot be used in production environments. For details, see the [Playground Guide](../playground.md).
+To issue SPs for production use, see [Site Profile Setup](../tutorial/sp-setup-guide.md).
+
+:::
+
+#### Field Input and JSON Input
+
+The input form supports both **field input** and **JSON input**.
+For detailed specifications of each property, see the [Website Profile (WSP) Data Model](/opb/website-profile/#properties) and [Site Profile (SP)](/opb/site-profile/).
+
+##### Website Profile Fields
+
+| Field | Property | Description | Example |
+| ----- | -------- | ----------- | ------- |
+| Issuer | `issuer` | **REQUIRED.** Enter the [OP ID](../opb/op-id.md) of the organization that owns the website. | `dns:example.com` |
+| Website URL | `credentialSubject.id` | **REQUIRED.** Enter the URL of the website. | `https://example.com` |
+| Publication Origin | `credentialSubject.allowedOrigin` | **REQUIRED.** Enter the origin where the SP is deployed. Multiple values can be specified, separated by commas. | `https://example.com` |
+| Language | `@language` | **SHOULD.** Enter the language used. This is not a top-level property but a value included at the end of `@context`. | `en-US` |
+| Website Name | `credentialSubject.name` | **REQUIRED.** Enter the name of the website. | `Sample Website` |
+| Description | `credentialSubject.description` | **OPTIONAL.** Enter a description of the website. | `<Website description>` |
+| Image URL | `credentialSubject.image.id` | **OPTIONAL.** Enter the URL of the website thumbnail image. | `https://media.example.com/image.png` |
+| Image digestSRI | `credentialSubject.image.digestSRI` | **OPTIONAL.** **REQUIRED** if an image URL is specified. Enter the hash value used to ensure image integrity. | `sha256-Upwn7gYMuRmJlD1ZivHk876vXHzokXrwXj50VgfnMnY=` |
+
+##### Originator Profile Set Fields
+
+For the Core Profile, Profile Annotation, and Web Media Profile used in the Originator Profile Set, use the values documented in the [Playground `/sp` endpoint](https://playground.originator-profile.org/#tag/sp).
+
+| Field | Property | Description | Example |
+| ----- | -------- | ----------- | ------- |
+| Core Profile | `core` | **REQUIRED.** Enter the [Core Profile](../opb/cp.md). | `eyJ...` |
+| Profile Annotations | `annotations` | **OPTIONAL.** Enter the [Profile Annotation](../opb/pa.md). | `eyJ...` |
+| Web Media Profile | `media` | **OPTIONAL.** Enter the [Web Media Profile](../opb/web-media-profile.md). | `eyJ...` |
+
+### Import Functionality
+
+You can import previously issued (signed) CAs or SPs using the "Import" button in the upper-right corner of the Content Attestation and Site Profile tabs.
+
+1. Click the "Import" button to open the dialog.
+2. Paste the data into the dialog in the following format:
+
+- **Content Attestation tab:** A JWT string (e.g., `eyJ...`).
+  When copying from the Playground output format (`["eyJ..."]`), paste only the JWT string, without the surrounding array brackets or quotation marks.
+- **Site Profile tab:** JSON (e.g., `{"originators": [...], "sites": ["eyJ...", ...]}`).
+
+3. Click the "Import" button to populate the input form, allowing you to edit the content again.
+
+:::note
+
+When an existing CA or SP is imported, the existing `integrity` and `CA ID` values are retained for editing.
+If you modify `Content`, clear or update the `integrity` value as necessary to avoid signing the modified content with an outdated integrity value.
+Also, note that retaining the `CA ID` causes the issuance to be treated as an update rather than a new issuance.
+
 :::
