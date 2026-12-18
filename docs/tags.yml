@@ -12,6 +12,8 @@ Profile Annotation:
   label: Profile Annotation
 Web Media Specific Model:
   label: Web Media Specific Model
+oplens:
+  label: OPLENS
 inspector:
   label: OP Inspector
 wordpress:
