@@ -12,9 +12,13 @@ Profile Annotation:
   label: Profile Annotation
 Web Media Specific Model:
   label: Web Media Specific Model
+oplens:
+  label: OPLENS
 inspector:
   label: OP Inspector
 wordpress:
   label: WordPress plugin
+ca-client:
+  label: CA Client
 npm:
   label: npm packages
