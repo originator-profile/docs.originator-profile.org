@@ -1,6 +1,6 @@
 ---
 sidebar_position: 1
-original: https://github.com/originator-profile/docs.originator-profile.org/blob/484ee39/docs/debugger.md
+original: https://github.com/originator-profile/docs.originator-profile.org/blob/732cd0b/docs/toolkit/debugger.md
 ---
 
 # Debugger

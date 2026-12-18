@@ -1,5 +1,5 @@
 ---
-original: https://github.com/originator-profile/docs.originator-profile.org/blob/4cf4313/docs/site-cases/wordpress.md
+original: https://github.com/originator-profile/docs.originator-profile.org/blob/732cd0b/docs/site-cases/wordpress.md
 ---
 
 # WordPress Plugin (CA Manager)
