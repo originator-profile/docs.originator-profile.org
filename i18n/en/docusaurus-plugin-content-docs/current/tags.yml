@@ -18,5 +18,7 @@ inspector:
   label: OP Inspector
 wordpress:
   label: WordPress plugin
+ca-client:
+  label: CA Client
 npm:
   label: npm packages
