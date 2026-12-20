@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Originator Profile Framework &mdash; Email Use Case Specification v0.3 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Email Use Case Specification v0.4 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/email/",
         shortName: "op-email",
-        publishDate: "2026-12-06",
+        publishDate: "2026-12-21",
         github: "https://github.com/originator-profile/doc-opf-email",
 
         editors: [ {
@@ -30,12 +30,16 @@
           "OPF-AOV": {
             title: "Originator Profile Framework — Architectural Overview",
             href: "https://docs.originator-profile.org/aov/",
-            publisher: "Originator Profile Collaborative Innovation Partnership"
+            publisher: "Originator Profile Collaborative Innovation Partnership",
+            authors: ["Shigeya Suzuki", "Michiko Kuriyama"],
+            date: "2026"
           },
           "OPF-CORE": {
             title: "Originator Profile Framework — Core Specification",
             href: "https://docs.originator-profile.org/core/",
-            publisher: "Originator Profile Collaborative Innovation Partnership"
+            publisher: "Originator Profile Collaborative Innovation Partnership",
+            authors: ["Shigeya Suzuki"],
+            date: "2026"
           },
           "OPF-WEB-MEDIA": {
             title: "Originator Profile Framework — Web Media Use Case Specification",
@@ -45,6 +49,7 @@
           "OPF-DNS": {
             title: "DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles",
             href: "https://datatracker.ietf.org/doc/draft-shigeya-dns-opkey/",
+            authors: ["Shigeya Suzuki"],
             date: "2026-12-06",
             status: "Individual Internet-Draft, work in progress"
           },
@@ -140,13 +145,13 @@
         and as of what time validity and revocation are judged.
       </p>
       <p>
-        It introduces no new profile document and adds no record to the DNS
+        It adds no [=Profile Document=] to the [=Originator Profile=] and adds no record to the DNS
         design of the framework. What it adds is the binding between the
         sending domain and the originator of the message, and the rules for
         where and when a message is verified. The general model, the data models and the DNS
-        procedures on which this specification builds are defined in the
-        Architectural Overview [[OPF-AOV]] and the Core Specification
-        [[OPF-CORE]] and are not repeated here.
+        procedures on which this specification builds are described in the
+        Architectural Overview [[?OPF-AOV]] and specified in the Core
+        Specification [[OPF-CORE]] and are not repeated here.
       </p>
     </section>
 
@@ -169,7 +174,7 @@
         <strong>What has been checked.</strong> The data models and the DNS
         layer on which this document builds have been exercised in an
         experimental implementation and measured against signed test zones in
-        a local laboratory. The checks cover the documents of an
+        a local laboratory. The checks cover the [=Profile Documents=] of an
         [=Originator Profile=], the verification procedure and DNS records of
         the Core Specification [[OPF-CORE]], and the DNSSEC outcomes this
         document relies on. A proof of concept composes and signs a message as
@@ -216,12 +221,14 @@
         The Originator Profile Framework lets a [=Recipient=] of content learn,
         from data that the [=Originator=] itself presents, who the
         [=Originator=] of that content is and what third parties have
-        validated about that [=Originator=]. The Architectural Overview [[OPF-AOV]] describes the general
+        validated about that [=Originator=]. The Architectural Overview [[?OPF-AOV]] describes the general
         model. The Core Specification [[OPF-CORE]] specifies the part of the
         framework that every use case shares, and leaves what depends on how
         content is delivered to a [=Use Case Specification=] for each way of
         delivering it. This document is the [=Use Case
-        Specification=] for electronic mail.
+        Specification=] for electronic mail. The model that it defines, which
+        applies the Base Model [[?OPF-AOV]] to email signed with S/MIME
+        [[RFC8551]], is the <dfn class="lint-ignore">Email Specific Model</dfn>.
       </p>
       <p>
         In outline, the design of this use case consists of four things.
@@ -271,7 +278,7 @@
           This document is a [=Use Case Specification=] in the sense of the Core
           Specification [[OPF-CORE]]: it applies that document to one way of
           delivering content. For that way, it defines the matters the Core
-          Specification leaves to a [=Use Case Specification=]: how the documents
+          Specification leaves to a [=Use Case Specification=]: how the [=Profile Documents=]
           of an [=Originator Profile=] are delivered, under what identity the
           content is presented and how that identity is bound to the
           [=Originator=], where and when verification happens, and what
@@ -284,8 +291,9 @@
         <ul>
           <li>
             The Base Model and the data models of the [=Core Profile=] and
-            the [=Profile Annotation=] are defined in the Architectural
-            Overview [[OPF-AOV]]. The terms this document uses are defined in
+            the [=Profile Annotation=] are described in the Architectural
+            Overview [[?OPF-AOV]] and specified in the Core Specification
+            [[OPF-CORE]]. The terms this document uses are defined in
             the Core Specification [[OPF-CORE]] and, for the terms of the web
             media use case, in [[OPF-WEB-MEDIA]].
           </li>
@@ -394,6 +402,12 @@
             Profile Issuer</a>.
           </dd>
 
+          <dt><dfn>current</dfn></dt>
+          <dd>
+            Imported. See <a data-cite="OPF-CORE#dfn-current">[[OPF-CORE]],
+            current</a>.
+          </dd>
+
           <dt><dfn data-lt="Identities">Identity</dfn></dt>
           <dd>
             Imported. See <a data-cite="OPF-CORE#dfn-identity">[[OPF-CORE]],
@@ -470,6 +484,13 @@
             Identity</a>.
           </dd>
 
+          <dt><dfn data-lt="Profile Documents">Profile Document</dfn></dt>
+          <dd>
+            Imported. See <a
+            data-cite="OPF-CORE#dfn-profile-documents">[[OPF-CORE]], Profile
+            Document</a>.
+          </dd>
+
           <dt><dfn data-lt="Profile Annotations">Profile Annotation</dfn></dt>
           <dd>
             Imported. See <a
@@ -488,6 +509,12 @@
           <dd>
             Imported. See <a data-cite="OPF-CORE#dfn-recipient">[[OPF-CORE]],
             Recipient</a>.
+          </dd>
+
+          <dt><dfn>retired</dfn></dt>
+          <dd>
+            Imported. See <a data-cite="OPF-CORE#dfn-retired">[[OPF-CORE]],
+            retired</a>.
           </dd>
 
           <dt><dfn data-lt="Revocation Records">Revocation Record</dfn></dt>
@@ -545,6 +572,12 @@
             in this specification; it is listed here because <a
             href="#differences"></a> names it.
           </dd>
+
+          <dt><dfn>withdrawn</dfn></dt>
+          <dd>
+            Imported. See <a data-cite="OPF-CORE#dfn-withdrawn">[[OPF-CORE]],
+            withdrawn</a>.
+          </dd>
         </dl>
       </section>
 
@@ -584,7 +617,7 @@
           <dt><dfn data-lt="Times of Judgement">Time of Judgement</dfn></dt>
           <dd>
             The [=Time of Judgement=] of a verification is the point in time
-            against which the [=Signature Validity Periods=] of the documents
+            against which the [=Signature Validity Periods=] of the [=Profile Documents=]
             of an [=Originator Profile=] are tested. In this use case it is the time
             of display or the [=Mail Client=]'s recorded time of receipt; see
             <a href="#time-of-judgement"></a>. The
@@ -681,8 +714,8 @@
           The S/MIME signature, which protects the body of the message and
           with it the presence and the contents of the bundle, asserts that
           this bundle was attached to this message by this signer. The
-          signature of each issuer on a document in the bundle asserts that
-          the issuer endorsed the party, or the key, that the document names.
+          signature of each issuer on a [=Profile Document=] in the bundle asserts that
+          the issuer endorsed the party, or the key, that the [=Profile Document=] names.
           The second is independent of the first, so the fact that the [=Core
           Profile=] that carries the signing key is itself covered by a
           signature made with that key raises no circularity. Placing the bundle outside the signature
@@ -772,12 +805,12 @@
         <h3>The Originator Profile Bundle</h3>
         <p>
           <strong>What the bundle carries.</strong> An [=Originator=] MUST
-          include in its [=Originator Profile Bundle=]
-          the documents that the Core Specification defines an [=Originator
+          include, in its [=Originator Profile Bundle=],
+          the [=Profile Documents=] that the Core Specification defines an [=Originator
           Profile Bundle=] to carry (<a
           data-cite="OPF-CORE#originator-profile-bundle">[[OPF-CORE]],
           Originator Profile Bundle</a>). The format of each of
-          these documents is defined in the Core Specification [[OPF-CORE]].
+          these [=Profile Documents=] is defined in the Core Specification [[OPF-CORE]].
         </p>
         <p>
           <strong>The whole chain travels with the message.</strong> An
@@ -976,7 +1009,8 @@
           under DMARC through DKIM, in strict alignment.
         </p>
 
-         An [=Originator=] MUST ensure
+        <p>
+          <strong>The names in the DNS.</strong> An [=Originator=] MUST ensure
           that the following two names resolve as authenticated data through
           any CNAME or delegation they pass through, as a record where one exists and as an
           authenticated denial where none does:
@@ -1064,7 +1098,9 @@
           <strong>Keeping the message verifiable.</strong> The [=Originator=]
           SHOULD keep publishing the key of a DKIM selector it no longer signs
           with for as long as messages signed under that selector might still
-          be verified. Publishing the record with an empty <code>p=</code> tag,
+          be verified. A selector holds one key record, as [[RFC6376]]
+          requires; a new key is published under a new selector rather than
+          beside the old one. Publishing the record with an empty <code>p=</code> tag,
           which [[RFC6376]] reads as revoked, ends its publication as removing
           the record does. The [=Originator=] SHOULD either omit the
           <code>x=</code> tag of [[RFC6376]] from its DKIM signatures or set
@@ -1229,7 +1265,9 @@
           as updated by [[RFC8301]] and [[RFC8463]], defines. A signature made
           with rsa-sha1, or with an RSA key of fewer than 1024 bits, does not
           verify, and a [=Verifier=] implements ed25519-sha256, as [[RFC8463]]
-          requires of a verifier.
+          requires of a verifier. Where the answer for the key of a signature
+          holds more than one key record, the signature verifies if it
+          verifies under any of them.
         </p>
 
         <p>
@@ -1265,8 +1303,9 @@
           <li>
             no DKIM signature counts under this section; this includes a
             signature whose key an authenticated denial shows to be no longer
-            published, as after the key has been replaced, and one whose
-            <code>x=</code> has passed;
+            published, as after the key has been replaced, one whose key record
+            has an empty <code>p=</code> tag, and one whose <code>x=</code>
+            has passed;
           </li>
           <li>
             the message has no [=Sending Domain=], having no From header
@@ -1292,6 +1331,14 @@
           earlier step of that procedure has failed, whether or not it is
           aligned.
         </p>
+        <div class="note" title="DMARC fail is not a failure here">
+          The results <code>fail</code> and <code>none</code> are those of this
+          specification, not DMARC results [[RFC9989]]. A message whose DMARC
+          result is <code>fail</code> is not aligned, and its result here is
+          <code>none</code>, unless the DMARC policy record or the key of a
+          signature that counts cannot be obtained as authenticated data; that
+          message fails.
+        </div>
         <div class="note" title="Reliance on the receiving side">
           The sender of a message under this specification controls its own
           deployment and can be required to sign with DKIM
@@ -1324,7 +1371,7 @@
           authenticated data (<a href="#alignment"></a>). The [=Originator=] MUST have the zone signed so
           that the absence of a name in it is shown by an authenticated
           denial: with NSEC records, or with NSEC3 records without the
-          Opt-Out flag [[?RFC5155]].
+          Opt-Out flag [[RFC5155]].
         </p>
         <p>
           <strong>Present only from a Secure answer, absent only from an
@@ -1563,15 +1610,16 @@
           </li>
           <li>
             <strong>Verify the Accreditation Chains locally.</strong> Verify
-            each [=Accreditation Chain=] from the documents of the
+            each [=Accreditation Chain=] from the [=Profile Documents=] of the
             [=Originator Profile Bundle=] alone, as the general procedure
             requires (<a
             data-cite="OPF-CORE#chain-verification">[[OPF-CORE]],
             Accreditation Chain Verification and Caching</a>). The chain is
             verified downward, from a [=Root Core Profile=] the [=Verifier=]
-            accepts, issuer by issuer, to the issuer whose document is being
+            accepts, issuer by issuer, to the issuer whose [=Profile Document=] is being
             verified, whatever the order in which the bundle carries those
-            documents. No query is made for
+            [=Profile Documents=].
+            No query is made for
             an issuer whose chain has not been verified; for a [=Root
             Issuer=], its [=Root Core Profile=] serves as that chain.
             This is unrelated to
@@ -1735,7 +1783,7 @@
               <strong>Verify the Content Attestation.</strong> The S/MIME
               signature stands for the [=Content Attestation=]; it was
               verified in step 1 and its key matched in step 3. Check, as in
-              the general procedure, that the key is current for the [=Core
+              the general procedure, that the key is [=current=] for the [=Core
               Profile=]: that the [=Originator Key Record=] retrieved in
               step 6 lists its [=Key Identifier=]. In this specification the
               [=Key Identifier=] is derived by the [=Verifier=] from the
@@ -1744,9 +1792,12 @@
               the period that the general procedure makes is not made, since
               the S/MIME signature states no [=Signature Validity Period=]
               (<a data-cite="OPF-CORE#procedure">[[OPF-CORE]], Procedure</a>,
-              step 7); in every other respect this step is as in the general
+              step 7). Nothing is checked in its place; the S/MIME layer
+              judges the signer's certificate (<a href="#message-certificate"></a>).
+              In every other respect this step is as in the general
               procedure.
             </p>
+
 
           </li>
           <li>
@@ -1920,12 +1971,15 @@
           Model and Time Constraints</a>), which apply in this use case as
           they stand. First, the validity of a
           [=Profile Annotation=] lies within that of the [=Core Profile=] it
-          annotates. Second, the record of a retired key is kept until the
+          annotates. Second, the record of a [=retired=] key is kept until the
           [=Core Profile=] that carries it has expired, with the retention
-          margin and the exceptions that document states. Third, an issuer's
-          keys overlap for the period it requires. The second of these
-          governs what can be verified after the fact
-          (<a href="#re-verification"></a>): a retired key is not withdrawn,
+          margin and the exceptions that document states. Third, an issuer
+          keeps a [=Key Identifier=] in its [=Issuer Key Record=] for as long
+          as the Core Specification requires. Fourth, an issuer publishes a
+          record before issuing the [=Profile Document=] that depends on it,
+          and lets the period the Core Specification states pass between the
+          two. The second of these governs what can be verified after the fact
+          (<a href="#re-verification"></a>): a [=retired=] key is not [=withdrawn=],
           so a message signed with it still passes step 7 of
           <a href="#verification-procedure"></a>.
         </p>
@@ -1936,7 +1990,7 @@
         <h3>Keeping a Replaced Key as Retired or Withdrawing It</h3>
         <p>
           <strong>Email keeps a replaced key as retired.</strong> In this use
-          case an [=Originator=] SHOULD keep a replaced key as a retired key
+          case an [=Originator=] SHOULD keep a replaced key as a [=retired=] key
           rather than withdraw it, since a message that has been delivered
           cannot be signed again. A message signed with the
           replaced key then remains verifiable until the earlier [=Core
@@ -1955,9 +2009,9 @@
         </p>
         <p>
           <strong>A retired key is of use only while its Core Profile is
-          current.</strong> The [=Core Profile=] that carries a retired key
+          in force.</strong> The [=Core Profile=] that carries a [=retired=] key
           has itself to be valid at the [=Time of Judgement=], so the key is
-          of use only while that profile is current; verification beyond that
+          of use only while that profile is in force; verification beyond that
           point falls into the
           second and third stages of <a href="#re-verification"></a>.
         </p>
@@ -2242,7 +2296,7 @@
           therefore cannot substitute a bundle or add one, because either is a
           change to signed content. Nor is there a retrieval for such an
           attacker to block or to watch. For the same reason, the displacement
-          of genuine documents, that is, crowding them out with others, beyond
+          of genuine [=Profile Documents=], that is, crowding them out with others, beyond
           the bounds that the Core Specification [[OPF-CORE]] describes is
           open to the sender alone.
         </p>
@@ -2274,7 +2328,8 @@
         <p>
           Past that point the ordering of
           the general procedure applies, under which no DNS query is made on
-          behalf of a document whose signature has not been verified locally,
+          behalf of a [=Profile Document=] or [=Content Attestation=] whose
+          signature has not been verified locally,
           and the consequences are those the Core Specification [[OPF-CORE]]
           states. The queries of the DMARC evaluation fall under the same
           ordering: the DKIM selector and the <code>d=</code> domain are
@@ -2302,7 +2357,7 @@
         <p>
           This is what makes the binding independent of the [=Core Profile
           Issuer=], an independence the Core Specification [[OPF-CORE]]
-          requires each [=Use Case Specification=] to state. A [=Core
+          has each [=Use Case Specification=] state. A [=Core
           Profile=] issued for an [=Identity=] it should not have been issued
           for is of use only to an attacker who can also send aligned mail
           from that [=Identity=]. That is a second and separate failure, in
@@ -2480,7 +2535,7 @@
           A client that did not meet the requirement has no such bound. Taking
           an unauthenticated indication of validation, such as the AD bit in a
           plaintext answer, leaves every DNS answer in the attacker's choice.
-          The framework then adds nothing to what the documents in the
+          The framework then adds nothing to what the [=Profile Documents=] in the
           [=Originator Profile Bundle=] already assert; the Core Specification
           [[OPF-CORE]] states this as the reason for the requirement.
         </p>
@@ -2601,7 +2656,7 @@
           Apart from the recipient's own provider, which sees the message
           being fetched, nothing in mail discloses when a message is read. A
           message is delivered before it is read, the reading happens on the
-          recipient's own systems, and the documents of an [=Originator
+          recipient's own systems, and the [=Profile Documents=] of an [=Originator
           Profile=] are not fetched from anywhere when it happens
           (<a href="#bundle"></a>). What is left is the DNS queries. Verifying
           at display gives them the timing of the reading, so that an event
@@ -2654,10 +2709,11 @@
           [[OPF-CORE]] names for any query.
         </p>
         <p>
-          The [=Originator=]'s own zone sees those queries in the aggregate its
-          resolvers produce, reduced by caching, since one record serves every
-          message from that [=Originator=]. It does not learn which
-          [=Recipient=] asked, because the query reaches it from a resolver.
+          The [=Originator=]'s own zone sees those queries in the aggregate that
+          the resolvers that query it produce, reduced by caching, since one
+          record serves every message from that [=Originator=]. It does not
+          learn which [=Recipient=] asked, because the query reaches it from a
+          resolver.
         </p>
         <p>
           The queries of the DMARC evaluation name the domain of the From
@@ -2879,7 +2935,7 @@
             </td>
             <td>
               The [=Core Profile=] and its [=Profile Annotations=]. The Email
-              [=Use Case Specification=] adds no document to it
+              [=Use Case Specification=] adds no [=Profile Document=] to it
             </td>
           </tr>
           <tr>
@@ -2903,6 +2959,88 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section id="changes" class="appendix informative">
+      <h2>Changes</h2>
+      <section id="changes-0.3-0.4">
+        <h3>Changes from v0.3 to v0.4</h3>
+        <ul>
+          <li>
+            The term [=Profile Document=] is imported from the Core
+            Specification [[OPF-CORE]], and the signed documents of an
+            [=Originator Profile=] and of an [=Originator Profile Bundle=] are
+            called [=Profile Documents=] throughout
+            (<a href="#terminology-imported"></a>).
+          </li>
+          <li>
+            The text states that a DKIM selector holds one key record, and
+            that a new key is published under a new selector rather than beside
+            the old one (<a href="#presented-identity"></a>).
+          </li>
+          <li>
+            Where the answer for the key of a DKIM signature holds more than
+            one key record, the signature verifies if it verifies under any of
+            them (<a href="#alignment"></a>).
+          </li>
+          <li>
+            A DKIM signature whose key record has an empty <code>p=</code> tag
+            is listed among the signatures that do not count
+            (<a href="#alignment"></a>).
+          </li>
+          <li>
+            A note tells the results <code>fail</code> and <code>none</code>
+            of this specification apart from DMARC results
+            (<a href="#alignment"></a>).
+          </li>
+          <li>
+            The Architectural Overview [[?OPF-AOV]] is now an informative
+            reference, and RFC 5155 [[RFC5155]], on which the requirement on
+            the signing of the zone depends, a normative one
+            (<a href="#sending-domain-zone"></a>).
+          </li>
+          <li>
+            The invariants on issuance name all four invariants of the Core
+            Specification, adding that an issuer publishes a record before
+            issuing the [=Profile Document=] that depends on it
+            (<a href="#validity-invariants"></a>).
+          </li>
+          <li>
+            The Introduction defines the [=Email Specific Model=], the model
+            that this specification defines (<a href="#introduction"></a>).
+          </li>
+          <li>
+            In step 7 of the verification procedure, the text states that
+            nothing is checked in place of the [=Signature Validity Period=]
+            of the [=Content Attestation=], and that the S/MIME layer judges
+            the signer's certificate (<a href="#verification-procedure"></a>).
+          </li>
+          <li>Editorial changes throughout.</li>
+        </ul>
+      </section>
+      <section id="changes-0.2-0.3">
+        <h3>Changes from v0.2 to v0.3</h3>
+        <ul>
+          <li>
+            The reference [[?OPF-DNS]] is updated to its revision -01, which
+            defines no new resource record type; how the framework's DNS
+            records are represented in the DNS is left to it, and this
+            document refers to each record by its role
+            (<a href="#relationship-to-other-documents"></a>,
+            <a href="#security"></a>).
+          </li>
+          <li>
+            In step 7 of the verification procedure, the check of the
+            [=Signature Validity Period=] that the general procedure makes is
+            not made, since the S/MIME signature states none
+            (<a href="#verification-procedure"></a>).
+          </li>
+        </ul>
+      </section>
+      <section id="changes-initial">
+        <h3>Initial Version</h3>
+        <p>v0.2 is the initial version of this document.</p>
+      </section>
     </section>
   </body>
 </html>
