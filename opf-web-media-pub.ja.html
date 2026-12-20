@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <title>Originator Profile Framework &mdash; Web Media Use Case Specification v0.3 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Web Media Use Case Specification v0.4 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/ja/web-media/",
         shortName: "op-web-media",
-        publishDate: "2026-12-06",
+        publishDate: "2026-12-21",
         github: "https://github.com/originator-profile/doc-opf-web-media",
         lang: "ja",
 
@@ -52,12 +52,16 @@
           "OPF-AOV": {
             title: "Originator Profile Framework — Architectural Overview",
             href: "https://docs.originator-profile.org/aov/",
-            publisher: "Originator Profile Collaborative Innovation Partnership"
+            publisher: "Originator Profile Collaborative Innovation Partnership",
+            authors: ["Shigeya Suzuki", "Michiko Kuriyama"],
+            date: "2026"
           },
           "OPF-CORE": {
             title: "Originator Profile Framework — Core Specification",
             href: "https://docs.originator-profile.org/core/",
-            publisher: "Originator Profile Collaborative Innovation Partnership"
+            publisher: "Originator Profile Collaborative Innovation Partnership",
+            authors: ["Shigeya Suzuki"],
+            date: "2026"
           },
           "OPF-EMAIL": {
             title: "Originator Profile Framework — Email Use Case Specification",
@@ -82,6 +86,7 @@
           "OPF-DNS": {
             title: "DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles",
             href: "https://datatracker.ietf.org/doc/draft-shigeya-dns-opkey/",
+            authors: ["Shigeya Suzuki"],
             date: "2026-12-06",
             status: "Individual Internet-Draft, work in progress"
           },
@@ -166,13 +171,10 @@
     <section id="abstract">
       <p>
         本文書は Originator Profile Framework の Web Media
-        [=Use Case Specification=] である。Use Case Specification とは、
-        Core Specification の上に立って、framework を一つのユースケースに
-        当てはめる仕様をいう。本文書は、website 上で公開され web ページの中で
-        [=Recipient=] に提示されるコンテンツに、この framework を当てはめた仕様
+        [=Use Case Specification=] であり、website 上で公開され web ページの中で
+        [=Recipient=] に提示されるコンテンツにこの framework を当てはめた仕様
         である。本文書は、Originator Profile がそのようなページの中でどのように
-        運ばれるか、[=Verifier=]（Recipient に代わって Originator Profile と
-        Content Attestation を検証するソフトウェアの構成要素）が DNS のどの
+        運ばれるか、[=Verifier=] が DNS のどの
         レコードを引き、そのうち [=Originator=] が公開することを求められる、
         または推奨されるのはどれかを定める。また、[=Verifier=] がプロファイルをどのように検証するか、そして validity と revocation をどの時点を基準として判断するか
         も定める。
@@ -183,7 +185,7 @@
         追加しない。本文書が加えるのは、ページの origin と
         コンテンツの [=Originator=] とを結びつける binding と、ページがどこでいつ
         検証されるかの規則である。本仕様が土台とする一般モデル、データモデル、
-        DNS の手続きは Architectural Overview [[OPF-AOV]] と Core
+        DNS の手続きは Architectural Overview [[?OPF-AOV]] と Core
         Specification [[OPF-CORE]] が定めており、ここでは繰り返さない。
       </p>
     </section>
@@ -193,7 +195,7 @@
       <p class="note">
         <strong>本日本語版は参考訳である。</strong>英語版から
         AI 支援で作成したものであり、規範となるのは<a href="https://docs.originator-profile.org/web-media/">英語版</a>である。齟齬があれば英語版が
-        優先する。用語は英語のまま残している。
+        優先する。用語は原則として英語のまま残している（例外は用語の節に対応を示す）。
       </p>
       <p>
         本文書は、Originator Profile Collaborative Innovation Partnership
@@ -223,7 +225,7 @@
         Originator Profile Framework は、コンテンツの [=Recipient=] が、その
         コンテンツの [=Originator=] は誰か、そしてその [=Originator=] について
         第三者が何を validate したかを、[=Originator=] 自身が提示するデータから
-        知ることを可能にする。Architectural Overview [[OPF-AOV]] は一般モデルを
+        知ることを可能にする。Architectural Overview [[?OPF-AOV]] は一般モデルを
         記述している。Core Specification [[OPF-CORE]] はすべての use case が
         共有するフレームワークの部分を定め、コンテンツをどう届けるかに依る部分は、
         届け方ごとの [=Use Case Specification=] に委ねている。本文書は、website
@@ -238,7 +240,7 @@
         <li>
           [=Originator Profile=] は、それをページとコンテンツに結びつける文書
           とともにページの中を運ばれる。その文書とは、コンテンツに対する
-          [=Content Attestation=]（コンテンツへの署名による証明）と、
+          [=Content Attestation=] と、
           サイトの well-known リソースから配られ、[=Originator Profile=] を
           提示してよい origin を列挙する [=Website Profile=] である。この 2 つはいずれも [=Core Profile=] の
           [=Originator Verification Key=] で署名される。このユースケースでは、
@@ -278,7 +280,7 @@
           に委ねている事項を定める。その事項は次のとおりである。
         </p>
         <ul>
-          <li>[=Originator Profile=] を構成する文書がどう配送されるか。</li>
+          <li>[=Originator Profile=] を構成する [=Profile Documents=] がどう配送されるか。</li>
           <li>コンテンツがどの identity の下で提示され、その identity が
           [=Originator=] にどう結びつけられるか。</li>
           <li>[=Originator=] 自身のレコードのうちどれが引かれるか。</li>
@@ -295,7 +297,8 @@
         <ul>
           <li>
             Base Model と、[=Core Profile=] と [=Profile Annotation=] の
-            データモデルは、Architectural Overview [[OPF-AOV]] が定めている。
+            データモデルは、Architectural Overview [[?OPF-AOV]] が記述している。
+            データモデルを規定しているのは Core Specification [[OPF-CORE]] である。
             Base Model を拡張する [=Web Media Specific Model=] は本文書が
             定める。本文書が用いる
             用語は Core Specification [[OPF-CORE]] が定めている。ただし web
@@ -399,15 +402,15 @@
     <section id="terminology">
       <h2>用語</h2>
       <p>
-        以下の用語のうち imported と記したものは、本文書では Core
+        以下の用語のうち「他文書から取り込んだ用語」と記したものは、本文書では Core
         Specification [[OPF-CORE]] が与える意味で用いる。ここに列挙してあるのは、
         本文書の中で用語参照が解決されるようにするためだけであって、定義の
         正本は [[OPF-CORE]] のものである。両者が食い違う場合は [[OPF-CORE]] が
         優先する。残りの用語は web media のユースケースの用語であり、ここで
         定義する。それらの定義の正本は本文書のものである。
       </p>
-      <div class="issue" title="imported な用語を相互参照せず再掲していること">
-        imported な用語は、[[OPF-CORE]] への文書間の相互参照によって解決する
+      <div class="issue" title="「他文書から取り込んだ用語」と記したものを相互参照せず再掲していること">
+        「他文書から取り込んだ用語」と記したものは、[[OPF-CORE]] への文書間の相互参照によって解決する
         のではなく、本文書の中に再掲してある。これは、それらを自動で解決する
         相互参照データベースが公表済みの仕様しか対象としておらず、[[OPF-CORE]]
         がそこに入っていないためである。各項目は [[OPF-CORE]] の定義箇所への
@@ -540,6 +543,13 @@
             Identity</a> を見よ。
           </dd>
 
+          <dt><dfn data-lt="Profile Documents">Profile Document</dfn></dt>
+          <dd>
+            他文書から取り込んだ用語。<a
+            data-cite="OPF-CORE#dfn-profile-documents">[[OPF-CORE]], Profile
+            Document</a> を見よ。
+          </dd>
+
           <dt><dfn data-lt="Profile Annotations">Profile Annotation</dfn></dt>
           <dd>
             他文書から取り込んだ用語。<a data-cite="OPF-CORE#dfn-profile-annotation">[[OPF-CORE]],
@@ -589,6 +599,13 @@
             他文書から取り込んだ用語。<a
             data-cite="OPF-CORE#dfn-signature-validity-periods">[[OPF-CORE]],
             Signature Validity Period</a> を見よ。 
+          </dd>
+
+          <dt><dfn>Signed Data from Originator</dfn></dt>
+          <dd>
+            他文書から取り込んだ用語。<a
+            data-cite="OPF-CORE#dfn-signed-data-from-originator">[[OPF-CORE]],
+            Signed Data from Originator</a> を見よ。
           </dd>
 
           <dt><dfn data-lt="Use Case Specifications">Use Case Specification</dfn></dt>
@@ -653,7 +670,7 @@
             Entity ではない。本仕様が求めるとおり、ある [=Originator=] の [=Web Media Profile=] は、その
             [=Originator=] の [=Core Profile=] を発行した [=Core Profile
             Issuer=] が発行する。
-            この issuer は、プロファイルに含まれる Attributes を
+            この発行者は、プロファイルに含まれる Attributes を
             validate し、それらが [=Originator=] を正確に表していることを保証する
             責任を負う。
           </dd>
@@ -675,13 +692,14 @@
 
           <dt><dfn data-lt="Website Profiles">Website Profile</dfn></dt>
           <dd>
-            [=Website Profile=] は Signed Data from Originator であり、
+            [=Website Profile=] は [=Signed Data from Originator=] であり、
             [=Originator=] 自身が発行し、その [=Originator=] が自身の
             [=Content=] を公開する website を述べる。[=Verifier=] は、web
             ページを [=Originator=] に結びつけるためにこれを必要とする。この
             プロファイルは、それらの website の origin などの情報を含む。
-            これは [=Originator Profile=] の一部ではない。[=Content
-            Attestation=] と同じくその外側にある。それに署名した鍵が
+            これは [=Originator Profile=] の一部ではなく、したがって名前に反して
+            [=Profile Document=] でもない。[=Content Attestation=] と
+            同じくその外側にある。それに署名した鍵が
             [=current=] でなくなったとき、その鍵を運ぶ [=Core Profile=] が
             valid でなくなったとき、またはそれ自身の署名の有効期間が
             終わったときに効力を失う（<a href="#validity-layers"></a>）。
@@ -705,10 +723,10 @@
         <p>
           <strong>Bundle が運ぶもの。</strong>[=Originator=] は、自身の
           [=Originator Profile Bundle=] に、Core Specification が
-          [=Originator Profile Bundle=] の運ぶものと定める文書を含めなければ
+          [=Originator Profile Bundle=] の運ぶものと定める [=Profile Documents=] を含めなければ
           ならない (MUST)（<a
           data-cite="OPF-CORE#originator-profile-bundle">[[OPF-CORE]],
-          Originator Profile Bundle</a>）。これらの各文書の形式は
+          Originator Profile Bundle</a>）。これらの各 [=Profile Document=] の形式は
           Core Specification [[OPF-CORE]] が定めている。
         </p>
         <p>
@@ -783,8 +801,8 @@
           <strong>Web Media Profile を誰が発行し、どの鍵で署名するか。</strong>
           [=Web Media Profile=] は、それが対象とする [=Originator=] の
           [=Core Profile=] を発行した [=Core Profile Issuer=] が発行し、その
-          issuer 自身の [=Core Profile=] の鍵で署名しなければならず (MUST)、
-          [=Originator=] 自身が発行するのではない。その issuer は、
+          発行者自身の [=Core Profile=] の鍵で署名しなければならず (MUST)、
+          [=Originator=] 自身が発行するのではない。その発行者は、
           [=Core Profile=] に署名するのと同じようにそれに署名する。本仕様は、
           その役割を [=Web Media Profile Issuer=] と呼ぶ。
           [=Web Media Profile=] は [=Web Media Specific Policy=] の下で
@@ -807,8 +825,8 @@
         <p>
           <strong>allowedUrl が挙げてよいもの。</strong>[=Originator=] は、
           [=Content Attestation=] の <code>allowedUrl</code> に書く各 URL
-          Pattern string [[URLPATTERN]] を、scheme を <code>https</code>
-          （host が <code>localhost</code> の場合は <code>http</code> でもよい）
+          Pattern string [[URLPATTERN]] を、scheme を <code>https</code>、
+          または host が <code>localhost</code> の場合の <code>http</code>
           とし、固定の host 名を持つ形で書かなければならない (MUST)。host 名が
           固定であるとは [[RFC1123]] Section 2.1 の意味においてであり、
           許される wildcard は先頭の <code>*.</code> のラベルだけである。
@@ -856,7 +874,7 @@
                 <li>Blueprints では: <a
                   href="https://docs.originator-profile.org/en/opb/content-integrity-descriptor/">Content
                   Integrity Descriptor</a>。Blueprints は web ページ向けに、
-                  [[OPF-AOV]] の意味での Content Integrity Descriptor を 3 種類
+                  [[?OPF-AOV]] の意味での Content Integrity Descriptor を 3 種類
                   登録している。HTML の断片（その outerHTML）、DOM の部分木の中の
                   テキスト（その textContent）、外部リソースである。4 つ目の
                   DOM の部分木の中の可視テキスト（その innerText）は、そこでは
@@ -994,7 +1012,7 @@
           何を成り立たせ、何を成り立たせないかは <a href="#security-delivery"></a>）。
         </p>
         <div class="note" title="トランスポートが守るものと守らないもの">
-          [=Originator Profile Bundle=] の authenticity は、その中の文書が
+          [=Originator Profile Bundle=] の authenticity は、その中の [=Profile Documents=] が
           運ぶ署名だけに依っており、他の何にも依っていない。ページを HTTPS で
           配信することは [=Page Origin=] を確立し、それは
           <a href="#binding"></a> が必要とするものである。しかしそれは
@@ -1006,7 +1024,7 @@
           authenticity はそれ自身の署名に依っているので、
           文書を参照する要素に <code>integrity</code> 属性を求めない。参照先を
           差し替えられる者が得るのは、検証に通らないページ以上のものではなく、
-          それは <a href="#security-delivery-denial"></a> が述べる否認である。
+          それは <a href="#security-delivery-denial"></a> が述べる denial である。
         </div>
         </section>
 
@@ -1110,7 +1128,7 @@
           [=Verifier=] が決める。
           [=Page Origin=] を与えない状況（<a href="#presented-identity"></a>）
           と、origin が opaque なページでは、well-known リソースは存在せず、
-          文書はページが運ぶものと、[=Verifier=] が手元に持つものである。
+          文書はページが運ぶものと、[=Verifier=] が同梱するものである。
         </p>
         <p>
           <strong>Verifier が同梱する文書。</strong>[=Verifier=] は、これに
@@ -1148,7 +1166,7 @@
           [=Originator=]、たとえば配信された記事の [=Originator=] にとっては、
           well-known リソースでの順序はその制御する者の順序であり、その者が
           その順序によってできることは <a href="#security-delivery-denial"></a>
-          が述べる否認以上のものではない。
+          が述べる denial 以上のものではない。
         </div>
         <p>
           <strong>重複と、順序が律するもの。</strong>既に取り扱った文書は、
@@ -1175,7 +1193,7 @@
           2 つの [=Profile Annotation=] は、同じ種類で、同じ
           [=Profile Annotation Issuer=] が同じ [=Originator=] について発行した
           ものであれば、1 つの文書の発行である。検証に通った文書の中にそのような
-          発行が複数含まれる場合、[=Verifier=] は、判定時刻
+          発行が複数含まれる場合、[=Verifier=] は、判断の基準時点
           （<a href="#time-of-judgement"></a>）を署名の有効期間が含むものの中で、
           署名の有効期間の始まりが最も遅いものを用いなければならない (MUST)。
           [=Verifier=] は、その他を手続きが用いない文書として扱う。始まりが同時の 2 つがあれば、
@@ -1198,7 +1216,7 @@
         </p>
 
         <p>
-          <strong>選択が決めるもの。</strong>この選択は、検証に通り、かつ判定時刻において有効である
+          <strong>選択が決めるもの。</strong>この選択は、検証に通り、かつ判断の基準時点において有効である
           文書の中で行う。したがって、検証に通らない文書や、その時点で有効で
           ない文書が、そうである文書を押しのけることはない。その中で、
           署名の有効期間の始まりは発行の間で選ぶためだけに、代表 URL はどの発行が 1 つの
@@ -1294,8 +1312,8 @@
           するサービスは、ホストが非公開アドレス、たとえばループバック、
           リンクローカル、プライベート用途のアドレスやサービス自身の基盤の
           アドレスであるか、またはそこに解決される URL から参照された文書を
-          取得することを拒むべきである (SHOULD)。ページ自体と、どちらかの要求の
-          リダイレクトを追って至るすべての URL にも同じ規則を当てるべきである
+          取得することを拒むのがよい (SHOULD)。ページ自体と、どちらかの要求の
+          リダイレクトを追って至るすべての URL にも同じ規則を当てるのがよい
           (SHOULD)。
         </p>
         <div class="issue" title="well-known リソースに至るためにリダイレクトを追うかどうか">
@@ -1390,11 +1408,11 @@
           <code>data:</code> URL から、または sandbox 化されたフレームの中で
           読まれたページの origin のような opaque な origin には、正規形に
           直せる host が無い。したがって、そのような origin の下で提示された
-          ページについても binding は失敗し、その host について問い合わせは
+          ページについても binding は失敗し、そのページについて問い合わせは
           行わない。
         </p>
         <div class="note" title="opaque な origin と未検査の経路">
-          opaque な origin の下にあるページを [=Page Origin=] を与えない設定の
+          opaque な origin の下にあるページを [=Page Origin=] を与えない状況の
           1 つに数えれば、ページを組み立てる者が、binding を検査していないものと
           して報告される経路を選べてしまう。sandbox 化されたフレームや
           <code>data:</code> URL はページの側が作るものであり、アーカイブ
@@ -1413,7 +1431,7 @@
         <ul>
           <li>
             [=Website Profile=] が、その [=Core Profile=] の
-            [=Originator Verification Key=] の下で検証でき、判定時刻
+            [=Originator Verification Key=] の下で検証でき、判断の基準時点
             （<a href="#time-of-judgement"></a>）において自身の署名の有効期間の内に
             あること。かつ、[=Website Profile=] の発行者がその [=Originator=]
             の [=Identity=] であること。
@@ -1425,7 +1443,7 @@
           <li>
             [=Page Origin=] の host が、[=Originator=] の [=Identity=] であるか
             その下にあること。あるいは、その [=Identity=] のゾーンがその host に
-            ついての [=Permitted Host Record=] を、認証されたデータとして公開
+            ついての [=Permitted Host Record=] を、<span class="dns-state">Secure</span> な応答として公開
             していること。
           </li>
         </ul>
@@ -1442,7 +1460,7 @@
         <p>
           <strong>ゾーンが許していない、Identity の外の host。</strong>
           [=Page Origin=] の host が [=Originator=] の [=Identity=] でもなく、
-          その下にもない場合、[=Permitted Host Record=] の認証された不在、
+          その下にもない場合、[=Permitted Host Record=] の <span class="dns-state">Secure</span> な不在の証明、
           および <span class="dns-state">Insecure</span> な応答は、いずれも
           検証を失敗させる。それは Core Specification が求めるとおりであり（<a
           data-cite="OPF-CORE#originator-records">[[OPF-CORE]], Records
@@ -1510,7 +1528,7 @@
           Published by the Originator</a>）。
         </p>
         <p>
-          <strong>結果の読み方は Core Specification のものである。</strong>認証された不在と
+          <strong>結果の読み方は Core Specification のものである。</strong><span class="dns-state">Secure</span> な不在の証明と
           <span class="dns-state">Insecure</span> な応答、そして別名を経て到達した応答は、
           [=Originator=] を pinning されていない状態のままとし、検証は続く。それ以外の
           結果は、Core Specification が述べるとおり、[=Originator=] を pinning するか、
@@ -1528,7 +1546,7 @@
           <strong>レコードの公開の推奨。</strong>自身の [=Identity=] のゾーンが
           DNSSEC で署名されている [=Originator=] は、自身の
           [=Issuer Pinning Record=] を公開するのがよい (SHOULD)。レコードは、
-          応答が認証されている場合にのみ効力を持つ。したがって、署名されていない
+          応答が <span class="dns-state">Secure</span> である場合にのみ効力を持つ。したがって、署名されていない
           ゾーンにあるレコードや、<code>_op.&lt;originator&gt;</code> に委任された
           ゾーンであって [=Originator=] の [=Identity=] のゾーンに DS レコードが
           無いものにあるレコードは効力を持たない。本仕様はいかなる [=Originator=] に
@@ -1548,7 +1566,7 @@
           であって、[=Originator=] の [=Identity=] でもなくその下にも無いものに
           ついてだけである。<a href="#binding"></a> から、そのような host を
           挙げる [=Originator=] は自身の [=Identity=] のゾーンに署名しなければ
-          ならないことが導かれる。[=Verifier=] は応答が認証されている場合に
+          ならないことが導かれる。[=Verifier=] は応答が <span class="dns-state">Secure</span> である場合に
           のみそのレコードに基づいて動作するからである。自身の [=Identity=] で
           あるかその下にある host しか挙げない [=Originator=] にはその必要が
           無い。
@@ -1619,7 +1637,7 @@
         <p>
           <strong>ブラウジングソフトウェアの中の Verifier は自前の手段を備える。</strong>拡張のように、ブラウジングソフトウェアの中で動作する [=Verifier=] は、
           ブラウジングソフトウェアが自身の目的のために行う名前解決を通じて
-          得た応答を、それだけを理由に認証されたデータとして扱ってはならない
+          得た応答を、それだけを理由に <span class="dns-state">Secure</span> として扱ってはならない
           (MUST NOT)。ブラウジングソフトウェアは一般に DNSSEC を validate
           しない。また、応答が validate されたという表示は、その表示自体が
           認証されないまま届くなら、ネットワーク経路上の誰でも書き込める。したがって、そのような
@@ -1781,7 +1799,7 @@
           </li>
           <li>
             <p>
-              <strong>[=Core Profile=] が現行であることを検査する</strong>
+              <strong>[=Core Profile=] を検査する</strong>
               （DNS）。一般手続き（<a
               data-cite="OPF-CORE#procedure">[[OPF-CORE]], Procedure</a> の手順 5）と同じであり、
               判断の基準時点は <a href="#time-of-judgement"></a> のものである。[=Core Profile Issuer=] の鍵は、
@@ -1909,8 +1927,8 @@
           その手順で検証した [=Core Profile=] を発行した [=Core Profile Issuer=]
           によって発行されていること（<a href="#page-outside"></a>）と、その署名が、
           [=Accreditation Chain=] または [=Verifier=] が持つ [=Root Core Profile=]
-          の中のその issuer 自身の [=Core Profile=]
-          から取った鍵で検証できることを確かめる。さらに、その鍵がその issuer
+          の中のその発行者自身の [=Core Profile=]
+          から取った鍵で検証できることを確かめる。さらに、その鍵がその発行者
           が現に公開しているものであることを、その手順で得た
           [=Issuer Key Record=] を用いて、問い合わせを足さずに確かめる。これらのいずれかに
           通らない [=Web Media Profile=] は、手続きが用いない文書である。
@@ -2003,7 +2021,7 @@
           <strong>提示されるものについて Core Specification が既に求めていること。</strong>検証の結果は、それが対象とする [=Content=] とともに [=Recipient=] に
           提示される。
           Core Specification [[OPF-CORE]] は、[=Profile Annotation=] が効力を
-          持っているかのように [=Verifier=] が提示すべきでないものを述べ、
+          持っているかのように [=Verifier=] が提示しないこととされているものを述べ、
           結果が pinning について何を区別するか、すなわち pinning されている
           [=Originator=]、されていないもの、その [=Issuer Pinning Record=] が
           引かれなかったものを述べている。そのどちらもここでは繰り返さない。
@@ -2136,9 +2154,11 @@
           [=Key Identifier=] を、<a
           data-cite="OPF-CORE#revocation-model">[[OPF-CORE]], Revocation Model
           and Time Constraints</a> が求める間、自らの [=Issuer Key Record=] に
-          載せておく。[=Verifier=] はいずれにせよ両方の
+          載せておく。第 4 に、発行者は、レコードに依る [=Profile Document=]
+          を発行する前にそのレコードを公開し、その間に、ゾーンの negative caching の期間、または
+          レコード集合の time to live を置く。[=Verifier=] はいずれにせよ両方の
           署名の有効期間を検査するので、第 1 のものは [=Verifier=] のための
-          簡略化ではなく、互いに矛盾する文書を発行するなという発行者に対する規則である。
+          簡略化ではなく、互いに矛盾する [=Profile Documents=] を発行するなという発行者に対する規則である。
         </p>
         <p>
           <strong>置き換えられた鍵で署名されたコンテンツがどれだけの間検証できるか。</strong>[=retired=] な鍵は [=withdrawn=] ではない。そのレコードは残っているので、
@@ -2173,7 +2193,7 @@
           署名の有効期間より先に終わらせないのがよい (SHOULD NOT)。
           置き換えたものが期限切れになると、[=Verifier=] は置き換えられたものを
           再び用い、[=Originator=] が挙げるのをやめた origin が再び提示できるようになる。
-          [=Verifier=] がそうするのは、署名の有効期間が判定時刻を
+          [=Verifier=] がそうするのは、署名の有効期間が判断の基準時点を
           含むもののうち開始が最も遅い発行を用いるからである
           （<a href="#page-delivery-issuances"></a>）。
         </p>
@@ -2182,7 +2202,7 @@
           [=Originator Profile=] の外側にある文書の署名の有効期間と
           [=Core Profile=] の署名の有効期間との間に不変条件を置いておらず、
           その必要も無い。そのような文書は、それ自身の署名の有効期間が何を
-          述べていようと、鍵と [=Core Profile=] が現行である間しか用をなさないから
+          述べていようと、鍵が [=current=] であり [=Core Profile=] が効力を持つ間しか用をなさないから
           である（<a href="#validity-layers"></a>）。
         </p>
       </section>
@@ -2205,8 +2225,8 @@
           鍵として残すことができる。その場合、その鍵のレコードは、
           その鍵を運ぶ各 [=Core Profile=] の [=Originator Key Record=] に、その
           [=Core Profile=] が期限切れになるまで残る
-          （<a href="#validity-invariants"></a>）。あるいは自身の [=Core Profile Issuer=] に withdraw させることができる。その場合、その鍵のレコードを、
-          それを載せているすべての [=Originator Key Record=] から消す。Core Specification は、その
+          （<a href="#validity-invariants"></a>）。あるいは自身の [=Core Profile Issuer=] に withdraw させることができる。withdraw によって、その鍵のレコードは、
+          それを載せているすべての [=Originator Key Record=] から消える。Core Specification は、その
           選択が何と何を引き換えにするものかを述べ、どちらが適するかを述べる
           ことを各 [=Use Case Specification=] に委ねている。
         </p>
@@ -2305,7 +2325,7 @@
           この版では、[=Verifier=] がある検証の結果を後の提示に、たとえば
           リロードのときや同じ origin の別のページで再利用してよいかは決まって
           いない。そのような再利用は、その結果が依拠する各文書の署名の有効期間の
-          終わりと、各 DNS 回答の TTL の満了とのいずれよりも遅くまでは続かない
+          終わりと、各 DNS 応答の time to live の満了とのいずれよりも遅くまでは続かない
           （<a href="#time-of-judgement"></a>）。現在の Originator Profile
           Blueprints [[?Originator Profile Blueprints]] は、検証されるものと
           その入力のすべてが変わらず、かつそれらの終わりのうち最も早いものが
@@ -2532,12 +2552,12 @@
         </p>
         <p>
           ページを改変できる者だけでなく、文書が [=Verifier=] に届くまでの間に
-          それを運び、あるいは並べるすべての当事者にとっても、できるのは
+          それを運び、あるいは取りまとめるすべての当事者にとっても、できるのは
           denial だけであり、誤った結果ではない。そのような当事者には、[=Page Origin=] の well-known リソース
           やページが名指す URL について応答する者（<a href="#page-delivery"></a>）、
           [=Originator=] のために [=Content Attestations=] を配布する当事者、
           [=Verifier=] が同梱する文書を供給する者が含まれる。いずれも、
-          [=Originator Profile Bundle=] の文書がどの順序で [=Verifier=] に届くか、
+          [=Originator Profile Bundle=] の [=Profile Documents=] がどの順序で [=Verifier=] に届くか、
           どれが届くかを変えることができるが、文書を改変することはできない。
           各文書はそれぞれ単独で署名されているからである。
         </p>
@@ -2615,7 +2635,7 @@
           コストを抑えるのは一般手続きの順序である。そこでは、[=Originator Profile Bundle=] の [=Accreditation Chains=] を
           ローカルに検証してから、当該発行者についての DNS への問い合わせを行う
           （<a href="#verification-procedure"></a> の手順 2）。したがって、
-          捏造された [=Originator Profile Bundle=] を運ぶページはローカルな検証のコストだけを生じ、
+          [=Profile Documents=] がローカルに検証できないページはローカルな検証のコストだけを生じ、
           問い合わせを生じない。[=Originator=] 自身のレコードについての問い合わせ
           も例外ではない。その名前は [=Core Profile=] から来るので、その chain
           の検証を待つからである。その帰結は Core Specification [[OPF-CORE]] が
@@ -2706,8 +2726,8 @@
         <p>
           Core Specification [[OPF-CORE]] は、[=Core Profile Issuer=] とは独立
           に何がコンテンツをその [=Originator=] に結びつけるのかを、各
-          [=Use Case Specification=] が述べることを求めている。発行されるべきでなかった [=Identity=]
-          に対して発行された [=Core Profile=] が、それだけでは足りないように
+          [=Use Case Specification=] に述べさせている。ある [=Identity=] に対して、
+          発行されるべきでないのに発行された [=Core Profile=] が、それだけでは足りないように
           するためである。このユースケースにおいて、[=Core Profile Issuer=] とは独立に
           コンテンツをその [=Originator=] に結びつける要素となるのは、
           [=Page Origin=] の host と [=Originator=] の [=Identity=] との間に
@@ -2810,7 +2830,7 @@
           いない経路は存在しない（<a
           data-cite="OPF-CORE#security-pinning">[[OPF-CORE]], What Pinning
           Protects, and Why It Is Optional</a>）。このユースケースはそのレコードを
-          要求しない。認証された不在と <span class="dns-state">Insecure</span> な応答は、いずれも [=Originator=] を
+          要求しない。<span class="dns-state">Secure</span> な不在の証明と <span class="dns-state">Insecure</span> な応答は、いずれも [=Originator=] を
           pinning されていない状態のままとし、検証は続く
           （<a href="#origin-zone"></a>）。別名を経て到達した応答は
           <span class="dns-state">Insecure</span> な応答として読まれる。
@@ -2821,7 +2841,7 @@
         <p>
           [=Originator=] の 2 つのレコードのうちもう一方である
           [=Permitted Host Record=] は、pinning されていない結果を認めない。
-          このレコードについては、認証された不在も
+          このレコードについては、<span class="dns-state">Secure</span> な不在の証明も
           <span class="dns-state">Insecure</span> な応答もいずれも失敗である。
           そのような host は
           pinning されていない [=Originator Profile=] を提示しているものとして
@@ -2846,18 +2866,18 @@
         </p>
         <p>
           同じ replay は [=Permitted Host Record=] については逆向きに働く。[=Originator=]
-          がそのレコードを削除する前に作られた、そのレコードを運ぶ認証済みの
+          がそのレコードを削除する前に作られた、そのレコードを運ぶ <span class="dns-state">Secure</span> な
           応答は、その署名が切れるまで提示でき、その間その host がもう許されて
           いないことを隠す（<a href="#security-retraction"></a>）。
         </p>
         <p>
-          認証済みの応答の replay を除けば、
+          <span class="dns-state">Secure</span> な応答や <span class="dns-state">Secure</span> な不在の証明の replay を除けば、
           ネットワーク経路上の攻撃者は、pinning されている [=Originator=] を
           pinning されていないものに変えることはできない。できるのは検証を
           抑え込むことだけである。失敗を示された [=Recipient=] は、そのような
           攻撃者と一時的に到達できないゾーンとを区別できない。どちらの場合も
           同じ結果が報告されるからである。また、問い合わせが平文で resolver に
-          届く場合には、名前がどの [=Originator=] を検証しているかを語るので、
+          届く場合には、どの [=Originator=] が検証されているかを名前が示すので、
           この抑え込みは特定の一者を狙って行える。
         </p>
         <p>
@@ -2932,7 +2952,7 @@
           [=Core Profile=] に対する第 2 の、そして独立した要素は、ある
           [=Originators=] には存在し、他のものには存在しない。
           レコードの公開を要件にすることはできない。このレコードは [=Originator=] 自身の
-          [=Identity=] のゾーンにあり、[=Verifier=] は応答が認証されている場合にのみ
+          [=Identity=] のゾーンにあり、[=Verifier=] は応答が <span class="dns-state">Secure</span> である場合にのみ
           それに基づいて動作する。したがってこれを要求することは、そのゾーンが
           DNSSEC で署名されていることを要求することになる。このユースケースは
           それを要求しない立場を採っている（<a href="#origin-zone"></a>）。
@@ -2986,8 +3006,8 @@
         <p>
           同じレコードが、[=Originator=] が自らについて述べうるもう一つのこと
           も運ぶ。否定の形において、このレコードは当該 [=Originator=] には
-          [=Originator Profile=] がそもそも無いと宣言する。その宣言を認証された
-          データとして読んだ [=Verifier=] は、それに出会った場面すべてで検証を失敗
+          [=Originator Profile=] がそもそも無いと宣言する。その宣言を
+          <span class="dns-state">Secure</span> な応答の中に読んだ [=Verifier=] は、それに出会った場面すべてで検証を失敗
           させる。Core Specification [[OPF-CORE]] は 1 つの名前において両方の
           形式を定めており、<a href="#validity-layers"></a> はこの宣言を、
           [=Core Profile=] が valid でなくなる手段の中に記録している。
@@ -3318,7 +3338,7 @@
           <tr>
             <th>比較する観点</th>
             <th>Web media</th>
-            <th>電子メール</th>
+            <th>Email</th>
           </tr>
         </thead>
         <tbody>
@@ -3360,7 +3380,7 @@
             <td>
               必須ではない。ただし自身の [=Identity=] の外の host を挙げる
               [=Originator=] は別で、[=Permitted Host Record=] が効力を持つ
-              ためにその [=Identity=] のゾーンに署名しなければならない
+              ためにその [=Identity=] のゾーンに署名する必要がある
               （<a href="#origin-zone"></a>）
             </td>
             <td>必須</td>
@@ -3369,8 +3389,8 @@
             <td>[=Issuer Pinning Record=]</td>
             <td>
               必須ではない。[=Originator=] の [=Identity=] のゾーンが署名されて
-              いる場合は推奨される（<a href="#origin-zone"></a>）。認証された
-              不在と <span class="dns-state">Insecure</span> な応答は、別名を経て到達した応答を後者として
+              いる場合は推奨される（<a href="#origin-zone"></a>）。<span class="dns-state">Secure</span>
+              な不在の証明と <span class="dns-state">Insecure</span> な応答は、別名を経て到達した応答を後者として
               読んだうえで、[=Originator=] を pinning されていない状態のままとし、
               検証は続く。[=Page Origin=] を与えないすべての状況で引かれ、
               与える状況では [=Verifier=] の選択で引かれる
@@ -3452,12 +3472,12 @@
             <td>
               [=Core Profile=] とその [=Profile Annotations=]。Web Media の
               ユースケースでは、[=Originator Profile=] は Web Media の [=Use Case Specification=] が加え、求める
-              [=Web Media Profile=] も含む。[=Web Media Profile=] が有効でなくなると
-              [=Originator Profile=] も有効でなくなる（<a href="#page-outside"></a>）
+              [=Web Media Profile=] も含む。[=Web Media Profile=] が valid でなくなると
+              [=Originator Profile=] も valid でなくなる（<a href="#page-outside"></a>）
             </td>
             <td>
               [=Core Profile=] とその [=Profile Annotations=]。Email の
-              [=Use Case Specification=] はこれに文書を加えない
+              [=Use Case Specification=] はこれに [=Profile Document=] を加えない
             </td>
           </tr>
           <tr>
@@ -3480,6 +3500,90 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section id="changes" class="informative appendix">
+      <h2>変更点</h2>
+      <section id="changes-0.3-0.4">
+        <h3>v0.3 から v0.4 への変更点</h3>
+        <ul>
+          <li>
+            用語 [=Profile Document=] を Core Specification から取り込んだ
+            （<a href="#terminology-imported"></a>）。また、[=Website Profile=]
+            の定義は、Website Profile が Profile Document ではないことを
+            述べるようになった（<a href="#terminology-web"></a>）。
+          </li>
+          <li>
+            [=Originator Profile=] や [=Originator Profile Bundle=] を構成する
+            署名済みのものを [=Profile Documents=] と呼ぶようにした。
+            [=Originator=] が [=Originator Profile Bundle=] に含めるものに
+            ついての要件でも同じであり、その要件の範囲は変わらない
+            （<a href="#page-bundle"></a>）。
+          </li>
+          <li>
+            このユースケースが Core Specification から受ける発行に関する
+            不変条件に、第 4 のもの（レコードを、それに依る
+            [=Profile Document=] より前に公開し、その間に一定の期間を置く）が
+            入った（<a href="#validity-invariants"></a>）。
+          </li>
+          <li>
+            Security Considerations は、Core Specification と同じく、
+            ローカルでの検証だけを費やさせて問い合わせを生じないのは
+            [=Profile Documents=] がローカルに検証できないページである、と
+            述べるようになった（<a href="#security-delivery-cost"></a>）。
+          </li>
+          <li>
+            DNSSEC の validation の結果を、「authenticated data」
+            「authenticated absence」に代えて、Core Specification の語である
+            <span class="dns-state">Secure</span> な応答と
+            <span class="dns-state">Secure</span> な不在の証明で言うように
+            なった。各要件が及ぶ範囲は変わらない（<a href="#binding"></a>、
+            <a href="#origin-zone"></a>、<a href="#verification-parties"></a>）。
+          </li>
+          <li>全体にわたる編集上の変更。</li>
+        </ul>
+      </section>
+      <section id="changes-0.2-0.3">
+        <h3>v0.2 から v0.3 への変更点</h3>
+        <ul>
+          <li>
+            Core Specification は framework の DNS レコードが何を意味するかと
+            それを置く名前を定め、[[?OPF-DNS]] はそれらが DNS の上でどう
+            表されるかを定める、と述べるようにした。本文書は、[[?OPF-DNS]] が
+            resource record type を定めるとは述べなくなった
+            （<a href="#relationship-to-other-documents"></a>）。
+          </li>
+          <li>
+            Security Considerations は、レコードが DNS の上でどう表されるかと
+            その大きさについて [[?OPF-DNS]] を参照し、レコードの移行期の形に
+            ついては参照しなくなった（<a href="#security"></a>）。
+          </li>
+          <li>
+            SVCB レコードのフィールド名の書き方の約束を削った。あわせて
+            RFC 9460 への参照も無くなった（<a href="#conformance"></a>）。
+          </li>
+          <li>
+            [=Originator Profile Bundle=] が運ぶものについての
+            [=Root Core Profile=] の例外を Core Specification に揃えた。それは
+            [=Verifier=] が持つものであり、bundle は運ばなくてよく、運んでも
+            用いられない（<a href="#page-bundle"></a>）。
+          </li>
+          <li>
+            [=Content Attestation=] が判断の基準時点においてそれ自身の署名の
+            有効期間の内にあることは、本文書の要件として述べるのではなく、
+            Core Specification の手続きの手順 7 を引く形になった
+            （<a href="#verification-procedure"></a>）。
+          </li>
+          <li>
+            [[?OPF-DNS]] の項目は、Internet-Draft の改訂 -01（2026-12-06 付け、
+            新しい題）を指すようになった。
+          </li>
+        </ul>
+      </section>
+      <section id="changes-initial">
+        <h3>最初の版</h3>
+        <p>v0.2 が本文書の最初の版である。</p>
+      </section>
     </section>
   </body>
 </html>

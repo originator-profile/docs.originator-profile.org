@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Originator Profile Framework &mdash; Web Media Use Case Specification v0.3 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Web Media Use Case Specification v0.4 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/web-media/",
         shortName: "op-web-media",
-        publishDate: "2026-12-06",
+        publishDate: "2026-12-21",
         github: "https://github.com/originator-profile/doc-opf-web-media",
 
         editors: [ {
@@ -37,12 +37,16 @@
           "OPF-AOV": {
             title: "Originator Profile Framework — Architectural Overview",
             href: "https://docs.originator-profile.org/aov/",
-            publisher: "Originator Profile Collaborative Innovation Partnership"
+            publisher: "Originator Profile Collaborative Innovation Partnership",
+            authors: ["Shigeya Suzuki", "Michiko Kuriyama"],
+            date: "2026"
           },
           "OPF-CORE": {
             title: "Originator Profile Framework — Core Specification",
             href: "https://docs.originator-profile.org/core/",
-            publisher: "Originator Profile Collaborative Innovation Partnership"
+            publisher: "Originator Profile Collaborative Innovation Partnership",
+            authors: ["Shigeya Suzuki"],
+            date: "2026"
           },
           "OPF-EMAIL": {
             title: "Originator Profile Framework — Email Use Case Specification",
@@ -67,6 +71,7 @@
           "OPF-DNS": {
             title: "DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles",
             href: "https://datatracker.ietf.org/doc/draft-shigeya-dns-opkey/",
+            authors: ["Shigeya Suzuki"],
             date: "2026-12-06",
             status: "Individual Internet-Draft, work in progress"
           },
@@ -161,7 +166,7 @@
         the origin of the page and the [=Originator=] of the content, and the
         rules for where and when a page is verified. The general model, the
         data models and the DNS procedures on which this specification builds
-        are defined in the Architectural Overview [[OPF-AOV]] and the Core
+        are defined in the Architectural Overview [[?OPF-AOV]] and the Core
         Specification [[OPF-CORE]] and are not repeated here.
       </p>
     </section>
@@ -200,7 +205,7 @@
         The Originator Profile Framework lets a [=Recipient=] of content learn
         who the [=Originator=] of that content is, and what third parties have
         validated about that [=Originator=], from data that the [=Originator=]
-        itself presents. The Architectural Overview [[OPF-AOV]] describes the
+        itself presents. The Architectural Overview [[?OPF-AOV]] describes the
         general model. The Core Specification [[OPF-CORE]] specifies the part
         of the framework that every use case shares, and leaves what depends
         on how content is delivered to a [=Use Case Specification=] for each
@@ -257,7 +262,7 @@
           a [=Use Case Specification=]. Those matters are:
         </p>
         <ul>
-          <li>how the documents of an [=Originator Profile=] are delivered;</li>
+          <li>how the [=Profile Documents=] of an [=Originator Profile=] are delivered;</li>
           <li>under what identity the content is presented, and how that
           identity is bound to the [=Originator=];</li>
           <li>which of the [=Originator=]'s own records are consulted;</li>
@@ -275,9 +280,10 @@
         <ul>
           <li>
             The Base Model and the data models of the [=Core Profile=] and
-            the [=Profile Annotation=] are defined in the Architectural
-            Overview [[OPF-AOV]], and the [=Web Media Specific Model=] that
-            extends the Base Model is defined in this document. The terms this
+            the [=Profile Annotation=] are described in the Architectural
+            Overview [[?OPF-AOV]], the data models being specified in the Core
+            Specification [[OPF-CORE]], and the [=Web Media Specific Model=]
+            that extends the Base Model is defined in this document. The terms this
             document uses are defined in the Core Specification [[OPF-CORE]],
             except for those of the web media use case, which
             <a href="#terminology-web"></a> defines.
@@ -536,6 +542,13 @@
             Identity</a>.
           </dd>
 
+          <dt><dfn data-lt="Profile Documents">Profile Document</dfn></dt>
+          <dd>
+            Imported. See <a
+            data-cite="OPF-CORE#dfn-profile-documents">[[OPF-CORE]], Profile
+            Document</a>.
+          </dd>
+
           <dt><dfn data-lt="Profile Annotations">Profile Annotation</dfn></dt>
           <dd>
             Imported. See <a data-cite="OPF-CORE#dfn-profile-annotation">[[OPF-CORE]],
@@ -585,6 +598,13 @@
             Imported. See <a
             data-cite="OPF-CORE#dfn-signature-validity-periods">[[OPF-CORE]],
             Signature Validity Period</a>. 
+          </dd>
+
+          <dt><dfn>Signed Data from Originator</dfn></dt>
+          <dd>
+            Imported. See <a
+            data-cite="OPF-CORE#dfn-signed-data-from-originator">[[OPF-CORE]],
+            Signed Data from Originator</a>.
           </dd>
 
           <dt><dfn data-lt="Use Case Specifications">Use Case Specification</dfn></dt>
@@ -671,13 +691,14 @@
 
           <dt><dfn data-lt="Website Profiles">Website Profile</dfn></dt>
           <dd>
-            A [=Website Profile=] is Signed Data from Originator, issued
+            A [=Website Profile=] is [=Signed Data from Originator=], issued
             by the [=Originator=] itself, that states the websites on which
             the [=Originator=] publishes its [=Content=]. The [=Verifier=]
             needs it to bind a web page to the [=Originator=]. This profile
             includes information such as the origins of the websites. It is
-            not part of the [=Originator Profile=]: like a [=Content
-            Attestation=], it sits outside it. It ceases to have effect
+            not part of the [=Originator Profile=] and so, despite its
+            name, not a [=Profile Document=]: like a [=Content Attestation=], it
+            sits outside the [=Originator Profile=]. It ceases to have effect
             when the key that signed it is no longer [=current=], when the
             [=Core Profile=] that carries that key ceases to be valid, or when
             its own [=Signature Validity Period=] ends (<a
@@ -701,11 +722,11 @@
         <h3>The Originator Profile Bundle</h3>
         <p>
           <strong>What the bundle carries.</strong> An [=Originator=] MUST
-          include in its [=Originator Profile Bundle=] the documents that the
+          include, in its [=Originator Profile Bundle=], the [=Profile Documents=] that the
           Core Specification defines an [=Originator Profile Bundle=] to carry
           (<a data-cite="OPF-CORE#originator-profile-bundle">[[OPF-CORE]],
           Originator Profile Bundle</a>). The format of each of these
-          documents is defined in the Core Specification [[OPF-CORE]].
+          [=Profile Documents=] is defined in the Core Specification [[OPF-CORE]].
         </p>
         <p>
           <strong>What an Originator presents in its bundle.</strong> An
@@ -860,7 +881,7 @@
                   href="https://docs.originator-profile.org/en/opb/content-integrity-descriptor/">Content
                   Integrity Descriptor</a>. For a web page the Blueprints
                   register three kinds of Content Integrity Descriptor, in the
-                  sense of [[OPF-AOV]]: an HTML fragment (its outerHTML), the
+                  sense of [[?OPF-AOV]]: an HTML fragment (its outerHTML), the
                   text within a DOM subtree (its textContent), and an external
                   resource. A fourth, the visible text within a DOM subtree
                   (its innerText), is deprecated there. Apart from
@@ -1008,7 +1029,7 @@
         </p>
         <div class="note" title="What the transport protects and what it does not">
           The authenticity of the [=Originator Profile Bundle=] rests on the
-          signatures the documents in it carry, and on nothing else. Serving
+          signatures the [=Profile Documents=] in it carry, and on nothing else. Serving
           the page over HTTPS establishes the [=Page Origin=], which is what
           <a href="#binding"></a> needs, but it says nothing about the
           [=Originator=]: whoever controls the origin controls what the page
@@ -1465,10 +1486,11 @@
           <li>
             The host of the [=Page Origin=] is the [=Identity=] of the
             [=Originator=] or lies below it, or the zone of that [=Identity=]
-            publishes a [=Permitted Host Record=] for that host as
-            authenticated data.
+            publishes a [=Permitted Host Record=] for that host in a
+            <span class="dns-state">Secure</span> answer.
           </li>
         </ul>
+
         <p>
           <strong>When the Page Origin is one of the named origins.</strong>
           The [=Page Origin=] is one of the origins the [=Website Profile=]
@@ -1483,8 +1505,8 @@
         <p>
           <strong>A host outside the Identity that its zone does not
           permit.</strong> Where the host of the [=Page Origin=] is not the
-          [=Identity=] of the [=Originator=] and does not lie below it, an
-          authenticated absence of the [=Permitted Host Record=] and an <span
+          [=Identity=] of the [=Originator=] and does not lie below it, a
+          <span class="dns-state">Secure</span> proof of absence of the [=Permitted Host Record=] and an <span
           class="dns-state">Insecure</span> answer both cause verification to
           fail. They do so as the Core Specification requires (<a
           data-cite="OPF-CORE#originator-records">[[OPF-CORE]], Records
@@ -1554,8 +1576,8 @@
           Published by the Originator</a>).
         </p>
         <p>
-          <strong>The outcomes are the Core Specification's.</strong> An
-          authenticated absence and an <span class="dns-state">Insecure</span>
+          <strong>The outcomes are the Core Specification's.</strong> A
+          <span class="dns-state">Secure</span> proof of absence and an <span class="dns-state">Insecure</span>
           answer, and an answer reached through an alias, leave the
           [=Originator=] unpinned, and verification goes on. Every other
           outcome either pins the [=Originator=] or fails the verification, as
@@ -1574,7 +1596,7 @@
           <strong>The recommendation to publish the record.</strong> An
           [=Originator=] the zone of whose [=Identity=] is signed with DNSSEC
           SHOULD publish its [=Issuer Pinning Record=]. A record has effect
-          only where the answer is authenticated. A record in a zone that is
+          only where the answer is <span class="dns-state">Secure</span>. A record in a zone that is
           not signed, or in a zone delegated at
           <code>_op.&lt;originator&gt;</code> without a DS record in the zone
           of the [=Originator=]'s [=Identity=], therefore has none. This
@@ -1597,7 +1619,7 @@
           does not lie below it. It follows from <a href="#binding"></a> that
           an [=Originator=] that names such a host has to sign the zone of its
           [=Identity=], since a [=Verifier=] acts on that record only where the
-          answer is authenticated. An [=Originator=] that names only hosts that
+          answer is <span class="dns-state">Secure</span>. An [=Originator=] that names only hosts that
           are its own [=Identity=] or lie below it does not.
         </p>
         <p>
@@ -1670,8 +1692,8 @@
           <strong>A Verifier within browsing software carries its own
           means.</strong> A [=Verifier=] that runs within browsing software, as an extension does,
           MUST NOT treat an answer obtained through the resolution that the
-          browsing software performs for its own purposes as authenticated
-          data on that ground alone. Browsing software does not in general
+          browsing software performs for its own purposes as <span
+          class="dns-state">Secure</span> on that ground alone. Browsing software does not in general
           validate DNSSEC, and an indication that an answer was validated, if
           that indication itself arrives unauthenticated, can be written by
           anyone on the network path.
@@ -1843,7 +1865,7 @@
           </li>
           <li>
             <p>
-              <strong>Check that the [=Core Profile=] is current</strong>
+              <strong>Check the [=Core Profile=]</strong>
               (DNS). As in the general procedure (<a
               data-cite="OPF-CORE#procedure">[[OPF-CORE]], Procedure</a>, step
               5), the time of judgement being that of
@@ -2235,9 +2257,12 @@
           document states. Third, an issuer keeps a [=Key Identifier=] in its
           [=Issuer Key Record=] for as long as <a
           data-cite="OPF-CORE#revocation-model">[[OPF-CORE]], Revocation Model
-          and Time Constraints</a> requires. A [=Verifier=] checks the
+          and Time Constraints</a> requires. Fourth, an issuer publishes a
+          record before issuing the [=Profile Document=] that depends on it,
+          and lets the negative caching period of the zone, or the time to live of the
+          record set, pass between the two. A [=Verifier=] checks the
           [=Signature Validity Periods=] of both in any case, so the first is
-          a rule on issuers not to issue documents that
+          a rule on issuers not to issue [=Profile Documents=] that
           contradict one another, rather than a simplification for
           [=Verifiers=].
         </p>
@@ -2293,8 +2318,8 @@
           framework places none between the [=Signature Validity Period=] of
           a document outside the [=Originator Profile=] and that of the
           [=Core Profile=], and none is needed. Such a document is of use only
-          while the key and the [=Core Profile=] are current, whatever its own
-          [=Signature Validity Period=] says
+          while the key is [=current=] and the [=Core Profile=] is in force,
+          whatever its own [=Signature Validity Period=] says
           (<a href="#validity-layers"></a>).
         </p>
       </section>
@@ -2687,7 +2712,7 @@
           names (<a href="#page-delivery"></a>), a party that distributes
           [=Content Attestations=] for an [=Originator=], and whoever supplies
           the documents a [=Verifier=] carries with it. Each of them can change
-          the order in which the documents of an [=Originator Profile
+          the order in which the [=Profile Documents=] of an [=Originator Profile
           Bundle=] reach the [=Verifier=], and which of them reach it; none of
           them can alter a document, since each is signed on its own.
         </p>
@@ -2769,7 +2794,7 @@
           which the [=Accreditation Chains=] of the [=Originator Profile
           Bundle=] are verified locally before any DNS query is made for the
           issuer concerned (<a href="#verification-procedure"></a>, step 2). A
-          page carrying a fabricated [=Originator Profile Bundle=] therefore
+          page whose [=Profile Documents=] do not verify locally therefore
           costs local verification and no queries, the queries for the
           [=Originator=]'s own records included, since their names come from
           the [=Core Profile=] and wait for its chain. The consequences are
@@ -2860,8 +2885,8 @@
           knows is not a question the framework answers.
         </p>
         <p>
-          The Core Specification [[OPF-CORE]] requires each [=Use Case
-          Specification=] to say what binds content to its [=Originator=]
+          The Core Specification [[OPF-CORE]] has each [=Use Case
+          Specification=] state what binds content to its [=Originator=]
           independently of the [=Core Profile Issuer=], so that a [=Core
           Profile=] issued for an [=Identity=] it should not have been issued for
           is not by itself enough. In this use case the factor that binds
@@ -2968,7 +2993,7 @@
           no unpinned path exists (<a
           data-cite="OPF-CORE#security-pinning">[[OPF-CORE]], What Pinning
           Protects, and Why It Is Optional</a>). This use case does not
-          require the record. An authenticated absence and an
+          require the record. A <span class="dns-state">Secure</span> proof of absence and an
           <span class="dns-state">Insecure</span> answer both leave the
           [=Originator=] unpinned, and verification goes on
           (<a href="#origin-zone"></a>); an answer reached through an alias is
@@ -2979,8 +3004,8 @@
         </p>
         <p>
           The [=Permitted Host Record=], the second of the [=Originator=]'s
-          two records, admits no unpinned outcome: for it, an authenticated
-          absence and an <span class="dns-state">Insecure</span> answer are
+          two records, admits no unpinned outcome: for it, a <span
+          class="dns-state">Secure</span> proof of absence and an <span class="dns-state">Insecure</span> answer are
           each a failure. Such a host is
           not treated as presenting an unpinned [=Originator Profile=]
           (<a href="#binding"></a>), because there the [=Website Profile=]
@@ -3005,13 +3030,14 @@
         </p>
         <p>
           The same replay works in the opposite direction for a [=Permitted
-          Host Record=]. An authenticated answer that carried the record,
+          Host Record=]. A <span class="dns-state">Secure</span> answer that carried the record,
           made before the [=Originator=] removed it, can be presented until
           its signatures expire, and for that long hides that the host is no
           longer permitted (<a href="#security-retraction"></a>).
         </p>
         <p>
-          Apart from replaying an authenticated answer, an attacker on the
+          Apart from replaying a <span class="dns-state">Secure</span> answer
+          or a <span class="dns-state">Secure</span> proof of absence, an attacker on the
           network path cannot turn a pinned
           [=Originator=] into an unpinned one. It can suppress the
           verification, and that is all. A [=Recipient=] shown a failure
@@ -3096,7 +3122,7 @@
           present for some [=Originators=] and absent for others.
           Publishing it cannot be made a requirement. The record lives in the zone of the
           [=Originator=]'s own [=Identity=] and a [=Verifier=] acts on it only where
-          the answer is authenticated, so requiring it would require that zone
+          the answer is <span class="dns-state">Secure</span>, so requiring it would require that zone
           to be signed with DNSSEC, and this use case declines to require that
           (<a href="#origin-zone"></a>).
         </p>
@@ -3154,7 +3180,7 @@
           The same record carries the other thing an [=Originator=] can say
           for itself. In its denying form it declares that the [=Originator=]
           has no [=Originator Profile=] at all, and a [=Verifier=] that reads
-          that declaration as authenticated data fails the verification
+          that declaration in a <span class="dns-state">Secure</span> answer fails the verification
           wherever it meets it. The Core Specification [[OPF-CORE]] defines
           both forms at the one name, and
           <a href="#validity-layers"></a> records the declaration among the
@@ -3563,7 +3589,7 @@
             <td>
               Not required; recommended where the zone of the
               [=Originator=]'s [=Identity=] is signed
-              (<a href="#origin-zone"></a>). An authenticated absence
+              (<a href="#origin-zone"></a>). A <span class="dns-state">Secure</span> proof of absence
               and an <span class="dns-state">Insecure</span> answer, an answer reached through an alias
               being read as the latter, leave the [=Originator=] unpinned and
               verification goes on. Consulted in every setting that supplies
@@ -3659,7 +3685,7 @@
             </td>
             <td>
               The [=Core Profile=] and its [=Profile Annotations=]. The Email
-              [=Use Case Specification=] adds no document to it
+              [=Use Case Specification=] adds no [=Profile Document=] to it
             </td>
           </tr>
           <tr>
@@ -3681,6 +3707,96 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section id="changes" class="informative appendix">
+      <h2>Changes</h2>
+      <section id="changes-0.3-0.4">
+        <h3>Changes from v0.3 to v0.4</h3>
+        <ul>
+          <li>
+            The term [=Profile Document=] is imported from the Core
+            Specification (<a href="#terminology-imported"></a>), and the
+            definition of [=Website Profile=] now states that a Website Profile
+            is not a Profile Document (<a href="#terminology-web"></a>).
+          </li>
+          <li>
+            The signed documents that make up an [=Originator Profile=] or an
+            [=Originator Profile Bundle=] are now called [=Profile Documents=],
+            also in the requirement on what an [=Originator=] includes in its
+            [=Originator Profile Bundle=], whose scope is unchanged (<a
+            href="#page-bundle"></a>).
+          </li>
+          <li>
+            The invariants on issuance that this use case takes from the Core
+            Specification now include the fourth: a record is published before
+            the [=Profile Document=] that depends on it, and a period passes
+            between the two (<a href="#validity-invariants"></a>).
+          </li>
+          <li>
+            The security considerations now state, as the Core Specification
+            does, that the page that costs local verification and no queries is
+            one whose [=Profile Documents=] do not verify locally (<a
+            href="#security-delivery-cost"></a>).
+          </li>
+          <li>
+            The result of DNSSEC validation is now said in the Core
+            Specification's words, a <span class="dns-state">Secure</span>
+            answer and a <span class="dns-state">Secure</span> proof of
+            absence, in place of "authenticated data" and "authenticated
+            absence"; what each requirement covers is unchanged (<a
+            href="#binding"></a>, <a href="#origin-zone"></a>, <a
+            href="#verification-parties"></a>).
+          </li>
+          <li>Editorial changes throughout.</li>
+        </ul>
+      </section>
+      <section id="changes-0.2-0.3">
+        <h3>Changes from v0.2 to v0.3</h3>
+        <ul>
+          <li>
+            The Core Specification is now described as defining what the DNS
+            records of the framework mean and the names at which they are
+            published, and [[?OPF-DNS]] as specifying how they are represented
+            in the DNS; this document no longer states that [[?OPF-DNS]]
+            defines a resource record type (<a
+            href="#relationship-to-other-documents"></a>).
+          </li>
+          <li>
+            The security considerations refer to [[?OPF-DNS]] for how the
+            records are represented in the DNS and for their size, and no
+            longer for a transitional form of the records (<a
+            href="#security"></a>).
+          </li>
+          <li>
+            The convention for writing the field names of the SVCB record,
+            and with it the reference to RFC 9460, is removed (<a
+            href="#conformance"></a>).
+          </li>
+          <li>
+            The exception for a [=Root Core Profile=] in what the
+            [=Originator Profile Bundle=] carries now follows the Core
+            Specification: it is the one the [=Verifier=] holds, the bundle
+            need not carry it, and one the bundle carries is not used (<a
+            href="#page-bundle"></a>).
+          </li>
+          <li>
+            That a [=Content Attestation=] is within its own [=Signature
+            Validity Period=] at the time of judgement is now cited from step 7
+            of the procedure of the Core Specification instead of being stated
+            as a requirement of this document (<a
+            href="#verification-procedure"></a>).
+          </li>
+          <li>
+            The entry for [[?OPF-DNS]] refers to revision -01 of the
+            Internet-Draft, dated 2026-12-06, under its new title.
+          </li>
+        </ul>
+      </section>
+      <section id="changes-initial">
+        <h3>Initial Version</h3>
+        <p>v0.2 is the initial version of this document.</p>
+      </section>
     </section>
   </body>
 </html>
