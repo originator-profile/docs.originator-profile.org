@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <title>Originator Profile Framework &mdash; Architectural Overview v0.3 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Architectural Overview v0.4 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/ja/aov/",
         shortName: "op-aov",
-        publishDate: "2026-12-06",
+        publishDate: "2026-12-21",
         github: "https://github.com/originator-profile/doc-opf-architectural-overview",
         lang: "ja",
 
@@ -64,7 +64,9 @@
           "OPF-CORE": {
             title: "Originator Profile Framework — Core Specification",
             href: "https://docs.originator-profile.org/core/",
-            publisher: "Originator Profile Collaborative Innovation Partnership"
+            publisher: "Originator Profile Collaborative Innovation Partnership",
+            authors: ["Shigeya Suzuki"],
+            date: "2026"
           },
           "OPF-WEB-MEDIA": {
             title: "Originator Profile Framework — Web Media Use Case Specification",
@@ -336,9 +338,9 @@
           <b>&hellip; Email Use Case Specification</b>、および予定されている
           <b>&hellip; Web Advertisement Use Case Specification</b>
             は、Core Specification の上に載る一つのユースケースをそれぞれ記述
-            し、[=Use Case Specifications=]（ユースケースごとの仕様）と呼ばれる。
+            し、[=Use Case Specifications=] と呼ばれる。
             記述するのは、[=Originator Profile=] がどのように配信されるか、
-            [=Presented Identity=]（コンテンツがその下で届く identity）が
+            [=Presented Identity=] が
             どのように [=Originator=] へ結びつけられるか、検証がどこでいつ
             行われるか、そしてそれらの選択から導かれる security considerations
             である。各ユースケースは、それ自身の高水準の
@@ -683,7 +685,7 @@
           <dd>
             内容の有効期間は、[=Profile Annotation=] が述べることのできる期間で
             あり、その間、annotation が述べることが成り立つ。annotation の
-            署名の有効期間を含まなければならず、どの時刻もこれとは比べない。
+            署名の有効期間を含まなければならない。
           </dd>
         </dt>
 
@@ -730,7 +732,7 @@
           <dfn>Issuer Pinning Record</dfn>
           <dd>
             [=Issuer Pinning Record=] は、[=Originator=] が自身の [=Identity=]
-            の zone で公開する DNS のレコードの集合であり、その [=Originator=]
+            の zone で公開する DNS record set であり、その [=Originator=]
             のために [=Core Profile=] を発行することを許された [=Core Profile
             Issuers=] を名指しするか、その [=Originator=] が [=Originator
             Profile=] を持たないことを宣言する。レコードが issuer を名指して
@@ -834,7 +836,7 @@
           <dfn>Permitted Host Record</dfn>
           <dd>
             [=Permitted Host Record=] は、[=Originator=] が自身の [=Identity=] の
-            zone で公開する DNS のレコードの集合であり、その [=Identity=] でも
+            zone で公開する DNS record set であり、その [=Identity=] でも
             その配下でもない host が当該 [=Originator=] の [=Originator Profile=]
             を提示することを許す。
           </dd>
@@ -848,6 +850,20 @@
             定める方法で配信の経路から得る。たとえば web ページの origin や、
             メッセージの author のドメインである。[=Verifier=] は、これを
             [=Core Profile=] にある [=Originator=] の [=Identity=] と照合する。
+          </dd>
+        </dt>
+
+        <dt>
+          <dfn data-lt="Profile Documents">Profile Document</dfn>
+          <dd>
+            [=Profile Document=] は、[=Originator Profile=] を構成する
+            [=Signed Data from Originator=] である。すなわち [=Core Profile=]、
+            [=Profile Annotation=]、または [=Use Case Specification=] が
+            [=Originator Profile=] に加えるものである。[=Root Core Profile=] は、
+            どの [=Originator Profile=] の一部でもないが、[=Profile Document=]
+            である。[=Content Attestation=] は [=Profile Document=] ではない。
+            [=Originator Profile=] の外にあるほかのものも、
+            名前に「Profile」を含んでいても [=Profile Document=] ではない。
           </dd>
         </dt>
 
@@ -891,7 +907,7 @@
           <dfn>Revocation Record</dfn>
           <dd>
             [=Revocation Record=] は、[=Profile Annotation=] の issuer が自身の
-            名前の下で公開する DNS のレコードの集合であり、それが存在することは、
+            名前の下で公開する DNS record set であり、それが存在することは、
             その annotation が revoke されたことを意味する。
           </dd>
         </dt>
@@ -919,7 +935,7 @@
         <dt>
           <dfn class="lint-ignore" data-lt="Signature Validity Periods">Signature Validity Period</dfn>（署名の有効期間）
           <dd>
-            署名の有効期間は、署名された文書の署名に拠ってよい期間である。それは
+            署名の有効期間は、署名された文書の署名に拠るべき期間である。それは
             文書の securing mechanism がその署名について記す期間であり、始まりを
             含み、終わりを含まない。署名された文書はすべてこれを持ち、
             Core Specification が時刻と比べる期間はこれだけである。
@@ -929,12 +945,22 @@
         <dt>
           <dfn>Signed Data from Originator</dfn>
           <dd>
-            [=Signed Data from Originator=] は、枠組みの署名済み文書の一般形である。
+            [=Signed Data from Originator=] は、枠組みの署名済みデータの一般形である。
             すなわち、それが帰属する当事者、つまり [=Originator=]（すべての issuer
-            はその一つである）が署名し、Core Specification が定める共通の
-            プロパティを持つ文書である。[=Core Profile=]、[=Profile
-            Annotation=]、[=Content Attestation=]、[=Root Core Profile=] はその種類で
-            あり、それらが導かれるモデルは <a href="#architecture"></a> が与える。
+            はその一つである）の名で署名され、Core Specification が定める共通の
+            プロパティを持つものである。
+            それぞれは [=Profile Document=] であるか、[=Content Attestation=] と
+            同じく [=Originator Profile=] の外にあるものである。
+            [=Core Profile=]、[=Profile Annotation=]、[=Content Attestation=]、
+            [=Root Core Profile=] は Core Specification が定める種類であり、[=Use Case
+            Specification=] はほかの種類を定めうる。それらが導かれるモデルは
+            <a href="#architecture"></a> が与える。あるものの署名を [=Verifier=] が受け入れるかは
+            別の問いである。署名を [=Verifier=] が
+            受け入れないものも、偽造されたものとして、その種類の名前で呼ぶ。
+            署名が、それが帰属する当事者のどの鍵でも検証できない場合（運ぶ途中で
+            改変された、壊れたときなど）も、もう受け入れられない鍵でしか検証できない
+            場合（鍵が、それを挙げていた [=Issuer Key Record=] や
+            [=Originator Key Record=] から取り除かれたときなど）も、同じである。
           </dd>
         </dt>
 
@@ -955,7 +981,7 @@
             [=Use Case Specification=] は、Web Media や Email のような一つの
             ユースケースについての [=Originator Profile Framework=] の仕様であり、
             Core Specification の上に載る。[=Originator Profile=] とそれに伴う
-            文書がどのように [=Verifier=] に届くか、[=Presented Identity=] が何で
+            署名済みデータがどのように [=Verifier=] に届くか、[=Presented Identity=] が何で
             あり、それがどのように [=Originator=] へ結びつけられるか、検証が
             どこでいつ行われるか、そしてそこから導かれる security
             considerations を定める。
@@ -966,10 +992,10 @@
           <dfn>Validated Attribute</dfn>
           <dd>
             [=Validated Attribute=] は、ある [=Originator=] に関する情報のうち、
-            それを保持する文書を発行する前に、issuer がその真偽を評価したもので
+            それを保持する署名済みデータを発行する前に、issuer がその真偽を評価したもので
             ある。[=Core Profile=] と [=Profile Annotation=] は
             [=Validated Attributes=] から成り、それぞれ [=Core Profile Issuer=] と
-            [=Profile Annotation Issuer=] が発行の前にそれらを検証する。
+            [=Profile Annotation Issuer=] が発行の前にそれらを validate する。
           </dd>
         </dt>
 
@@ -999,7 +1025,7 @@
             [=Web Media Profile=] は、website で [=Content=] を公開する
             [=Originator=] に関する [=Validated Attributes=] の集合である。
             編集方針や連絡先情報のように、web メディア向けの領域固有な
-            [=Validated Attributes=] を含む。この use case では、これは
+            [=Validated Attributes=] を含む。このユースケースでは、これは
             [=Core Profile=] および [=Profile Annotations=] とともに
             [=Originator Profile=] の一部であり、これが有効でなくなると
             [=Originator Profile=] も有効でなくなる。
@@ -1049,9 +1075,12 @@
             [=Content=] を公開する website を述べる。[=Verifier=] は、web
             ページを [=Originator=] に結びつけるためにこれを必要とする。この
             プロファイルは、それらの website の origin などの情報を含む。
-            これは [=Originator Profile=] の一部ではない。[=Content
-            Attestation=] と同じくその外側にあり、[=Originator Profile=] と
-            それに署名した鍵が有効である間だけ有効である。
+            これは [=Originator Profile=] の一部ではなく、したがって名前に反して
+            [=Profile Document=] でもない。[=Content Attestation=] と
+            同じくその外側にある。それに署名した鍵が
+            現行でなくなったとき、その鍵を運ぶ [=Core Profile=] が
+            有効でなくなったとき、またはそれ自身の署名の有効期間が
+            終わったときに効力を失う。
           </dd>
         </dt>
 
@@ -1094,7 +1123,7 @@
           助けになるからである。
           これらの語は [[vc-data-model-2.0]] の語とも異なる。そこでの validation
           は、ある claim が verifier の業務上の要件を満たすことを verifier が
-          確かめることである。ここでの [=Validate=] は issuer が文書を発行する
+          確かめることである。ここでの [=Validate=] は issuer が署名済みデータを発行する
           前に行う行為であり、[=Verify=] は [=Verifier=] の行為である。
         </p>
         <section id="signed-data">
@@ -1186,7 +1215,7 @@
           デジタル署名の方式を用いるときには、signer の [=Verification Key=] を
           見つけ、対応する [=Signing Key=] が正しい [=Entity=] に属することを
           確かめる必要がある。これを実現するために、通常は X.509 [[X509V3]] の
-          public key certificate 方式に依拠する。この方式はさまざまな応用で広く
+          public key certificate 方式に依拠する。この方式は広く
           用いられ、よく理解されている。
           しかし現在の X.509 の設計は、[=Originator Profile Framework=] の
           実装が必要とする柔軟性を欠く。本節では、鍵を [=Originator=] に
@@ -1308,14 +1337,14 @@
             含む一つの [=Core Profile=] と、[=Validated Attributes=] を
             [=Core Profile=] へ付す一つ以上の [=Profile Annotations=] から成る。
             [=Use Case Specification=] は、これにそのユースケースに固有の文書を
-            加えることができる。Web Media の use case は [=Web Media Profile=]
+            加えることができる。Web Media のユースケースは [=Web Media Profile=]
             を加え（<a href="#web-media-specific-model-the-model"></a>）、
-            Email の use case は何も加えない。
+            Email のユースケースは何も加えない。
           </p>
           <p>
             [=Originator Profile=] が少なくとも一つの [=Profile Annotation=] を
             持つことは、Core Specification [[OPF-CORE]] の述べるとおり、
-            [=Use Case Specification=] が文書を揃える者に求めることである。
+            [=Use Case Specification=] が [=Profile Documents=] を揃える者に求めることである。
             [=Verifier=] は annotation の数を数えず、効力のある annotation が一つも
             無い結果（outcome）は、失敗とはならずにそのことを述べる。
           </p>
@@ -1440,9 +1469,12 @@
           </p>
           <p>[=Signed Data from Originator=] は次のプロパティを含む。</p>
           <ul>
-            <li>Originator: [=Originator=] の [=Identity=]。この
+            <li>Issuer: これを発行し署名した [=Originator=] の [=Identity=]。この
+            [=Signed Data=] はこの [=Originator=] から出たものである。</li>
+            <li>Subject: これが対象とする [=Originator=] の [=Identity=]。この
             [=Signed Data=] はこれによって自身の [=Originator Profile=] に
             結びつく。</li>
+            <li>Signature Validity Period: これの署名の有効期間。</li>
             <li>Key Identifier: これに署名した鍵の [=Key Identifier=]。</li>
           </ul>
           <p>
@@ -1473,7 +1505,7 @@
             新しく、[=Core Profile Issuer=] が自身の名前の下で割り当てる DNS 名
             であり、issuer はそこに、この [=Core Profile=] の鍵のうち取り下げ
             られていないものの [=Key Identifiers=] を公開する。
-            [=Verifier=]（[=Recipient=] に代わって検証を行うソフトウェア）は、
+            [=Verifier=] は、
             その名前が、Core Specification の定めるとおり、これらのレコードの
             ための issuer の node（<code>_originator-key._op.&lt;issuer&gt;</code>）
             の配下にあることを確かめ、その名前を
@@ -1508,8 +1540,8 @@
             新しい集合を運ぶ新しい [=Core Profile=] が発行され、前のものは期限が
             来るか revoke されるまで有効のまま残る。[=Core Profile=] は、理由を問わず、たとえば
             二つのアルゴリズムで並べて署名するために、複数の鍵を運んでよい。
-            ただし、鍵を置き換えるために発行する [=Core Profile=] は、置き換え
-            られる鍵を運ばない。運べば、その鍵は新しい [=Core Profile=] が期限
+            ただし、鍵を置き換えるために発行する [=Core Profile=] は、Core
+            Specification が推奨するとおり、置き換えられる鍵を運ばない。運べば、その鍵は新しい [=Core Profile=] が期限
             切れになるか revoke されるまで使えるままになるからである。新しい鍵のレコードは、その鍵が使われる前に
             公開される。置き換えられた鍵は退役（retired）し、新しい署名には
             使われなくなる。そのレコードは、その鍵を運ぶ最後の [=Core Profile=]
@@ -1565,6 +1597,12 @@
             目的ごとに別々の annotation の集合を持ちたい [=Originator=] は、
             それぞれに別の [=Identity=] を用いる。</li>
             <li>
+            <i>Kind</i>: その annotation の種類を示す識別子。</li>
+            <li>
+            <i>Issuance Identifier</i>: この annotation の発行を他の発行と
+            区別する識別子。これにより、ある発行の取り消しは他の発行について
+            何も述べない。</li>
+            <li>
             <i>Annotation Data</i>: 具体的な annotation の型に応じて、
             その annotation を記述する追加の [=Attributes=] やその他の情報。</li>
             <li>
@@ -1577,11 +1615,11 @@
             <i>Revocation Record Name</i>: この annotation の
             [=Revocation Record=] の名前。すなわち annotation の issuer が
             自身の名前の下で割り当てる DNS 名であり、この annotation が署名の有効期間の
-            終わりより前に revoke された場合に限り、そこにレコードが公開される。
+            終わりより前に revoke されると、その期間が終わるまで、そこにレコードが公開される。
             [=Verifier=] は、その名前が、Core Specification の定めるとおり、
             これらのレコードのための issuer の node
             （<code>_revocation._op.&lt;issuer&gt;</code>）の配下にあることを
-            確かめ、DNSSEC の下でその名前を引く。<span class="dns-state">Secure</span> な不在の証明
+            確かめ、DNSSEC の下でその名前を引く。<span class="dns-state">Secure</span> な不在証明
             （denial of existence）が得られれば、その annotation は
             revoke されていない。</li>
           </ul>
@@ -1742,7 +1780,7 @@
             [=Identity=] から組み立てるからである。
             <p>
               [=Originator=] を unpinned のままにするか失敗とするかの線は、
-              攻撃者が何を引き起こせるかに従う。不在の証明と署名されていない zone
+              攻撃者が何を引き起こせるかに従う。不在証明と署名されていない zone
               は、経路上の攻撃者が偽造できない状態である。これに対し
               名前解決の失敗は攻撃者が引き起こせるので、名前解決の失敗が
               [=Originator=] を unpinned のままにすることは決してない。issuer の名前では、署名されて
@@ -1761,7 +1799,7 @@
               である。その時刻がどれであっても、DNS での確認は問い合わせの時点の
               状態についてのものである。DNS はその時点についてしか答えないから
               である。ある鍵で署名されたコンテンツは、その鍵を運ぶ
-              [=Core Profile=] が効力を持ち、その [=Originator Key Record=] が
+              [=Core Profile=] が有効であり、その [=Originator Key Record=] が
               なおその鍵を列挙している間、検証できる。コンテンツがより前の
               時点で有効だったことを後から示すには、その時点で検証した当事者が
               残した記録に拠ることになる。枠組みはそのような記録を定めない。
@@ -1774,12 +1812,14 @@
             あるものだけで作業し、何も送り出さない。[=issuer accreditations=]
             の連鎖も、必要な鍵も、[=Presented Identity=] もすべて手元にあり、
             どの署名の検証にも DNS は要らない。最初の問い合わせが [=Verifier=]
-            から出るのはその後であり、しかも署名を検証した文書から取った名前に
-            ついてだけである。Core Specification がこの時点より前の問い合わせを
-            禁じる理由は二つある。そうしなければ偽造された文書が、偽造者の選んだ
+            から出るのはその後であり、しかも署名を検証した [=Profile Document=] から取った名前に
+            ついてだけである。Core Specification は、[=Profile Document=] から取った名前を
+            その [=Profile Document=] の署名の検証より前に問い合わせることを禁じ、
+            [=Content Attestation=] の署名をどの問い合わせよりも前に検証することを
+            推奨している。理由は二つある。そうしなければ偽造された [=Profile Document=] が、偽造者の選んだ
             名前を [=Verifier=] に引かせることができる。また、問い合わせそのものが、
             検証が行われたことをその名前の持ち主に知らせる。切れ目を過ぎれば、
-            検証済みの文書から導かれる問い合わせは互いに独立で、一度に発して
+            検証済みの [=Profile Documents=] から導かれる問い合わせは互いに独立で、一度に発して
             よい。手順の順序は依存の順序であって、時間の順序ではない。
           </p>
           <p>
@@ -1894,7 +1934,8 @@
             [=Root Issuer=] についてのみである。その目的は、その issuer の
             [=Issuer Key Record=] で、それが署名に用いた鍵がなお列挙されていること、
             および [=Issuer Accreditation=] と連鎖中のいずれの annotation も revoke
-            されていないことの確認である。したがって、偽造されたプロファイルが DNS
+            されていないことの確認である。したがって、署名がローカルに検証できなかった
+            [=Profile Document=] が DNS
             への問い合わせを引き起こすことは無い。[=Verifier=] が [=Core Profile=]
             や [=Issuer Accreditation=] から名前を取るのは、その [=Core Profile=]
             や [=Issuer Accreditation=] を検証した後だけである。[=Originator=]
@@ -1913,7 +1954,7 @@
           <h3>Core Profile Policy</h3>
           <p>
             [=Core Profile=] の発行に際して、[=Core Profile Issuer=] は
-            必要に応じて [=Originator=] の identity と [=Attributes=] を
+            求められるとおりに [=Originator=] の identity と [=Attributes=] を
             [=Validates=] する。[=Core Profile Issuer=] は、[=Core Profile=] が
             定められたポリシーと手順に従って発行されることを保証する責任を負う。
           </p>
@@ -2085,7 +2126,7 @@
           <dt>配信（Delivery）</dt>
           <dd>
             web ページは、[=Content=] をその [=Content Attestation=] とともに
-            運び、あわせて [=Originator Profile=]（この use case では
+            運び、あわせて [=Originator Profile=]（このユースケースでは
             [=Web Media Profile=] を含む）と [=issuer accreditations=] の
             連鎖を運ぶ。[=Originator Profile=] は、代わりにページの origin の
             well-known resource にだけ置いてもよい。その well-known resource は
@@ -2093,7 +2134,7 @@
             well-known resource の両方から [=Originator Profile=] を取得し、
             それぞれが載せるものを用いる。
           </dd>
-          <dt>束縛（Binding）</dt>
+          <dt>結びつけ（Binding）</dt>
           <dd>
             [=Presented Identity=] はページの origin である。[=Verifier=] は、
             その origin が [=Website Profile=] の挙げるものであること、その
@@ -2120,21 +2161,21 @@
           <dt>結果（Result）</dt>
           <dd>
             結果は Core Specification の規則に従う。ページの origin が無い
-            設定では、[=Verifier=] は束縛を検査しなかったと報告する。結果は
+            設定では、[=Verifier=] は結びつけを検査しなかったと報告する。結果は
             browsing software の中で [=Recipient=] に提示される。
           </dd>
-          <dt>このユースケースの要求（Requirements of this use case）</dt>
+          <dt>このユースケースの要件（Requirements of this use case）</dt>
           <dd>
             [=Web Media Profile=] は、[=Originator=] の [=Core Profile=] を
             発行した [=Core Profile Issuer=] が [=Web Media Specific Policy=] の
-            下で発行し、この use case では [=Originator Profile=] の一部である。
+            下で発行し、このユースケースでは [=Originator Profile=] の一部である。
             [=Originator Profile=] はそれで終わる。[=Verifier=] は、与えられた
             [=Web Media Profile=] が、その [=Core Profile Issuer=] によって発行・
             署名されたものであり、判断の時刻においてその署名の有効期間内にある
             ことを確かめる。それ以外に
             それをどう扱うかは、Web Media Use Case Specification でまだ定まって
             いない。その発行に
-            関する要求は Operational Governance Requirements（公開予定）が
+            関する要件は Operational Governance Requirements（公開予定）が
             述べる。
             [=Website Profile=] は [=Originator=] 自身が発行する。
           </dd>
@@ -2193,15 +2234,15 @@
             <p>
             署名の検証と
             signer の X.509 certificate の certificate path の validation は、
-            S/MIME の定めるとおり S/MIME の実装が行う。枠組みが加えるのは、
-            署名鍵が [=Originator=] のものであることの確認である。
-            [=Verifier=] はその certificate が運ぶ鍵を [=Key Identifier=] で
-            [=Core Profile=] と照合し、その鍵を通じて [=Originator Profile=]、
-            すなわち受信者に示される [=Identity=] と [=Validated Attributes=] を
-            確かめる。
+            S/MIME の定めるとおり S/MIME の実装が行う。枠組みが加えるのは
+            二つである。一つ目は、署名鍵が [=Originator=] のものであることの
+            確認である。[=Verifier=] はその certificate が運ぶ鍵を
+            [=Key Identifier=] で [=Core Profile=] と照合する。二つ目は、その鍵を
+            通じた [=Originator Profile=]、すなわち受信者に示される
+            [=Identity=] と [=Validated Attributes=] である。
             </p>
           </dd>
-          <dt>束縛（Binding）</dt>
+          <dt>結びつけ（Binding）</dt>
           <dd>
             From ドメインが [=Presented Identity=] であり、[=Originator=] の
             [=Identity=] であるか、その配下にある必要がある。
@@ -2227,7 +2268,7 @@
             検証とその結果の記録は、将来の課題とする。枠組みに対応しないクライアントはプロファイルの部分を
             添付として扱い、S/MIME の署名はそれでも検証される。
           </dd>
-          <dt>このユースケースの要求（Requirements of this use case）</dt>
+          <dt>このユースケースの要件（Requirements of this use case）</dt>
           <dd>
             送信ドメインが DNSSEC で署名され、strict alignment を求める DMARC の
             ポリシーレコードを公開していること。メッセージがそのドメインの DKIM
@@ -2380,7 +2421,7 @@
           [=Validated Attributes=] の集合、すなわち [=Core Profile=]、
           [=Organization Profile=]、そして場合により
           少なくとも一つの "Media Association's Membership" から構成される。
-          Web Media の use case では、[=Originator Profile=] は
+          Web Media のユースケースでは、[=Originator Profile=] は
           [=Web Media Profile=] も含む。
         </p>
         <p>
@@ -2455,7 +2496,7 @@
           [=Organization Profiles=] を発行する権限を与える前に、その issuer の
           ポリシー、手順、信頼性を評価する。OP-CIP は、現地の
           [=Profile Annotation Issuer=] へ [=Issuer Accreditation=] を発行する
-          ことで、その issuer を accredit してよい。
+          ことで、その issuer を accredit することがありうる。
         </p>
       </section>
 
@@ -2538,7 +2579,7 @@
           履歴、それを生み出した ingredient と action、そしてその署名者である。
           [=Originator Profile Framework=] は主に、第三者が validate した属性に
           よって [=Originator=] が誰であるかを、エンドユーザによる検証のために
-          示す。履歴は Web Media の内部の作業のような用途には不可欠だが、
+          示す。履歴は web メディアの内部の作業のような用途には不可欠だが、
           エンドユーザが通常必要とする以上のものである。
           <p class="note">OP-CIP のメンバーの一部はコンテンツの
           アーカイブの提供に関心を持っており、それは当然ながら履歴の情報を含みうる。
@@ -2719,7 +2760,7 @@
           Profile=] を持たないことを宣言する [=Issuer Pinning Record=] と、
           [=Permitted Host Record=] である。[=Originator Profile=] を持たないと
           宣言することは、たとえば鍵が漏れたときに、[=Originator=] が [=Core Profile Issuer=] の
-          助けなしに自身の profile を止める一つの手段であり、その宣言はそれらを
+          助けなしに自身のプロファイルを止める一つの手段であり、その宣言はそれらを
           すべて一度に止める。ユースケースが [=Originator=] に
           それらの公開を求めるかどうか、またその [=Verifier=] がそれらを参照
           するかどうかは、そのユースケースの [=Use Case Specification=] が
@@ -2765,7 +2806,7 @@
           保有者は、前の保有者の [=Core Profile=] の鍵を持たないので、それで
           署名することはできない。一方、前の保有者は、その [=Core Profile=] が
           期限切れになるか revoke されるまで、その鍵を持ち続ける。その鍵でなお
-          できることは、各ユースケースの binding によって限られる。コンテンツが
+          できることは、各ユースケースの結びつけ（binding）によって限られる。コンテンツが
           その [=Originator=] のものとして数えられるのは、[=Presented Identity=]、
           すなわちページの origin、または From ヘッダフィールドのドメインが、
           その名前であるかその下にある場合に限られ、前の保有者は
@@ -2798,8 +2839,8 @@
           なお revoke されていないかである。
         </p>
         <p>
-          文書をコンテンツとともに運ぶことは、issuer に見えるものを resolver が
-          転送するものにとどめることになる。文書をその issuer から HTTPS で
+          [=Profile Documents=] をコンテンツとともに運ぶことは、issuer に見えるものを resolver が
+          転送するものにとどめることになる。[=Profile Document=] をその issuer から HTTPS で
           取得すれば、各 [=Recipient=] がその issuer に見えてしまう。
         </p>
         <p>
@@ -2852,7 +2893,7 @@
           <h3>語彙と Profile Annotation</h3>
           <p>
             語彙は [=Profile Annotations=] の意味を定めるうえで決定的な役割を
-            果たす。語彙は個々の概念を表現し伝達する標準化された手段を与え、
+            果たすことになる。語彙は個々の概念を表現し伝達する標準化された手段を与え、
             異なるシステムが [=Profile Annotation=] に含まれる情報を理解し処理する
             ことを容易にする。既存の語彙を活用し、あるいは新しい語彙を作ることに
             より、[=Profile Annotations=] の表現力と相互運用性を高められる。
@@ -3153,6 +3194,230 @@
           <li>コンテンツの中の詳細な情報を使うこと</li>
           <li>コンテンツの中の元記事の場所を見つけること</li>
         </ul>
+      </section>
+    </section>
+
+    <section id="changes" class="appendix">
+      <h2>変更点</h2>
+
+      <section id="changes-0.3-0.4">
+        <h3>v0.3 から v0.4 への変更点</h3>
+        <ul>
+          <li>用語 [=Profile Document=] を定義し、[=Originator Profile=] を
+            構成する署名済みデータを指していた所でこの語を使うようにした
+            （<a href="#terminology-copied"></a>、
+            <a href="#originator-profile"></a>、
+            <a href="#process-delivering-a-content"></a>、
+            <a href="#profile-delivery-retrieval"></a>）。</li>
+          <li>[=Signed Data from Originator=] の定義は、それが帰属する当事者の
+            名で署名されること、それぞれが [=Profile Document=] であるか
+            [=Originator Profile=] の外にあるものであること、
+            [=Use Case Specification=] が Core Specification の定める種類の
+            ほかに種類を定めうることを述べるようになった
+            （<a href="#terminology-copied"></a>）。</li>
+          <li>署名を [=Verifier=] が受け入れない [=Signed Data from Originator=]
+            は、署名がそれが帰属する当事者のどの鍵でも検証できない場合も、
+            もう受け入れられない鍵でしか検証できない場合も、偽造されたものと
+            呼ぶようになった（<a href="#terminology-copied"></a>）。</li>
+          <li>[=Use Case Specification=] と [=Validated Attribute=] の定義が、
+            署名済みデータを言うようになった。[=Originator Profile=] に伴う
+            署名済みデータと、[=Validated Attribute=] を運ぶ署名済みデータである
+            （<a href="#terminology-copied"></a>）。</li>
+          <li>DNS への問い合わせを引き起こすことが無いものとして、偽造された
+            プロファイルと述べていた所を、署名がローカルに検証できなかった
+            [=Profile Document=] と述べるようになった
+            （<a href="#root-core-profile-and-issuer-accreditation"></a>）。</li>
+          <li>[=Website Profile=] は [=Profile Document=] ではないこと、および、
+            それに署名した鍵が現行でなくなったとき、その鍵を運ぶ
+            [=Core Profile=] が有効でなくなったとき、またはそれ自身の
+            署名の有効期間が終わったときに効力を失うことを
+            述べるようになった。以前は、[=Originator Profile=] とその鍵が
+            valid である間だけ valid であると述べていた
+            （<a href="#terminology-copied"></a>）。</li>
+          <li>内容の有効期間の定義は、どの時刻もこれとは比べない、
+            と述べなくなった（<a href="#terminology-copied"></a>）。</li>
+          <li>Core Specification の三つの規則を、Core が与える強さのとおりに
+            述べるようになった。[=Profile Document=] から取った名前は、その
+            [=Profile Document=] の署名を検証する前には問い合わせない。
+            [=Content Attestation=] の署名は、どの問い合わせよりも前に
+            検証することが推奨される
+            （<a href="#process-delivering-a-content"></a>）。鍵を置き換える
+            ために発行される [=Core Profile=] は、置き換えられる鍵を
+            運ばないことが推奨される（<a href="#core-profile"></a>）。
+            revoke された annotation の Revocation Record Name のレコードは、
+            その署名の有効期間が終わるまで公開される。以前は、annotation が
+            revoke されていた場合、かつその場合に限り公開されると述べていた
+            （<a href="#profile-annotation"></a>）。</li>
+          <li>[=Signed Data from Originator=] について挙げるプロパティを、
+            Core Specification がすべての署名済みデータに与えるもの、すなわち
+            発行した [=Originator=] の [=Identity=]、対象とする [=Identity=]、署名の有効期間、
+            [=Key Identifier=] にした。[=Profile Annotation=] の一覧には、
+            その種類の識別子と、その発行の識別子を足した
+            （<a href="#signed-data-from-originator-0"></a>、
+            <a href="#profile-annotation"></a>）。</li>
+          <li>Email Specific Model のモデルは、枠組みが S/MIME に加える二つの
+            ものを挙げるようになった。署名鍵が [=Originator=] のものであることの
+            確認と、その鍵を通じた [=Originator Profile=] である
+            （<a href="#email-specific-model-the-model"></a>）。</li>
+          <li>全体にわたる編集上の修正。</li>
+        </ul>
+      </section>
+
+      <section id="changes-0.2-0.3">
+        <h3>v0.2 から v0.3 への変更点</h3>
+        <ul>
+          <li>Internet-Draft が、IANA に登録される DNS の resource record type を
+            定める、とは述べなくなった。枠組みの DNS レコードが DNS の上で
+            どう表されるかは [[OPF-DNS]] が定めると述べ、レコードを役割で
+            指すようにした（<a href="#introduction"></a>、
+            <a href="#issue-key-rollover"></a>）。</li>
+          <li>鍵のレコードの、digest の代わりに public key 全体を運ぶ形
+            （枠組みは使わない）を、その Matching Type で呼ばなくなった
+            （<a href="#issue-key-rollover"></a>）。</li>
+          <li>参考文献 [[OPF-DNS]] は、題が新しくなった Internet-Draft の
+            版 -01 を指すようになった。</li>
+        </ul>
+      </section>
+
+      <section id="changes-0.1-0.2">
+        <h3>v0.1 から v0.2 への変更点</h3>
+        <ul>
+          <li>概要と「はじめに」の節は、枠組みが与えるものを、content provenance と述べていた
+            所で、コンテンツをその originator に検証可能な形で結びつけること
+            （attribution）と述べ、用途に電子メールを挙げるようになった
+            （<a href="#abstract"></a>、
+            <a href="#introduction"></a>、
+            <a href="#architectural-design-of-originator-profile-framework"></a>）。</li>
+          <li>「はじめに」の節は、枠組みの文書を今の姿で、すなわち Core Specification、
+            Use Case Specification 群、Operational Governance Requirements、
+            運用文書、Internet-Draft [[OPF-DNS]] として挙げ、本文書が
+            informative であると述べるようになった
+            （<a href="#introduction"></a>）。</li>
+          <li>枠組みが提供するものの説明を、アーキテクチャの節から「はじめに」の節に
+            移した（<a href="#what-op-provides"></a>）。</li>
+          <li>用語の節を、本文書に固有の用語と、Core Specification と
+            Web Media Use Case Specification から定義を変えずに写した用語とに
+            分けた（<a href="#terminology-aov"></a>、
+            <a href="#terminology-copied"></a>）。</li>
+          <li>枠組みの当事者、レコード、期間の用語を足した:
+            [=Accreditation Body=]、[=Accreditation Chain=]、
+            内容の有効期間、[=Identity=]、[=Issuer Accreditation=]、
+            [=Issuer Key Record=]、[=Issuer Pinning Record=]、
+            [=Originator Key Record=]、[=Permitted Host Record=]、
+            [=Presented Identity=]、[=Revocation Record=]、
+            [=Root Core Profile=]、[=Root Issuer=]、署名の有効期間、
+            [=Use Case Specification=]、[=Verifier=]
+            （<a href="#terminology-copied"></a>）。</li>
+          <li>[=Originator Profile=] は 1 つの [=Core Profile=] と 1 つ以上の
+            [=Profile Annotation=] から成り、[=Use Case Specification=] は
+            これにその用途に固有の署名済みデータを足すことができる
+            （<a href="#terminology-copied"></a>、
+            <a href="#originator-profile"></a>）。</li>
+          <li>どの issuer もそれ自身が [=Originator=] である。[=Root Issuer=]
+            以外の issuer の立場は [=Issuer Accreditation=] で表され、
+            その連なりは [=Verifier=] がローカルに持つ [=Root Core Profile=]
+            で終わる [=Accreditation Chain=] を成す
+            （<a href="#root-core-profile-and-issuer-accreditation"></a>）。</li>
+          <li>エンティティに [=Verifier=]、[=Root Issuer=]、
+            [=Accreditation Body=] を加え、Content Aggregator を外した
+            （<a href="#base-model-entities"></a>、
+            <a href="#web-media-specific-model-entities"></a>、
+            <a href="#entities-of-op"></a>）。</li>
+          <li>[=Signed Data from Originator=] は、[=Originator=] の
+            [=Originator Profile=] への参照を持つ代わりに、その Originator の
+            [=Identity=] でその Originator に結びつけられる。
+            [=Profile Annotation=] も、特定の Core Profile を参照する代わりに、
+            同じ [=Identity=] で [=Core Profile=] に結びつけられる
+            （<a href="#signed-data-from-originator"></a>、
+            <a href="#signed-data-from-originator-0"></a>、
+            <a href="#profile-annotation"></a>）。</li>
+          <li>[=Core Profile=] は [=Originator Verification Key=] の集合を運び、
+            各鍵は鍵から導かれる [=Key Identifier=] で識別される。その issuer は
+            DNSSEC の下で [=Originator Key Record=] を公開し、その存在は
+            Core Profile が revoke されていないことを意味し、取り下げられていない
+            鍵を列挙する（<a href="#core-profile"></a>）。</li>
+          <li>[=Profile Annotation=] は内容の有効期間を述べることができ、
+            その [=Revocation Record=] の名前を持つ。DNS にそのレコードが
+            在ることは、その annotation が revoke されたことを意味する
+            （<a href="#profile-annotation"></a>）。</li>
+          <li>枠組みのどの署名済みデータも、securing mechanism（現在は Verifiable
+            Credential のもの）で保護された Signed Data であり、その形は
+            Core Specification が述べる、と書くようになった
+            （<a href="#base-model-data-models"></a>、
+            <a href="#signed-data-with-policy"></a>）。</li>
+          <li>コンテンツを配信するプロセスは Core Specification の検証に従う:
+            [=Verifier=] は accreditation と署名を DNS に問い合わせずに
+            ローカルに検証し、[=Presented Identity=] を [=Originator=] の
+            [=Identity=] に結びつけ、その後に DNSSEC の下で DNS のレコードを
+            確かめる（<a href="#process-delivering-a-content"></a>）。</li>
+          <li>検証のための DNS への問い合わせが、リゾルバ、issuer のサーバ、
+            経路上の観察者、[=Originator=] に何を明かすかを述べる小節を足した
+            （<a href="#base-model-privacy"></a>）。</li>
+          <li>Web Media Specific Model を 5 つの軸で要約し、そのデータモデル、
+            プロセス、ポリシー、提示は Web Media Use Case Specification が定めるので、
+            ここでは述べなくなった
+            （<a href="#web-media-specific-model-the-model"></a>）。</li>
+          <li>[=Web Media Profile=] は、Originator の [=Core Profile=] を発行した
+            [=Core Profile Issuer=] が発行する（Web Media Profile Issuer は
+            その issuer の役割である）。また、[=Profile Annotation=] の一種とは
+            述べなくなった（<a href="#terminology-copied"></a>、
+            <a href="#web-media-specific-model-the-model"></a>）。</li>
+          <li>[=Website Profile=] を、website についての Validated
+            Attribute の集合と述べていた所で、[=Originator=] 自身が
+            [=Originator Profile=] の外に発行する
+            [=Signed Data from Originator=] と述べるようになった
+            （<a href="#terminology-copied"></a>）。</li>
+          <li>S/MIME で署名された電子メールに Base Model を当てはめる
+            Email Specific Model の節を足した
+            （<a href="#email-specific-model"></a>）。</li>
+          <li>デジタル証明書の議論は、配送の経路がすでに X.509 を運ぶ所では、
+            電子メールの S/MIME のように、X.509 をなお使えると述べるように
+            なった（<a href="#limitation-of-digital-certificate-schemes"></a>）。</li>
+          <li>Validate と Verify の違いを Verifiable Credentials の用語とも
+            対照し、その日本語訳についての注を既知の課題に移した
+            （<a href="#model-of-digital-certificates"></a>、
+            <a href="#terminology-challenges"></a>）。</li>
+          <li>ガバナンスの節は、技術設計が枠組みの運用に課す要件と、
+            その要件と値がどこで述べられるかを述べるようになった
+            （<a href="#governance"></a>）。</li>
+          <li>ガバナンスのモデルを、図とともに、OP-CIP の Verification Key、
+            現地の issuer の recognition、"OP Root" と述べていた所で、
+            [=Root Issuer=]、[=Root Core Profile=]、[=Issuer Accreditation=]
+            で述べるようになった
+            （<a href="#governance-model-for-web-media-while-in-the-bootstrap-phase-in-japan"></a>、
+            <a href="#governance-model-for-other-jurisdictions"></a>、
+            <a href="#governance-model-for-global-community"></a>）。</li>
+          <li>C2PA との比較は、結びつけの単位（C2PA ではアセット、ここでは
+            届けられたページやメッセージ）を対照し、C2PA の trust list を
+            今の姿で述べるようになった（<a href="#comparison-to-c2pa"></a>）。</li>
+          <li>web メディアの Content Integrity Descriptor は
+            Web Media Use Case Specification に委ね、その仕様が定めるまでは
+            Originator Profile Blueprints に委ねた
+            （<a href="#content-attestation"></a>、
+            <a href="#base-content-attestation"></a>）。</li>
+          <li>鍵の配送と発見についての既知の課題は、いま採った設計を記す:
+            鍵の Key Identifier を issuer 自身の名前の下に DNSSEC の下で
+            DNS に公開し、鍵の変更は新しい [=Core Profile=] の発行で行う
+            （<a href="#issue-key-rollover"></a>）。</li>
+          <li>[=Originator=] の [=Identity=] はドメイン名なので、名前の持ち主が
+            替わったとき、失効したとき、乗っ取られたときに名前に従う、という
+            既知の課題を足した（<a href="#identity-is-a-domain-name"></a>）。</li>
+          <li>プロファイルの配送についての既知の課題は、[=Originator Profile=]
+            が [=Recipient=] に届く方法は用途ごとに定められること、今の用途では
+            コンテンツとともに運ばれること、DNS はそれを配るのではなく
+            [=Verifier=] が持つものがまだ current かを伝えることを述べるように
+            なった（<a href="#profile-delivery-retrieval"></a>）。</li>
+          <li>多言語対応についての既知の課題に、言語だけが違う
+            [=Profile Annotation=] を 1 つと数えるか複数と数えるかを、
+            Web Media Use Case Specification の未解決の問いとして足した
+            （<a href="#internationalization-and-multilingual-support"></a>）。</li>
+          <li>全体にわたる編集上の修正。</li>
+        </ul>
+      </section>
+
+      <section id="changes-initial">
+        <h3>最初の版</h3>
+        <p>v0.1 が本文書の最初の版である。</p>
       </section>
     </section>
 

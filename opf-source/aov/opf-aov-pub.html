@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Originator Profile Framework &mdash; Architectural Overview v0.3 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Architectural Overview v0.4 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/aov/",
         shortName: "op-aov",
-        publishDate: "2026-12-06",
+        publishDate: "2026-12-21",
         github: "https://github.com/originator-profile/doc-opf-architectural-overview",
 
         editors: [ {
@@ -63,7 +63,9 @@
           "OPF-CORE": {
             title: "Originator Profile Framework — Core Specification",
             href: "https://docs.originator-profile.org/core/",
-            publisher: "Originator Profile Collaborative Innovation Partnership"
+            publisher: "Originator Profile Collaborative Innovation Partnership",
+            authors: ["Shigeya Suzuki"],
+            date: "2026"
           },
           "OPF-WEB-MEDIA": {
             title: "Originator Profile Framework — Web Media Use Case Specification",
@@ -698,8 +700,7 @@
           <dd>
             A [=Content Validity Period=] is a period that a [=Profile
             Annotation=] can state, for which what it states holds. It has to
-            contain the annotation's [=Signature Validity Period=], and no time
-            is compared with it.
+            contain the annotation's [=Signature Validity Period=].
           </dd>
         </dt>
 
@@ -871,6 +872,20 @@
         </dt>
 
         <dt>
+          <dfn data-lt="Profile Documents">Profile Document</dfn>
+          <dd>
+            A [=Profile Document=] is [=Signed Data from Originator=] that makes
+            up an [=Originator Profile=]: a [=Core Profile=], a [=Profile
+            Annotation=], or a document that a [=Use Case Specification=] adds to
+            the [=Originator Profile=]. A [=Root Core Profile=] is also a
+            [=Profile Document=], although it is part of no [=Originator
+            Profile=]. A [=Content Attestation=] is not a [=Profile Document=],
+            and neither is any other document outside the [=Originator
+            Profile=], even where its name contains "Profile".
+          </dd>
+        </dt>
+
+        <dt>
           <dfn>Profile Annotation</dfn>
           <dd>
             A [=Profile Annotation=] is [=Signed Data=], issued by a [=Profile
@@ -953,12 +968,24 @@
           <dfn>Signed Data from Originator</dfn>
           <dd>
             [=Signed Data from Originator=] is the general form of the signed
-            documents of the framework: a document signed by the party it is
-            attributed to, that is, by an [=Originator=], every issuer being
-            one, and carrying the common properties defined in the Core
-            Specification. The [=Core Profile=], the [=Profile Annotation=],
-            the [=Content Attestation=] and the [=Root Core Profile=] are its kinds;
+            documents of the framework: a document signed in the name of the
+            party it is attributed to, that is, an [=Originator=], every issuer
+            being one, and carrying the common properties defined in the Core
+            Specification. Each is either a [=Profile Document=] or, like a
+            [=Content Attestation=], a document outside the [=Originator
+            Profile=]. The [=Core Profile=], the [=Profile Annotation=],
+            the [=Content Attestation=] and the [=Root Core Profile=] are the
+            kinds the Core Specification defines, and a [=Use Case
+            Specification=] can define others;
             <a href="#architecture"></a> gives the model they derive from.
+            Whether a [=Verifier=] accepts the signature of one is a separate
+            question. One whose signature a [=Verifier=] does not accept is
+            still named by its kind, as a forged one, whether the signature
+            does not verify under any key of the party it is attributed to,
+            as when the document was altered or damaged on the way, or
+            verifies only under a key that is no longer accepted, as when the
+            key has been removed from the [=Issuer Key Record=] or the
+            [=Originator Key Record=] that listed it.
           </dd>
         </dt>
 
@@ -980,7 +1007,7 @@
             A [=Use Case Specification=] is a specification of the
             [=Originator Profile Framework=] for one use case, such as Web
             Media or Email, that builds on the Core Specification. It defines
-            how the [=Originator Profile=] and the documents that accompany it
+            how the [=Originator Profile=] and the signed documents that accompany it
             reach the [=Verifier=], what the [=Presented Identity=] is and how
             it is bound to the [=Originator=], where and when verification
             takes place, and the security considerations that follow.
@@ -992,7 +1019,7 @@
           <dd>
             A [=Validated Attribute=] is a piece of information about an
             [=Originator=] whose truth an issuer has assessed before issuing
-            the document that carries it. A [=Core Profile=] and a [=Profile
+            the signed document that carries it. A [=Core Profile=] and a [=Profile
             Annotation=] consist of [=Validated Attributes=]: the [=Core
             Profile Issuer=] or the [=Profile Annotation Issuer=],
             respectively, validates them before the issuance.
@@ -1076,9 +1103,12 @@
             the [=Originator=] publishes its [=Content=]. The [=Verifier=]
             needs it to bind a web page to the [=Originator=]. This profile
             includes information such as the origins of the websites. It is
-            not part of the [=Originator Profile=]: like a [=Content
-            Attestation=], it sits outside it, and it is valid only while the
-            [=Originator Profile=] and the key that signed it are valid.
+            not part of the [=Originator Profile=] and so, despite its
+            name, not a [=Profile Document=]: like a [=Content Attestation=], it
+            sits outside the [=Originator Profile=]. It ceases to have effect
+            when the key that signed it is no longer current, when the
+            [=Core Profile=] that carries that key ceases to be valid, or when
+            its own [=Signature Validity Period=] ends.
           </dd>
         </dt>
 
@@ -1125,8 +1155,8 @@
           The terms also differ from those of [[vc-data-model-2.0]], where
           validation is the assurance, by a verifier, that a claim satisfies
           the verifier's business requirements: here, to [=Validate=] is an
-          act of the issuer before it issues a document, and to [=Verify=] is
-          the act of the [=Verifier=].
+          act of the issuer before it issues a signed document, and to
+          [=Verify=] is the act of the [=Verifier=].
         </p>
         <section id="signed-data">
           <h3>Signed Data</h3>
@@ -1363,7 +1393,7 @@
           <p>
             That an [=Originator Profile=] carries at least one [=Profile
             Annotation=] is what a [=Use Case Specification=] asks of
-            whoever assembles the documents, as the Core Specification
+            whoever assembles the [=Profile Documents=], as the Core Specification
             [[OPF-CORE]] states; a [=Verifier=] does not count the
             annotations, and an outcome with none in force says so rather
             than failing.
@@ -1495,9 +1525,14 @@
           </p>
           <p>[=Signed Data from Originator=] includes the following properties:</p>
           <ul>
-            <li>Originator &mdash; the [=Identity=] of the [=Originator=], by
-            which this [=Signed Data=] is bound to its [=Originator
+            <li>Issuer &mdash; the [=Identity=] of the [=Originator=] that
+            issued and signed it, that is, the [=Originator=] this [=Signed
+            Data=] is from.</li>
+            <li>Subject &mdash; the [=Identity=] of the [=Originator=] it is
+            about, by which this [=Signed Data=] is bound to its [=Originator
             Profile=].</li>
+            <li>Signature Validity Period &mdash; its [=Signature Validity
+            Period=].</li>
             <li>Key Identifier &mdash; the [=Key Identifier=] of the key that
             signed it.</li>
           </ul>
@@ -1570,9 +1605,9 @@
             the new set is issued, and the earlier one remains in force until it
             expires or is revoked. A [=Core Profile=] may carry more than one key, for any
             reason, such as signing with two algorithms side by side; but one
-            issued to replace a key does not carry the key it replaces, which
-            would otherwise stay usable until the new [=Core Profile=]
-            expired or was revoked. A new key's record is published before the key is used. A
+            issued to replace a key does not carry the key it replaces, as the
+            Core Specification recommends, since that key would otherwise stay
+            usable until the new [=Core Profile=] expired or was revoked. A new key's record is published before the key is used. A
             key that has been replaced is retired: it is no longer used for new
             signatures, and its record stays in the DNS until the last [=Core
             Profile=] that carries it has expired or been revoked, and for a short period after
@@ -1628,6 +1663,13 @@
             [=Originator=] that wants separate sets of annotations for
             separate purposes uses a separate [=Identity=] for each.</li>
             <li>
+            <i>Kind</i> &mdash; an identifier of the kind of annotation it
+            is.</li>
+            <li>
+            <i>Issuance Identifier</i> &mdash; an identifier that distinguishes
+            this issuance of the annotation from any other, so that the
+            revocation of one issuance says nothing about another.</li>
+            <li>
             <i>Annotation Data</i> &mdash; Additional [=Attributes=] or
             other information describing the annotation, depending on the
             concrete annotation type.</li>
@@ -1643,8 +1685,8 @@
             <i>Revocation Record Name</i> &mdash; the name of this
             annotation's [=Revocation Record=]: a DNS name, assigned by the
             issuer of the annotation under its own name, at which a
-            record is published if and only if this annotation has been
-            revoked before the end of its [=Signature Validity Period=]. The [=Verifier=]
+            record is published if this annotation is revoked before the end
+            of its [=Signature Validity Period=], until that period has ended. The [=Verifier=]
             checks that the name lies below the issuer's node for these
             records (<code>_revocation._op.&lt;issuer&gt;</code>), as the
             Core Specification specifies, and
@@ -1856,12 +1898,15 @@
             and the [=Presented Identity=] are all in hand, and no signature
             needs the DNS to be verified. The first query leaves the
             [=Verifier=] only after that, and only for a name taken from a
-            document whose signature has been verified. The Core
-            Specification forbids a query before this point for two reasons:
-            a forged document would otherwise make the [=Verifier=] query
+            [=Profile Document=] whose signature has been verified. The Core
+            Specification forbids a query for a name taken from a [=Profile
+            Document=] before the signature of that [=Profile Document=] has
+            been verified, and recommends verifying the signature on the
+            [=Content Attestation=] before any query, for two reasons:
+            a forged [=Profile Document=] would otherwise make the [=Verifier=] query
             names of the forger's choosing, and the query itself tells the
             owner of that name that a verification took place. Past the cut,
-            the queries that follow from verified documents are independent
+            the queries that follow from verified [=Profile Documents=] are independent
             of one another and may be issued at once; the order of the steps
             is one of dependence, not of time.
           </p>
@@ -1988,8 +2033,9 @@
             in the chain has been verified, and for the [=Root Issuer=], does it
             then consult the DNS: to confirm, in the issuer's [=Issuer Key
             Record=], that the key with which it signed is still listed, and that neither the [=Issuer Accreditation=] nor any
-            annotation in the chain has been revoked. A forged profile
-            therefore never causes a DNS query: the [=Verifier=] takes a name
+            annotation in the chain has been revoked. A [=Profile Document=] whose
+            signature does not verify locally therefore never causes a DNS
+            query: the [=Verifier=] takes a name
             from a [=Core Profile=] or an [=Issuer Accreditation=] only after
             it has verified that [=Core Profile=] or [=Issuer Accreditation=].
             The [=Originator=]'s own records are the exception in form only:
@@ -2309,12 +2355,12 @@
             The S/MIME
             implementation verifies the signature and validates the
             certificate path of the signer's X.509 certificate as S/MIME
-            requires. What the framework adds is the check that the signing
-            key is one of the [=Originator=]'s, in which the [=Verifier=]
-            matches the key that certificate carries against the [=Core
-            Profile=] by its [=Key Identifier=], and, through that key, the
-            [=Originator Profile=]: the [=Identity=] and the [=Validated
-            Attributes=] the recipient is shown.
+            requires. The framework adds two things. The first is the check
+            that the signing key is one of the [=Originator=]'s: the
+            [=Verifier=] matches the key that certificate carries against the
+            [=Core Profile=] by its [=Key Identifier=]. The second is, through
+            that key, the [=Originator Profile=]: the [=Identity=] and the
+            [=Validated Attributes=] the recipient is shown.
             </p>
           </dd>
           <dt>Binding</dt>
@@ -2971,8 +3017,8 @@
           force, an annotation still unrevoked.
         </p>
         <p>
-          Carrying the documents with the content keeps what the
-          issuers see to what resolvers forward: retrieving a document from
+          Carrying the [=Profile Documents=] with the content keeps what the
+          issuers see to what resolvers forward: retrieving a [=Profile Document=] from
           its issuer over HTTPS would show each [=Recipient=] to that issuer.
         </p>
         <p>
@@ -3361,6 +3407,257 @@
           <li>Using detailed information in the content</li>
           <li>Finding the original article location in the content</li>
         </ul>
+      </section>
+    </section>
+
+    <section id="changes" class="appendix">
+      <h2>Changes</h2>
+
+      <section id="changes-0.3-0.4">
+        <h3>Changes from v0.3 to v0.4</h3>
+        <ul>
+          <li>The term [=Profile Document=] is defined, and the overview
+            uses it where it spoke of the documents that make up an
+            [=Originator Profile=] (<a href="#terminology-copied"></a>,
+            <a href="#originator-profile"></a>,
+            <a href="#process-delivering-a-content"></a>,
+            <a href="#profile-delivery-retrieval"></a>).</li>
+          <li>The definition of [=Signed Data from Originator=] says that
+            it is signed in the name of the party it is attributed to, that
+            each is either a [=Profile Document=] or a document outside the
+            [=Originator Profile=], and that a [=Use Case Specification=]
+            can define kinds beyond those of the Core Specification
+            (<a href="#terminology-copied"></a>).</li>
+          <li>[=Signed Data from Originator=] whose signature a [=Verifier=]
+            does not accept is called forged, whether its signature does
+            not verify under any key of the party it is attributed to or
+            verifies only under a key that is no longer accepted
+            (<a href="#terminology-copied"></a>).</li>
+          <li>The definitions of [=Use Case Specification=] and [=Validated
+            Attribute=] speak of signed documents: the signed documents that
+            accompany an [=Originator Profile=], and the signed document that
+            carries a [=Validated Attribute=]
+            (<a href="#terminology-copied"></a>).</li>
+          <li>The overview says that a [=Profile Document=] whose signature
+            does not verify locally, where it said a forged profile, never
+            causes a DNS query
+            (<a href="#root-core-profile-and-issuer-accreditation"></a>).</li>
+          <li>A [=Website Profile=] is stated not to be a [=Profile
+            Document=], and to cease to have effect when the key that
+            signed it is no longer current, when the [=Core Profile=] that
+            carries that key ceases to be valid, or when its own
+            [=Signature Validity Period=] ends, where it was said to be
+            valid only while the [=Originator Profile=] and that key are
+            valid (<a href="#terminology-copied"></a>).</li>
+          <li>The definition of [=Content Validity Period=] no longer says
+            that no time is compared with it
+            (<a href="#terminology-copied"></a>).</li>
+          <li>The overview states three rules of the Core Specification
+            with the strength the Core gives them: a name taken from a
+            [=Profile Document=] is not queried before the signature of
+            that [=Profile Document=] has been verified, and the signature
+            on the [=Content Attestation=] is recommended to be verified
+            before any query
+            (<a href="#process-delivering-a-content"></a>); a
+            [=Core Profile=] issued to replace a key is recommended not to
+            carry the key it replaces (<a href="#core-profile"></a>); and
+            the record at the Revocation Record Name of a revoked
+            annotation is published until the end of its
+            [=Signature Validity Period=], where it was said to be
+            published if and only if the annotation had been revoked
+            (<a href="#profile-annotation"></a>).</li>
+          <li>The properties listed for [=Signed Data from Originator=] are
+            those the Core Specification gives every signed document: the
+            [=Identity=] of the [=Originator=] that issued it, the
+            [=Identity=] it is about, its
+            [=Signature Validity Period=] and its [=Key Identifier=]; the list
+            for the [=Profile Annotation=] adds an identifier of its kind and
+            an identifier of its issuance
+            (<a href="#signed-data-from-originator-0"></a>,
+            <a href="#profile-annotation"></a>).</li>
+          <li>The model of the Email Specific Model names the two things the
+            framework adds to S/MIME: the check that the signing key is one
+            of the [=Originator=]'s, and, through that key, the [=Originator
+            Profile=] (<a href="#email-specific-model-the-model"></a>).</li>
+          <li>Editorial changes throughout.</li>
+        </ul>
+      </section>
+
+      <section id="changes-0.2-0.3">
+        <h3>Changes from v0.2 to v0.3</h3>
+        <ul>
+          <li>The overview no longer says that the Internet-Draft defines a
+            DNS resource record type to be registered with IANA; it says
+            that [[OPF-DNS]] specifies how the framework's DNS records are
+            represented in the DNS, and it refers to the records by their
+            roles (<a href="#introduction"></a>,
+            <a href="#issue-key-rollover"></a>).</li>
+          <li>The form of the key records that carries the full public key
+            instead of its digest, which the framework does not use, is no
+            longer named by its Matching Type
+            (<a href="#issue-key-rollover"></a>).</li>
+          <li>The reference [[OPF-DNS]] is to version -01 of the
+            Internet-Draft, which has a new title.</li>
+        </ul>
+      </section>
+
+      <section id="changes-0.1-0.2">
+        <h3>Changes from v0.1 to v0.2</h3>
+        <ul>
+          <li>The abstract and the introduction describe what the framework
+            gives as attribution, a verifiable binding of content to its
+            originator, where they spoke of content provenance, and name
+            email among its use cases (<a href="#abstract"></a>,
+            <a href="#introduction"></a>,
+            <a href="#architectural-design-of-originator-profile-framework"></a>).</li>
+          <li>The introduction lists the documents of the framework as they
+            now stand, namely the Core Specification, the Use Case
+            Specifications, the Operational Governance Requirements, the
+            Operations document and the Internet-Draft [[OPF-DNS]], and says
+            that this document is informative
+            (<a href="#introduction"></a>).</li>
+          <li>The description of what the framework provides moves from the
+            architecture section into the introduction
+            (<a href="#what-op-provides"></a>).</li>
+          <li>The terminology is split into the terms specific to this
+            document and the terms whose definitions are copied unchanged
+            from the Core Specification and the Web Media Use Case
+            Specification (<a href="#terminology-aov"></a>,
+            <a href="#terminology-copied"></a>).</li>
+          <li>Terms are added for the parties, the records and the periods of
+            the framework: [=Accreditation Body=], [=Accreditation Chain=],
+            [=Content Validity Period=], [=Identity=], [=Issuer
+            Accreditation=], [=Issuer Key Record=], [=Issuer Pinning
+            Record=], [=Originator Key Record=], [=Permitted Host Record=],
+            [=Presented Identity=], [=Revocation Record=], [=Root Core
+            Profile=], [=Root Issuer=], [=Signature Validity Period=], [=Use
+            Case Specification=] and [=Verifier=]
+            (<a href="#terminology-copied"></a>).</li>
+          <li>An [=Originator Profile=] consists of one [=Core Profile=] and
+            one or more [=Profile Annotations=], to which a [=Use Case
+            Specification=] can add a signed document particular to its use
+            case
+            (<a href="#terminology-copied"></a>,
+            <a href="#originator-profile"></a>).</li>
+          <li>Every issuer is itself an [=Originator=]; the standing of an
+            issuer other than a [=Root Issuer=] is expressed by an [=Issuer
+            Accreditation=], and the accreditations form an [=Accreditation
+            Chain=] that ends at a [=Root Core Profile=] held locally by the
+            [=Verifier=]
+            (<a href="#root-core-profile-and-issuer-accreditation"></a>).</li>
+          <li>The entities include the [=Verifier=], the [=Root Issuer=] and
+            the [=Accreditation Body=], and no longer include the Content
+            Aggregator (<a href="#base-model-entities"></a>,
+            <a href="#web-media-specific-model-entities"></a>,
+            <a href="#entities-of-op"></a>).</li>
+          <li>[=Signed Data from Originator=] is bound to its [=Originator=]
+            by the [=Identity=] of that Originator, where it carried a
+            reference to the Originator's [=Originator Profile=], and a
+            [=Profile Annotation=] is bound to the [=Core Profile=] by the
+            same [=Identity=], where it referred to a particular Core Profile
+            (<a href="#signed-data-from-originator"></a>,
+            <a href="#signed-data-from-originator-0"></a>,
+            <a href="#profile-annotation"></a>).</li>
+          <li>A [=Core Profile=] carries a set of [=Originator Verification
+            Keys=], each identified by a [=Key Identifier=] derived from the
+            key, and its issuer publishes under DNSSEC an [=Originator Key
+            Record=] whose presence means that the Core Profile has not been
+            revoked and which lists its keys that have not been withdrawn
+            (<a href="#core-profile"></a>).</li>
+          <li>A [=Profile Annotation=] can state a [=Content Validity
+            Period=] and names its [=Revocation Record=], whose presence in
+            the DNS means that the annotation has been revoked
+            (<a href="#profile-annotation"></a>).</li>
+          <li>Every signed document of the framework is described as Signed Data
+            secured by a securing mechanism, at present that of a Verifiable
+            Credential, in the form the Core Specification states
+            (<a href="#base-model-data-models"></a>,
+            <a href="#signed-data-with-policy"></a>).</li>
+          <li>The process of delivering Content follows the verification of
+            the Core Specification: the [=Verifier=] verifies the
+            accreditations and the signatures locally without a DNS query,
+            binds the [=Presented Identity=] to the [=Identity=] of the
+            [=Originator=], and then checks the records in the DNS under
+            DNSSEC (<a href="#process-delivering-a-content"></a>).</li>
+          <li>A new subsection describes what the DNS queries of the
+            verification reveal to the resolver, to the issuers' servers, to
+            an observer on the path and to the [=Originator=]
+            (<a href="#base-model-privacy"></a>).</li>
+          <li>The Web Media Specific Model is summarized along five axes, and
+            its data models, processes, policy and presentation, which the
+            Web Media Use Case Specification defines, are no longer
+            described here (<a href="#web-media-specific-model-the-model"></a>).</li>
+          <li>A [=Web Media Profile=] is issued by the [=Core Profile
+            Issuer=] that issued the Originator's [=Core Profile=], the Web
+            Media Profile Issuer being a role of that issuer, and is no
+            longer described as a kind of [=Profile Annotation=]
+            (<a href="#terminology-copied"></a>,
+            <a href="#web-media-specific-model-the-model"></a>).</li>
+          <li>A [=Website Profile=] is described as [=Signed Data from
+            Originator=] issued by the [=Originator=] itself outside the
+            [=Originator Profile=], where it was described as a set of
+            Validated Attributes about a website
+            (<a href="#terminology-copied"></a>).</li>
+          <li>A new section describes the Email Specific Model, which applies
+            the Base Model to email signed with S/MIME
+            (<a href="#email-specific-model"></a>).</li>
+          <li>The discussion of digital certificates says that X.509 can
+            still be used where a delivery channel already carries it, as
+            S/MIME does in email
+            (<a href="#limitation-of-digital-certificate-schemes"></a>).</li>
+          <li>The difference between to Validate and to Verify is also set
+            against the terms of Verifiable Credentials, and the note on
+            their Japanese translation moves to the known issues
+            (<a href="#model-of-digital-certificates"></a>,
+            <a href="#terminology-challenges"></a>).</li>
+          <li>The governance section states the requirements that the
+            technical design places on the operation of the framework, and
+            where those requirements and their values are stated
+            (<a href="#governance"></a>).</li>
+          <li>The governance models, with their figures, are described in
+            terms of the [=Root Issuer=], the [=Root Core Profile=] and the
+            [=Issuer Accreditation=], where they spoke of the Verification
+            Key of OP-CIP, of the recognition of local issuers and of an
+            "OP Root"
+            (<a href="#governance-model-for-web-media-while-in-the-bootstrap-phase-in-japan"></a>,
+            <a href="#governance-model-for-other-jurisdictions"></a>,
+            <a href="#governance-model-for-global-community"></a>).</li>
+          <li>The comparison to C2PA contrasts the unit of the binding, an
+            asset in C2PA and a page or a message as delivered here, and
+            describes the trust lists of C2PA as they now stand
+            (<a href="#comparison-to-c2pa"></a>).</li>
+          <li>The Content Integrity Descriptor of the web media is left to the
+            Web Media Use Case Specification, and until that specification
+            defines it, to the Originator Profile Blueprints
+            (<a href="#content-attestation"></a>,
+            <a href="#base-content-attestation"></a>).</li>
+          <li>The known issue of key delivery and discovery records the
+            design now adopted, in which the Key Identifiers of the keys are
+            published in the DNS under DNSSEC, under the issuer's own name,
+            and a change of keys is made by issuing a new [=Core Profile=]
+            (<a href="#issue-key-rollover"></a>).</li>
+          <li>A new known issue notes that the [=Identity=] of an
+            [=Originator=], being a domain name, follows the name when it
+            changes hands, lapses or is taken over
+            (<a href="#identity-is-a-domain-name"></a>).</li>
+          <li>The known issue of profile delivery says that each use case
+            defines how the [=Originator Profile=] reaches the [=Recipient=],
+            that in the current use cases it travels with the Content, and
+            that the DNS tells whether what the [=Verifier=] holds is still
+            current rather than distributing it
+            (<a href="#profile-delivery-retrieval"></a>).</li>
+          <li>The known issue of multilingual support adds, as an open
+            question of the Web Media Use Case Specification, whether
+            [=Profile Annotations=] that differ only in language count as one
+            or as several
+            (<a href="#internationalization-and-multilingual-support"></a>).</li>
+          <li>Editorial changes throughout.</li>
+        </ul>
+      </section>
+
+      <section id="changes-initial">
+        <h3>Initial Version</h3>
+        <p>v0.1 is the initial version of this document.</p>
       </section>
     </section>
 
