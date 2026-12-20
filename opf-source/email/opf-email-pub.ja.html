@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <title>Originator Profile Framework &mdash; Email Use Case Specification v0.3 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Email Use Case Specification v0.4 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/ja/email/",
         shortName: "op-email",
-        publishDate: "2026-12-06",
+        publishDate: "2026-12-21",
         github: "https://github.com/originator-profile/doc-opf-email",
         lang: "ja",
 
@@ -31,12 +31,16 @@
           "OPF-AOV": {
             title: "Originator Profile Framework — Architectural Overview",
             href: "https://docs.originator-profile.org/aov/",
-            publisher: "Originator Profile Collaborative Innovation Partnership"
+            publisher: "Originator Profile Collaborative Innovation Partnership",
+            authors: ["Shigeya Suzuki", "Michiko Kuriyama"],
+            date: "2026"
           },
           "OPF-CORE": {
             title: "Originator Profile Framework — Core Specification",
             href: "https://docs.originator-profile.org/core/",
-            publisher: "Originator Profile Collaborative Innovation Partnership"
+            publisher: "Originator Profile Collaborative Innovation Partnership",
+            authors: ["Shigeya Suzuki"],
+            date: "2026"
           },
           "OPF-WEB-MEDIA": {
             title: "Originator Profile Framework — Web Media Use Case Specification",
@@ -46,6 +50,7 @@
           "OPF-DNS": {
             title: "DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles",
             href: "https://datatracker.ietf.org/doc/draft-shigeya-dns-opkey/",
+            authors: ["Shigeya Suzuki"],
             date: "2026-12-06",
             status: "Individual Internet-Draft, work in progress"
           },
@@ -154,19 +159,18 @@
     <section id="abstract">
       <p>
         本文書は Originator Profile Framework の Email
-        [=Use Case Specification=]（Web Media や Email のような一つのユース
-        ケースについて、Core Specification の上に立てる仕様）である。すなわち、S/MIME [[RFC8551]] で署名した電子メールのメッセージに
+        [=Use Case Specification=] である。すなわち、S/MIME [[RFC8551]] で署名した電子メールのメッセージに
         この枠組みを適用する仕様である。本文書は、Originator Profile が
         そのようなメッセージの中でどのように運ばれるか、送信ドメインが DNS に
         何を公開するか、受信者がそのプロファイルをどのように検証するか、そして
         有効性と失効をどの時点を基準に判断するかを定める。
       </p>
       <p>
-        本文書は新しいプロファイル文書を導入せず、この枠組みの DNS 設計にレコードを加えることもしない。
+        本文書は [=Originator Profile=] に [=Profile Document=] を加えず、この枠組みの DNS 設計にレコードを加えることもしない。
         加えるのは、送信ドメインとメッセージの originator との間の結びつけと、
         メッセージをどこでいつ検証するかの規則である。本仕様が土台とする一般の
-        モデル、データモデル、および DNS の手順は Architectural Overview
-        [[OPF-AOV]] と Core Specification [[OPF-CORE]] が定めるものであり、
+        モデル、データモデル、および DNS の手順は、Architectural Overview
+        [[?OPF-AOV]] が説明し、Core Specification [[OPF-CORE]] が規定するものであり、
         ここでは繰り返さない。
       </p>
     </section>
@@ -193,7 +197,7 @@
       <p>
         <strong>確かめたこと。</strong>本文書が依るデータモデルと DNS layer は、
         実験的な実装で動かし、手元の実験環境で署名したテストゾーンに対して実測
-        した。確かめたのは、[=Originator Profile=] の文書、Core Specification
+        した。確かめたのは、[=Originator Profile=] の [=Profile Documents=]、Core Specification
         [[OPF-CORE]] の検証手順と DNS レコード、および本文書が依る DNSSEC の結果
         である。概念実証の実装は、本文書のとおりにメッセージを組み立てて DKIM と
         S/MIME で署名し、本文書の手順でそうしたゾーンに対して検証する。その
@@ -234,11 +238,14 @@
         Originator Profile Framework は、コンテンツの [=Recipient=] が、
         [=Originator=] 自身が提示するデータから、そのコンテンツの
         [=Originator=] が誰であるか、およびその [=Originator=] について第三者が
-        何を validate したかを知ることを可能にする。Architectural Overview [[OPF-AOV]] は、一般のモデルを
+        何を validate したかを知ることを可能にする。Architectural Overview [[?OPF-AOV]] は、一般のモデルを
         述べている。Core Specification [[OPF-CORE]] はすべての use case が
         共有するフレームワークの部分を定め、コンテンツをどう届けるかに依る部分は、
         届け方ごとの [=Use Case Specification=] に委ねている。本文書は、
-        電子メールについての [=Use Case Specification=] である。
+        電子メールについての [=Use Case Specification=] である。本文書が定める
+        モデル、すなわち Base Model [[?OPF-AOV]] を S/MIME [[RFC8551]] で署名した
+        電子メールに当てはめるものを、<dfn class="lint-ignore">Email Specific Model</dfn>
+        と呼ぶ。
       </p>
       <p>
         このユースケースの設計は、概略としては次の四つからなる。
@@ -246,7 +253,7 @@
       <ul>
         <li>
           メッセージは S/MIME で署名され、[=Originator Profile Bundle=]
-          （プロファイルを運ぶ単一の MIME パート）が、その署名が覆う内容の
+          が、その署名が覆う内容の
           一部として運ばれる。この枠組みは署名そのものには関与しない。
           メッセージの署名に用いられた鍵の上に、その鍵を [=Originator=] の
           [=Identity=] に結びつける [=Core Profile=] を置き、そのプロファイルの
@@ -257,8 +264,7 @@
           DNS は Core Specification [[OPF-CORE]] が与える役割、すなわち
           現行性と失効の役割を果たす。このユースケースでは [=Sending Domain=] の
           zone が DNSSEC で署名されていることを要求するので、[=Originator=] が
-          自身の zone に公開するレコードは [=Verifier=]（Recipient に代わって
-          Originator Profile を検証するソフトウェアの構成要素）に常に
+          自身の zone に公開するレコードは [=Verifier=] に常に
           authenticated data として届く。Core Specification はこれを求めていない。
         </li>
         <li>
@@ -286,7 +292,7 @@
           Specification=] である。すなわち、コンテンツを届ける一つのやり方に
           当該文書を適用し、そのやり方について、Core Specification が [=Use Case
           Specification=] に委ねる事項を定める。すなわち、[=Originator Profile=]
-          を構成する文書をどう届けるか、コンテンツがどの identity の下で
+          を構成する [=Profile Documents=] をどう届けるか、コンテンツがどの identity の下で
           提示されその identity が [=Originator=] とどのように結びつけられるか、
           検証がどこでいつ行われるか、そしてその結果がどうなるかである。
         </p>
@@ -297,7 +303,8 @@
         <ul>
           <li>
             Base Model と、[=Core Profile=] と [=Profile Annotation=] の
-            データモデルは、Architectural Overview [[OPF-AOV]] が定める。
+            データモデルは、Architectural Overview [[?OPF-AOV]] が説明し、
+            Core Specification [[OPF-CORE]] が規定する。
             本文書が用いる用語は Core Specification [[OPF-CORE]] が定め、
             web media の use case の用語は [[OPF-WEB-MEDIA]] が定める。
           </li>
@@ -397,6 +404,12 @@
             Profile Issuer</a> を参照。
           </dd>
 
+          <dt><dfn>current</dfn></dt>
+          <dd>
+            引用した用語である。<a data-cite="OPF-CORE#dfn-current">[[OPF-CORE]],
+            current</a> を参照。
+          </dd>
+
           <dt><dfn data-lt="Identities">Identity</dfn></dt>
           <dd>
             引用した用語である。<a data-cite="OPF-CORE#dfn-identity">[[OPF-CORE]],
@@ -448,7 +461,7 @@
             引用した用語である。<a
             data-cite="OPF-CORE#dfn-originator-profile-bundles">[[OPF-CORE]],
             Originator Profile Bundle</a> を参照。本仕様では、メッセージの
-            署名された内容の中の単一の MIME パートとして運ばれる
+            署名された内容の中の単一の MIME part として運ばれる
             （<a href="#bundle"></a>）。
           </dd>
 
@@ -473,6 +486,13 @@
             Identity</a> を参照。
           </dd>
 
+          <dt><dfn data-lt="Profile Documents">Profile Document</dfn></dt>
+          <dd>
+            引用した用語である。<a
+            data-cite="OPF-CORE#dfn-profile-documents">[[OPF-CORE]], Profile
+            Document</a> を参照。
+          </dd>
+
           <dt><dfn data-lt="Profile Annotations">Profile Annotation</dfn></dt>
           <dd>
             引用した用語である。<a
@@ -491,6 +511,12 @@
           <dd>
             引用した用語である。<a data-cite="OPF-CORE#dfn-recipient">[[OPF-CORE]],
             Recipient</a> を参照。
+          </dd>
+
+          <dt><dfn>retired</dfn></dt>
+          <dd>
+            引用した用語である。<a data-cite="OPF-CORE#dfn-retired">[[OPF-CORE]],
+            retired</a> を参照。
           </dd>
 
           <dt><dfn data-lt="Revocation Records">Revocation Record</dfn></dt>
@@ -548,6 +574,12 @@
             果たさない。ここに挙げてあるのは、<a href="#differences"></a> が
             これに言及しているためである。
           </dd>
+
+          <dt><dfn>withdrawn</dfn></dt>
+          <dd>
+            引用した用語である。<a data-cite="OPF-CORE#dfn-withdrawn">[[OPF-CORE]],
+            withdrawn</a> を参照。
+          </dd>
         </dl>
       </section>
 
@@ -587,7 +619,7 @@
           <dt><dfn data-lt="Times of Judgement">Time of Judgement</dfn></dt>
           <dd>
             ある検証の [=Time of Judgement=]（判断時点）とは、[=Originator
-            Profile=] を構成する文書の署名の有効期間を、それに照らして判定する
+            Profile=] を構成する [=Profile Documents=] の署名の有効期間を、それに照らして判定する
             時点のことである。このユースケースにおいてこれは表示の時点か、[=Mail Client=] が記録した受信の時点である。
             <a href="#time-of-judgement"></a> を参照。一般の規則は Core
             Specification [[OPF-CORE]] のものである。本仕様の規則はその上書きで
@@ -679,8 +711,8 @@
         <div class="note" title="2 つの署名がそれぞれ主張すること">
           メッセージの body を保護し、それとともに bundle が存在することと
           その内容とを保護する S/MIME の署名は、この bundle がこの署名者によって
-          このメッセージに添えられたことを主張する。bundle の中の文書に対する
-          各 issuer の署名は、その文書が名指す当事者または鍵を、その issuer が
+          このメッセージに添えられたことを主張する。bundle の中の [=Profile Document=] に対する
+          各 issuer の署名は、その [=Profile Document=] が名指す当事者または鍵を、その issuer が
           endorse したことを主張する。後者は前者から独立しているので、署名鍵を
           運ぶ [=Core Profile=] がその鍵で作られた署名に覆われているという
           事実は、循環を生まない。bundle を署名の外に置けば、差し替えに対して
@@ -763,9 +795,9 @@
         <p>
           <strong>bundle が運ぶもの。</strong>[=Originator=] は、自身の [=Originator Profile Bundle=] に、Core
           Specification が [=Originator Profile Bundle=] の運ぶものとして定める
-          文書を含めなければならない（MUST）（<a
+          [=Profile Documents=] を含めなければならない（MUST）（<a
           data-cite="OPF-CORE#originator-profile-bundle">[[OPF-CORE]],
-          Originator Profile Bundle</a>）。これらの文書の
+          Originator Profile Bundle</a>）。これらの [=Profile Documents=] の
           それぞれの形式は Core Specification [[OPF-CORE]] が定める。
         </p>
         <p>
@@ -887,7 +919,7 @@
         ある（<a href="#sending-domain-zone"></a>）。[=Sending Domain=] はその
         [=Identity=] であるかその下にある（<a href="#presented-identity"></a>）ので、
         二つは同じ zone であるか、前者が後者の下にある。DKIM の鍵と DMARC
-        policy record がどこに公開されるかは別の事柄で、
+        ポリシーレコードがどこに公開されるかは別の事柄で、
         <a href="#presented-identity"></a> が定める。[=Verifier=] がメッセージの
         整合をどう確かめ、したがってどの [=Sending Domain=] を取るかは、
         <a href="#alignment"></a> にある。
@@ -899,7 +931,7 @@
       </p>
       <ul>
         <li><span class="dns-state">Secure</span>: resolver が trust anchor と
-          応答までの chain of trust を持ち、応答の中のすべての署名を検証できる。</li>
+          応答までの chain of trust を持ち、応答の中のすべての署名を検証する。</li>
         <li><span class="dns-state">Insecure</span>: resolver が trust anchor と
           chain of trust を持ち、途中のある委任点で DS レコードが無いことの署名
           された証明を持つ。そのため、応答の zone は署名されていないことが示される。</li>
@@ -1009,7 +1041,7 @@
           </p>
         </div>
         <p>
-          <strong>DMARC のポリシーレコード。</strong>[=Originator=] は、From
+          <strong>DMARC ポリシーレコード。</strong>[=Originator=] は、From
           ヘッダフィールドのドメインに、DKIM について strict な整合を求める
           <code>adkim</code> タグ（<code>adkim=s</code>）を持つ DMARC ポリシー
           レコード [[RFC9989]] を公開しなければならない（MUST）。そのドメインに
@@ -1030,10 +1062,12 @@
           <strong>メッセージを検証できるまま保つ。</strong>[=Originator=] は、
           署名に使うのをやめた DKIM の selector の鍵を、その selector で署名した
           メッセージがまだ検証されうる間、公開し続けるべきである（SHOULD）。
+          [[RFC6376]] が求めるとおり、1 つの selector が持つ鍵のレコードは 1 つで
+          ある。新しい鍵は、古い鍵の隣ではなく、新しい selector の下で公開する。
           [[RFC6376]] が失効と読む空の <code>p=</code> タグでレコードを公開する
           ことは、レコードを削除するのと同じく、その公開を終える。
           [=Originator=] は、DKIM 署名から [[RFC6376]] の <code>x=</code> タグを
-          省くか、メッセージがまだ検証されうる期間より先に設定するべきである
+          省くか、メッセージがまだ検証されうる期間より先に設定すべきである
           （SHOULD）。これらの期間の長さはここでは定めない。この枠組みの
           Operations document の事項であり、推奨値はまだ設定されていない
           （<a href="#parameters"></a>）。
@@ -1072,7 +1106,7 @@
           代理送信に [=Permitted Host Record=] は要らない。strict な整合の下では
           <code>d=</code> のドメインは From ヘッダフィールドのドメインなので、
           メールサービス事業者は [=Originator=] 自身のドメインの下で署名し、鍵は
-          そこに公開されるか、そこから別名または委任で辿られる。自身の
+          そこに公開されるか、そこから alias または委任で辿られる。自身の
           [=Identity=] の外にある登録ドメインから送る [=Originator=] は、その
           ドメインについて、そのドメインを [=Identity=] とする [=Core Profile=] を
           示す。
@@ -1082,7 +1116,7 @@
           [=Permitted Host Record=] によって認めることがありうる。その場合、
           そのレコードは <a href="#verification-procedure"></a> の手順 3 の
           問い合わせより前に問い合わせる。[=Sending Domain=] が結び付けられて
-          いないメッセージについて、DKIM の鍵や DMARC のポリシーレコードを
+          いないメッセージについて、DKIM の鍵や DMARC ポリシーレコードを
           問い合わせないためである。
         </div>
         <p>
@@ -1120,7 +1154,7 @@
           Domain=] はそこから取られる。<a href="#presented-identity"></a>）と、
           どのメッセージが整合せず、したがって評価されないかを定める。
           [=Mail Client=] は、メッセージの DKIM [[RFC6376]] の署名だけから、
-          DMARC のポリシーレコードの <code>adkim</code> タグが何を求めていても
+          DMARC ポリシーレコードの <code>adkim</code> タグが何を求めていても
           strict な整合の下で、自身で DMARC [[RFC9989]] を評価しなければならない
           （MUST）。
         </p>
@@ -1178,15 +1212,17 @@
           <a href="#verification-procedure"></a> の手順 3 が与える。
         </p>
         <p>
-          <strong>検証に通るもの。</strong>署名は、[[RFC8301]] と [[RFC8463]]
-          で更新された [[RFC6376]] が定めるとおりに検証に通る。rsa-sha1 で、または
+          <strong>検証に通るもの。</strong>署名が検証に通るとは、[[RFC8301]] と [[RFC8463]]
+          による更新を含む [[RFC6376]] が定めるとおりに検証に通ることをいう。rsa-sha1 で、または
           1024 ビット未満の RSA 鍵で作られた署名は検証に通らず、[=Verifier=] は、
           [[RFC8463]] が verifier に求めるとおり ed25519-sha256 を実装する。
+          署名の鍵への応答が鍵のレコードを 2 つ以上持つときは、そのどれかの下で
+          検証に通れば、その署名は検証に通る。
         </p>
         <p>
-          <strong>名前とその応答。</strong>[=Mail Client=] は DKIM の鍵と、From
-          ヘッダフィールドのドメインの DMARC のポリシーレコードを authenticated
-          data として得なければならない（MUST）（<a href="#sending-domain-zone"></a>）。
+          <strong>名前とその応答。</strong>[=Mail Client=] は、From
+          ヘッダフィールドのドメインの DKIM の鍵と DMARC ポリシーレコードを
+          authenticated data として得なければならない（MUST）（<a href="#sending-domain-zone"></a>）。
           問題になる鍵は、<code>d=</code> のドメインが From ヘッダフィールドの
           ドメインである署名の鍵である。それ以外の署名の鍵への応答は結果に
           関わらない。
@@ -1207,13 +1243,14 @@
         </p>
         <ul>
           <li>
-            From ヘッダフィールドのドメインに DMARC のポリシーレコードが無いことを
+            From ヘッダフィールドのドメインに DMARC ポリシーレコードが無いことを
             authenticated denial が示し、DMARC が適用されない。
           </li>
           <li>
             本節の下で数えられる DKIM の署名が無い。鍵がもう公開されていない
-            ことを authenticated denial が示す署名（たとえば鍵が入れ替えられた後）
-            と、<code>x=</code> を過ぎた署名もこれに含む。
+            ことを authenticated denial が示す署名（たとえば鍵が入れ替えられた後）、
+            鍵のレコードの <code>p=</code> タグが空である署名、<code>x=</code> を
+            過ぎた署名もこれに含む。
           </li>
           <li>
             メッセージに [=Sending Domain=] が無い。From ヘッダフィールドを
@@ -1231,13 +1268,20 @@
         </ul>
         <p>
           結果は <a href="#verification-procedure"></a> の手順 3 が与える。DMARC
-          のポリシーレコード、または <code>d=</code> のドメインが From ヘッダ
+          ポリシーレコード、または <code>d=</code> のドメインが From ヘッダ
           フィールドのドメインである署名の鍵を authenticated data として得られ
           ない場合は <code>fail</code>、整合していないメッセージは
           <code>none</code> である。その表の、最初に当てはまる行が決める。その
           手順より前の手順で既に失敗したメッセージは、整合しているか否かに
           かかわらず失敗している。
         </p>
+        <div class="note" title="DMARC の fail はここでは失敗ではない">
+          結果 <code>fail</code> と <code>none</code> は本仕様の結果であり、DMARC
+          の結果 [[RFC9989]] ではない。DMARC の結果が <code>fail</code> である
+          メッセージは整合しておらず、ここでの結果は <code>none</code> である。
+          ただし、DMARC ポリシーレコード、または数えられる署名の鍵を
+          authenticated data として得られない場合は、そのメッセージは失敗する。
+        </div>
         <div class="note" title="受信側への依拠">
           本仕様の下でメッセージを送る側は自身の配備を制御でき、DKIM で署名する
           ことを要求できる（<a href="#presented-identity"></a>）。受信側はそのように
@@ -1267,7 +1311,7 @@
           DNSSEC で署名させなければならない（MUST）。[=Originator=] は、その zone を、そこにある名前の不在が
           認証された否定で示されるように署名させなければならない（MUST）。
           NSEC レコードで、または Opt-Out フラグを持たない NSEC3 レコード
-          [[?RFC5155]] で署名させる。
+          [[RFC5155]] で署名させる。
         </p>
         <p>
           <strong>存在は Secure な応答からだけ、不在は認証された否定からだけ。</strong>[=Verifier=] が、本仕様が問い合わせさせる、その zone の中の名前を
@@ -1402,7 +1446,7 @@
           の validation の状態をどう得るか、すなわち自身で validate するか、
           確証を持つ validating resolver を通すかは、本仕様が問い合わせさせる
           二つの名前においても、Core Specification が定める名前においてと
-          同じである。二つの名前とは、DKIM の鍵と DMARC の policy record の
+          同じである。二つの名前とは、DKIM の鍵と DMARC ポリシーレコードの
           名前である。Core Specification がこのことを述べている（<a
           data-cite="OPF-CORE#dnssec-and-resolution-outcomes">[[OPF-CORE]],
           DNSSEC Requirements and Resolution Outcomes</a>）。その二つの名前で
@@ -1485,20 +1529,21 @@
             [=Accreditation Chain=] を、一般の手順が要求するとおり
             （<a data-cite="OPF-CORE#chain-verification">[[OPF-CORE]],
             Accreditation Chain Verification and Caching</a>）、
-            [=Originator Profile Bundle=] の文書だけから検証する。向きは上から下で、
+            [=Originator Profile Bundle=] の [=Profile Documents=] だけから検証する。向きは上から下で、
             [=Verifier=] が受け入れる [=Root Core Profile=] から issuer を一つずつ
-            たどり、検証しようとする文書の issuer に至る。bundle がそれらの文書を
-            どの順で運んでいるかには依らない。連鎖が検証されていない issuer に
+            たどり、検証しようとする [=Profile Document=] の issuer に至る。bundle がそれらの [=Profile Documents=] を
+            どの順で運んでいるかには依らない。
+            連鎖が検証されていない issuer に
             ついては問い合わせを行わない。[=Root Issuer=] については、その
             [=Root Core Profile=] が連鎖の役を果たす。
-            これは X.509 certificate の
-            certificate path とは無関係である。検証した連鎖の各段に
+            これは、どの X.509 certificate の
+            certificate path とも無関係である。検証した連鎖の各段に
             ついて一般の手順が要求する DNS での検査は、その手順が述べるとおりに
             行う（DNS）。
           </li>
           <li>
             <p><strong>identity を結びつける</strong>（DMARC の下での整合のための
-            DNS。DKIM の鍵と DMARC の policy record）。</p>
+            DNS。DKIM の鍵と DMARC ポリシーレコード）。</p>
             <p>
               <strong>鍵の照合と Sending Domain。</strong>
               [=Sending Domain=] を取らないメッセージ（<a href="#alignment"></a>）は
@@ -1553,7 +1598,7 @@
               与える。
             </p>
             <p>
-              <strong>この手順の問い合わせ。</strong> DKIM の鍵と DMARC の
+              <strong>この手順の問い合わせ。</strong> DKIM の鍵と DMARC
               ポリシーレコードは、S/MIME の署名を検証し（手順 1）、
               [=Sending Domain=] をこの手順で先に [=Originator=] の [=Identity=]
               と手元で比較し、[=Accreditation Chains=] を手元で検証した（手順 2）後に
@@ -1570,7 +1615,7 @@
               <tbody>
                 <tr>
                   <td>
-                    DMARC のポリシーレコードへの応答が authenticated data でない。
+                    DMARC ポリシーレコードへの応答が authenticated data でない。
                     すなわち <span class="dns-state">Insecure</span>、
                     <span class="dns-state">Bogus</span> または
                     <span class="dns-state">Indeterminate</span> である。あるいは
@@ -1637,14 +1682,16 @@
               <strong>Content Attestation を検証する。</strong> S/MIME の署名が
               [=Content Attestation=] に当たる。それは手順 1 で検証し、その鍵は
               手順 3 で照合した。一般の手順と同じく、その鍵が [=Core Profile=]
-              について現に有効であること、すなわち手順 6 で取得した
+              について[=current|現に有効=]であること、すなわち手順 6 で取得した
               [=Originator Key Record=] がその [=Key Identifier=] を列挙している
               ことを確かめる。本仕様において [=Key Identifier=] は、
               [=Content Attestation=] が名指すのではなく、[=Verifier=] が署名者の
               certificate から導出し（<a href="#message-certificate"></a>）、
               S/MIME の署名は署名の有効期間を述べないので、一般の手順が行う
               期間の検査は行わない（<a data-cite="OPF-CORE#procedure">[[OPF-CORE]], Procedure</a>
-              の手順 7）。それ以外の点では、この手順は一般の手順と同じである。
+              の手順 7）。その代わりに確かめるものは無く、署名者の certificate は
+              S/MIME の層が判断する（<a href="#message-certificate"></a>）。
+              それ以外の点では、この手順は一般の手順と同じである。
             </p>
           </li>
           <li>
@@ -1670,7 +1717,7 @@
         <p>
           <strong>この手順が加える問い合わせ。</strong>この手順が行う DNS 問い合わせの数は一般の手順のそれに、次のものが
           加わる。手順 3 における、評価する署名の DKIM の鍵と、From ヘッダ
-          フィールドのドメインの DMARC のポリシーレコードである。
+          フィールドのドメインの DMARC ポリシーレコードである。
           <a href="#alignment"></a> の下の評価は DNS Tree Walk を行わないので、
           DMARC のためにほかの名前は問い合わせない。手順 3 の問い合わせは、[=Mail Client=] が評価するすべての
           メッセージについて行われる。[=Permitted Host Record=] は問い合わせない
@@ -1687,7 +1734,7 @@
           [=Originator=] について述べることとともに、[=Recipient=] に提示する。
           結果が <code>pass</code> である場合、一般の手順の出力（<a
           data-cite="OPF-CORE#outcome">[[OPF-CORE]], Outcome and Time of
-          Judgement</a>）は、[=Originator=] の [=Identity=] と、効力を持つ
+          Judgement</a>）は、さらに、[=Originator=] の [=Identity=] と、効力を持つ
           [=Profile Annotations=] をそれぞれの issuer とともに与える。
         </p>
         <p>
@@ -1734,7 +1781,7 @@
           ユーザインタフェースの設計による。本仕様はその区別を要求しない。
         </p>
         <p>
-          <strong>Core Specification が提示に既に求めること。</strong>annotation が有効であるかのように [=Verifier=] が提示してはならない
+          <strong>Core Specification が提示に既に求めること。</strong>annotation が効力を持つかのように [=Verifier=] が提示してはならない
           ものは Core Specification [[OPF-CORE]] が述べる。結果が渡される
           あらゆる場面で pin された [=Originator=]、pin されていないもの、
           および [=Issuer Pinning Record=] が参照されなかったものを区別する
@@ -1788,11 +1835,14 @@
           data-cite="OPF-CORE#revocation-model">[[OPF-CORE]], Revocation Model
           and Time Constraints</a>）に何も加えず、それらはこのユースケースでも
           そのまま適用される。第一に、[=Profile Annotation=] の有効性は、
-          それが annotate する [=Core Profile=] の有効性の内にある。第二に、退役した鍵の
+          それが annotate する [=Core Profile=] の有効性の内にある。第二に、[=retired|退役した=]鍵の
           レコードは、それを運ぶ [=Core Profile=] が期限切れになるまで、同文書が
-          定める保持の余裕と例外のもとで保持される。第三に、issuer の鍵は、同文書が
-          求める期間だけ重なる。このうち 2 つ目は、事後に何を検証できるかを
-          左右する（<a href="#re-verification"></a>）。退役した鍵は撤回されて
+          定める保持の余裕と例外のもとで保持される。第三に、issuer は、Core
+          Specification が求める間、[=Key Identifier=] を自身の [=Issuer Key Record=]
+          に保持する。第四に、issuer は、レコードに依存する [=Profile Document=]
+          を発行する前にそのレコードを公開し、両者の間に Core Specification が
+          定める期間を置く。このうち 2 つ目は、事後に何を検証できるかを
+          左右する（<a href="#re-verification"></a>）。[=retired|退役した=]鍵は[=withdrawn|撤回されて=]
           いないので、それで署名されたメッセージは
           <a href="#verification-procedure"></a> の手順 7 を引き続き通る。
         </p>
@@ -1802,9 +1852,9 @@
         <h3>置き換えられた鍵を retired として残すか withdraw するか</h3>
         <p>
           <strong>電子メールは置き換えた鍵を退役した鍵として残す。</strong>このユースケースにおいて、[=Originator=] は、置き換えた鍵を撤回せず、
-          退役した鍵として残すことが望ましい（SHOULD）。既に配送されたメッセージに
+          [=retired|退役した=]鍵として残すべきである（SHOULD）。既に配送されたメッセージに
           署名し直すことはできないからである。そのとき、置き換えた鍵で
-          署名されたメッセージは、その鍵を運ぶ前の [=Core Profile=] が期限切れに
+          署名されたメッセージは、その鍵を収めた以前の [=Core Profile=] が期限切れに
           なるか失効するまで検証可能なままである。
         </p>
         <p>
@@ -1816,9 +1866,9 @@
           Compromise</a>）。その引き換えには鍵を残すことの費用も含まれる。
         </p>
         <p>
-          <strong>退役した鍵が役に立つのは、その Core Profile が現行である間だけである。</strong>退役した鍵を運ぶ [=Core Profile=] はそれ自身が [=Time of Judgement=]
+          <strong>退役した鍵が役に立つのは、その Core Profile が効力を持つ間だけである。</strong>[=retired|退役した=]鍵を運ぶ [=Core Profile=] はそれ自身が [=Time of Judgement=]
           において有効である必要があるので、その鍵が役に立つのはその profile が
-          現行である間だけである。その先の検証は <a href="#re-verification"></a> の
+          効力を持つ間だけである。その先の検証は <a href="#re-verification"></a> の
           第二と第三の段階に当たる。
         </p>
       </section>
@@ -1917,13 +1967,13 @@
           （<a href="#key-retirement"></a>）。この枠組みも本仕様も、他の手段で
           それを延ばさない。DNS が答えるのは問い合わせの瞬間についてだけだから
           である。[=Revocation Record=] の不在は時点を運ばず、record はそれが失効
-          させる対象が期限切れになると取り除かれ、単に失効した登録はそこに
+          させる対象が期限切れになると取り除かれ、単に更新されずに切れた登録はそこに
           あったという痕跡を残さない。段階の果てが更なる問い合わせではなく
           そのような記録であるのは、このためである。
         </p>
         <p>
           <strong>添付として転送されたもの。</strong><code>message/rfc822</code>
-          のパートに囲まれたメッセージは、それ自体で一通の
+          の part に囲まれたメッセージは、それ自体で一通の
           メッセージとして検証できる。その bundle は囲まれた body の中にあり、
           外側のメッセージの part としては数えない（<a href="#bundle"></a>）。
           [=Mail Client=] は、内側のメッセージを表示の時点を基準に判断しなければ
@@ -2074,9 +2124,9 @@
           通過する保管場所にいる攻撃者は、bundle を差し替えることも付け加える
           こともできない。いずれも署名された内容への変更だからである。また、
           そのような攻撃者が妨げたり覗いたりする取得も存在しない。同じ理由で、
-          Core Specification [[OPF-CORE]] が述べる上限を越えて本物の文書を
-          押し出すこと（displacement、他の文書で本物を締め出すこと）は、
-          送信者にしかできない。
+          Core Specification [[OPF-CORE]] が述べる上限を越えて本物の
+          [=Profile Documents=] を押し出すこと（displacement、他のもので本物を
+          締め出すこと）は、送信者にしかできない。
         </p>
         <p>
           その攻撃者にできるのは、署名と bundle をまとめて取り去り、通常の
@@ -2103,7 +2153,8 @@
         </p>
         <p>
           その先は一般の手順の順序が適用され、
-          その下では、署名が手元で検証されていない文書のために DNS 問い合わせが
+          その下では、署名が手元で検証されていない [=Profile Document=] または
+          [=Content Attestation=] のために DNS 問い合わせが
           行われることはなく、その帰結は Core Specification [[OPF-CORE]] が
           述べるとおりである。DMARC の評価のための問い合わせも同じ順序に従う。
           DKIM の selector と <code>d=</code> のドメインは送信者が書く値であり、
@@ -2128,7 +2179,7 @@
         <p>
           これこそが、その結びつけを [=Core Profile Issuer=] から独立したものに
           している。この独立性は、Core Specification [[OPF-CORE]] が各
-          [=Use Case Specification=] に述べることを要求しているものである。
+          [=Use Case Specification=] に述べさせているものである。
           発行されるべきでなかった [=Identity=] に対して発行された
           [=Core Profile=] が役に立つのは、その [=Identity=] から整合したメールも
           送れる攻撃者に対してだけである。それは第二の、別の当事者の手にある、
@@ -2165,7 +2216,7 @@
         </p>
         <p>
           このことが変換に置く重みは、ここでは一つの段に落ちる。
-          [=Sending Domain=] は、整合が確立されたのと同じ形にしなければならず、
+          [=Sending Domain=] は、整合が確立されたのと同じ形にする必要があり、
           国際化された名前についてそれは [[RFC8616]] の変換である
           （<a href="#presented-identity"></a>）。他の変換で作られた名前は
           比較に失敗するので、そのような誤りは、通ってしまう検証ではなく、
@@ -2189,7 +2240,7 @@
       <section id="security-layers">
         <h3>層は独立に失敗する</h3>
         <p>
-          本仕様の下のメッセージは、独立に下される 2 つの判断に覆われている。
+          本仕様の下のメッセージは、2 つの判断に覆われている。
           S/MIME の判断と、この枠組みの判断である
           （<a href="#validity-layers"></a>）。両者を結ぶ唯一のものは署名鍵の
           同一性である。S/MIME 実装が署名を受け入れることは、この枠組みの検査と
@@ -2232,7 +2283,7 @@
           （<a href="#validity-layers"></a>、<a href="#key-retirement"></a>）。
           どちらも S/MIME が署名を受け入れることを止めはしない。したがって、
           あるメッセージの検証を完全に止めたい当事者は、両方の側でそれが撤回
-          されるように図らなければならない。
+          されるように図る必要がある。
         </p>
         <div class="issue" title="層が食い違ったときに verifier が何を提示するか">
           <a href="#verification-procedure"></a> は、この枠組みの検査の結果を
@@ -2297,7 +2348,7 @@
           その要求を満たしていないクライアントには、そのような限界が無い。
           平文の応答における AD ビットのような、認証されていない validation の
           しるしを受け取ることは、すべての DNS 応答を攻撃者の選択に委ねることで
-          ある。そのときこの枠組みは、[=Originator Profile Bundle=] の中の文書が
+          ある。そのときこの枠組みは、[=Originator Profile Bundle=] の中の [=Profile Documents=] が
           既に主張していること以上には何も加えない。Core Specification
           [[OPF-CORE]] は、これをその要求の理由として述べている。
         </p>
@@ -2373,7 +2424,7 @@
           内容についての結果ではないからである。
         </p>
         <p>
-          <code>message/rfc822</code> のパートとして転送されたメッセージは
+          <code>message/rfc822</code> の part として転送されたメッセージは
           もう一方の場合である。内側のメッセージは無傷であり、それ自体で一通の
           メッセージとして検証される。その bundle は囲まれた body の中にあり、
           外側のメッセージの part には数えない（<a href="#bundle"></a>、
@@ -2410,15 +2461,15 @@
           メッセージが取得されるのを見ている受信者自身のプロバイダを除けば、
           メールの中の何も、メッセージがいつ読まれたかを明かさない。メッセージは
           読まれる前に配送され、読む行為は受信者自身のシステムの上で起こり、
-          そのとき [=Originator Profile=] を構成する文書がどこかから取得される
+          そのとき [=Originator Profile=] を構成する [=Profile Documents=] がどこかから取得される
           こともない（<a href="#bundle"></a>）。残るのは DNS の問い合わせで
           ある。表示の時点で検証することは、それに読む行為の時刻を与える。こうして、受信者自身のシステムの外のどこからも見えな
           かった出来事が、それらの問い合わせを見る当事者に見えるようになる。
         </p>
         <p>
           それらの問い合わせの中には、[=Mail Client=] が DMARC を評価するために
-          行うもの、すなわち署名の DKIM の鍵と、そのドメインの DMARC のポリシー
-          レコードの問い合わせがある。Mail Client は検証するすべての
+          行うもの、すなわち署名の DKIM の鍵と、そのドメインの DMARC ポリシー
+          レコードの問い合わせがある。[=Mail Client=] は検証するすべての
           メッセージについてこれを行う（<a href="#alignment"></a>）。
           メッセージを表示するときに DMARC を評価する [=Mail Client=] は、他の
           問い合わせと同様、読む時刻にそれらを行う。背景で同期するクライアントの
@@ -2462,16 +2513,16 @@
         </p>
         <p>
           [=Originator=] 自身の zone は、それらの問い合わせを、
-          自身の resolver が生む集約の形で、cache によって減じられた上で見る。
-          一つのレコードがその [=Originator=] からのすべてのメッセージに用いら
-          れるからである。そして、問い合わせは resolver から届くので、どの
+          そこへ問い合わせる resolver が生む集約の形で、cache によって減じられた
+          上で見る。一つのレコードがその [=Originator=] からのすべてのメッセージに
+          用いられるからである。そして、問い合わせは resolver から届くので、どの
           [=Recipient=] が尋ねたかは知らない。
         </p>
         <p>
           DMARC の評価のための問い合わせは、From ヘッダフィールドのドメインを
           名指しし、DKIM の鍵は署名の selector と <code>d=</code> のドメイン
           から作られる名前の下で問い合わされる。そのドメインは、
-          strict な整合の下では同じそのドメインである。
+          strict な整合の下では From ヘッダフィールドのドメインと同じである。
           selector は送信者が各メッセージに書き込む値である。
         </p>
         <p>
@@ -2507,11 +2558,11 @@
     <section id="iana">
       <h2>IANA Considerations</h2>
       <p>
-        本仕様は 1 つの登録を必要とする。いずれもまだ行われていない。
+        本仕様は 1 つの登録を必要とする。それはまだ行われていない。
       </p>
       <ul>
         <li>
-          [=Originator Profile Bundle=] のための media type。それを運ぶパートを
+          [=Originator Profile Bundle=] のための media type。それを運ぶ part を
           識別できるようにするためのものである。その登録は Originator Profile
           Blueprints [[?Originator Profile Blueprints]] における対応する作業と
           揃えることとしている。
@@ -2586,7 +2637,7 @@
             <td>
               必須ではない。ただし自身の [=Identity=] の外の host を挙げる
               [=Originator=] は別で、[=Permitted Host Record=] が効力を持つ
-              ためにその [=Identity=] のゾーンに署名しなければならない
+              ためにその [=Identity=] のゾーンに署名する必要がある
             </td>
             <td>必須</td>
           </tr>
@@ -2665,7 +2716,7 @@
             </td>
             <td>
               既に配送されたメッセージは署名し直せないので、古い鍵は退役した鍵
-              として残し、古いメッセージはその鍵を運ぶ前の [=Core Profile=] が
+              として残し、古いメッセージはその鍵を収めた以前の [=Core Profile=] が
               期限切れになるか失効するまで検証できる
               （<a href="#key-retirement"></a>）
             </td>
@@ -2680,7 +2731,7 @@
             </td>
             <td>
               [=Core Profile=] とその [=Profile Annotations=]。Email の
-              [=Use Case Specification=] はこれに文書を加えない
+              [=Use Case Specification=] はこれに [=Profile Document=] を加えない
             </td>
           </tr>
           <tr>
@@ -2703,6 +2754,81 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section id="changes" class="appendix informative">
+      <h2>変更点</h2>
+      <section id="changes-0.3-0.4">
+        <h3>v0.3 から v0.4 への変更</h3>
+        <ul>
+          <li>
+            Core Specification [[OPF-CORE]] から [=Profile Document=] の語を
+            引用し、[=Originator Profile=] と [=Originator Profile Bundle=]
+            の署名済みの文書を全体で [=Profile Documents=] と呼ぶようにした
+            （<a href="#terminology-imported"></a>）。
+          </li>
+          <li>
+            DKIM の 1 つの selector が持つ鍵のレコードは 1 つであり、新しい鍵は
+            古い鍵の隣ではなく新しい selector の下で公開する、と述べた
+            （<a href="#presented-identity"></a>）。
+          </li>
+          <li>
+            DKIM の署名の鍵への応答が鍵のレコードを 2 つ以上持つときは、そのどれかの
+            下で検証できれば署名は検証できる、とした
+            （<a href="#alignment"></a>）。
+          </li>
+          <li>
+            鍵のレコードの <code>p=</code> タグが空である DKIM の署名を、数えない
+            署名に加えた（<a href="#alignment"></a>）。
+          </li>
+          <li>
+            本仕様の結果 <code>fail</code> と <code>none</code> を DMARC の結果と
+            区別する注記を足した（<a href="#alignment"></a>）。
+          </li>
+          <li>
+            Architectural Overview [[?OPF-AOV]] を参考情報の参考文献とし、zone の
+            署名の要件が依拠する RFC 5155 [[RFC5155]] を規範的な参考文献とした
+            （<a href="#sending-domain-zone"></a>）。
+          </li>
+          <li>
+            発行に対する不変条件に Core Specification の 4 つの不変条件をすべて
+            挙げ、issuer はレコードに依存する [=Profile Document=] を発行する前に
+            そのレコードを公開する、を加えた（<a href="#validity-invariants"></a>）。
+          </li>
+          <li>
+            はじめにで、本仕様が定めるモデルである [=Email Specific Model=] を
+            定義した（<a href="#introduction"></a>）。
+          </li>
+          <li>
+            検証手順の手順 7 で、[=Content Attestation=] の
+            [=Signature Validity Period=] の代わりに確かめるものは無く、署名者の
+            certificate は S/MIME の層が判断する、と述べた
+            （<a href="#verification-procedure"></a>）。
+          </li>
+          <li>全体にわたる編集上の変更。</li>
+        </ul>
+      </section>
+      <section id="changes-0.2-0.3">
+        <h3>v0.2 から v0.3 への変更</h3>
+        <ul>
+          <li>
+            参照 [[?OPF-DNS]] を、新しいリソースレコード型を定義しない版 -01 に
+            改めた。この枠組みの DNS レコードが DNS の上でどう表されるかはそれに
+            任せ、本文書は各レコードを役割の名で指す
+            （<a href="#relationship-to-other-documents"></a>、
+            <a href="#security"></a>）。
+          </li>
+          <li>
+            検証手順の手順 7 で、一般の手順が行う署名の有効期間の検査を、S/MIME の
+            署名がそれを述べないので行わない、とした
+            （<a href="#verification-procedure"></a>）。
+          </li>
+        </ul>
+      </section>
+      <section id="changes-initial">
+        <h3>最初の版</h3>
+        <p>v0.2 が本文書の最初の版である。</p>
+      </section>
     </section>
   </body>
 </html>
