@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <title>Originator Profile Framework &mdash; Core Specification v0.3 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Core Specification v0.4 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/ja/core/",
         shortName: "op-core",
-        publishDate: "2026-12-06",
+        publishDate: "2026-12-21",
         github: "https://github.com/originator-profile/doc-opf-core-specification",
         lang: "ja",
 
@@ -191,7 +191,7 @@
         である。その問題と設計の背景にある論理は [[?OPF-AOV]] が述べている。
         本文書が述べるのは、その結果として得られる profile が検証可能である
         ために何を作り、何を運用しなければならないかである。すなわち、識別子、
-        署名された文書が持つプロパティ、DNS に何が公開されるか、その存在と
+        署名済みデータが持つプロパティ、DNS に何が公開されるか、その存在と
         不在が何を意味するか、そして [=Verifier=]（受け手に代わって検証を行う
         ソフトウェア）が結論に至る手続きである。
       </p>
@@ -269,8 +269,8 @@
         <p>
           Originator Profile Collaborative Innovation Partnership が公開する
           Originator Profile Blueprints [[Originator Profile Blueprints]] は、
-          枠組みの文書と資源を今日実装されている形で記述しており、本文書は
-          署名された文書のプロパティ名をそこから採る
+          枠組みの署名済みデータと資源を今日実装されている形で記述しており、本文書は
+          署名済みデータのプロパティ名をそこから採る
           (<a href="#common-properties"></a>)。Blueprints は現状、次の点で
           本文書と異なり、それを本文書に揃える作業が進行中である。
         </p>
@@ -307,7 +307,7 @@
           <li>他の [=Originator=] についての annotation。本文書では、
             [=Core Profile=] が保持するものとは別の [=Identity=] を名指す
             [=Profile Annotation=] は有効でなく、他の annotation は影響を
-            受けない (<a href="#procedure"></a> の手順 8)。Blueprints は、
+            受けない (<a href="#procedure"></a> の段取り 8)。Blueprints は、
             文書の集合（Blueprints の Originator Profile Set）全体を無効として扱う。</li>
           <li>[=Verifier=] の時計の許容。本文書は 5 分の上限を定める
             (<a href="#time-parameters"></a>)。Blueprints は、それを
@@ -330,7 +330,7 @@
           末尾のドットを付けない完全修飾ドメイン名として書く。ラベル
           <code>&lt;originator&gt;</code> と <code>&lt;cp-issuer&gt;</code>
           は、それぞれの当事者の FQDN を表す。<code>&lt;cp-issuer&gt;</code>
-          は当該の [=Core Profile=] の発行者であり、その [=Core Profile=] を
+          は当該の [=Core Profile=] の issuer であり、その [=Core Profile=] を
           [=Root Issuer=] が発行したときは [=Root Issuer=] である
           (<a href="#root-core-profile-and-accreditation-chain"></a>)。
           <code>&lt;issuer&gt;</code> はいずれかの issuer
@@ -365,7 +365,7 @@
           <li>
             <a href="#identifiers"></a> と <a href="#data-model"></a> は、
             この枠組みが [=Originators=]、issuer、鍵をどのように名づけるか、
-            および署名された文書が検証のために何を持つかを規定する。
+            および署名済みデータが検証のために何を持つかを規定する。
           </li>
           <li>
             <a href="#dns-layer"></a> は、<code>_op</code> の下の名前、
@@ -525,7 +525,7 @@
           [=Issuer Key Record=] は、鍵そのものではなく [=Key Identifiers=]
           を列挙する DNS record set である。issuer
           (<a href="#issuer-identity"></a>) が自身の名前の下でこれを公開し、
-          これは、その issuer の文書の上の署名が受け入れられるべき鍵を
+          これは、その issuer の署名済みデータの上の署名が受け入れられるべき鍵を
           名指す。すなわち、issuer が署名に用いている鍵、これから署名に用いる
           鍵、およびその署名がまだ検証されうる鍵である
           (<a href="#issuer-key-record"></a>)。
@@ -550,7 +550,7 @@
         <dd>
           [=Key Identifier=] は [=Originator Verification Keys=] のうちの
           一つ、または issuer (<a href="#issuer-identity"></a>) の
-          [=Verification Key=] のうち、その issuer が発行する文書の検証に用いる
+          [=Verification Key=] のうち、その issuer が発行する署名済みデータの検証に用いる
           ものを識別する。これは鍵そのものから導かれ、本文書が定めるとおりに
           計算した public key の digest である。したがって同じ鍵は、
           [=Content Attestation=] の中、[=Core Profile=] の中、DNS の中の
@@ -565,7 +565,7 @@
           [=Originator=] は、[=Content Attestation=] のようなさまざまな形の
           [=Signed Data from Originator=] を作る entity でもある。この枠組みでは
           すべての issuer も [=Originator=] である。issuer 自身の [=Core
-          Profile=] はその issuer についてのものであり、issuer が発行する文書は
+          Profile=] はその issuer についてのものであり、issuer が発行するものは
           [=Signed Data from Originator=] である
           (<a href="#issuer-identity"></a>)。
         </dd>
@@ -597,7 +597,7 @@
 
           [=Originator Profile=] は一つの [=Core Profile=] と一つ以上の
           [=Profile Annotations=] から成り、[=Use Case Specification=] は
-          これにそのユースケースに固有の文書を加えることができる。[=Core Profile=] は
+          これにそのユースケースに固有の署名済みデータを加えることができる。[=Core Profile=] は
           [=Originator Verification Keys=] などの本質的な情報を含み、
           [=Profile Annotations=] は [=Originator=] に関する追加の [=Validated Attributes=] を
           与える。
@@ -606,15 +606,15 @@
         <dt><dfn data-lt="Originator Profile Bundles">Originator Profile Bundle</dfn></dt>
         <dd>
           [=Originator Profile Bundle=] は、[=Originator Profile=] を運ぶ
-          文書の集合である。すなわち、[=Originator=] についての一つ以上の
-          [=Core Profiles=]（[=Verifier=] は <a href="#procedure"></a> の手順 5
+          [=Profile Documents=] の集合である。すなわち、[=Originator=] についての一つ以上の
+          [=Core Profiles=]（[=Verifier=] は <a href="#procedure"></a> の段取り 5
           で、<a href="#ordering-and-parallelism"></a> の上限の範囲で、その中から
           選ぶ）、それらとともに提示される [=Profile Annotations=]、各
           [=Core Profile Issuer=] と各 [=Profile Annotation Issuer=] の
           [=Accreditation Chain=]（それが終わる [=Root Core Profile=] は除く。
           [=Verifier=] がそれを持ち、[=Originator Profile Bundle=] はそれを運ばなくてよく、
           運んでも用いられない）、および
-          [=Use Case Specification=] が [=Originator Profile=] に加える文書である。
+          [=Use Case Specification=] が [=Originator Profile=] に加える [=Profile Document=] である。
           [=Originator Profile Bundle=] がどのように [=Verifier=] へ運ばれるかは
           [=Use Case Specification=] が定義する。
         </dd>
@@ -641,6 +641,18 @@
           定める方法で配信の経路から得る。たとえば web ページの origin や、
           メッセージの author のドメインである。[=Verifier=] は、これを
           [=Core Profile=] にある [=Originator=] の [=Identity=] と照合する。
+        </dd>
+
+        <dt><dfn data-lt="Profile Documents">Profile Document</dfn></dt>
+        <dd>
+          [=Profile Document=] は、[=Originator Profile=] を構成する
+          [=Signed Data from Originator=] である。すなわち [=Core Profile=]、
+          [=Profile Annotation=]、または [=Use Case Specification=] が
+          [=Originator Profile=] に加えるものである。[=Root Core Profile=] は、
+          どの [=Originator Profile=] の一部でもないが、[=Profile Document=]
+          である。[=Content Attestation=] は [=Profile Document=] ではない。
+          [=Originator Profile=] の外にあるほかのもの（<a href="#documents-outside-the-originator-profile"></a>）も、
+          名前に「Profile」を含んでいても [=Profile Document=] ではない。
         </dd>
 
         <dt><dfn>Profile Annotation</dfn></dt>
@@ -699,29 +711,38 @@
 
         <dt><dfn>Root Issuer</dfn></dt>
         <dd>
-          [=Root Issuer=] は [=Root Core Profile=] の発行者である。すなわち、
+          [=Root Issuer=] は [=Root Core Profile=] の issuer である。すなわち、
           枠組みを統治する body であり、自らの各 [=Root Core Profile=] に、
           その [=Root Core Profile=] が載せる鍵で署名する。
         </dd>
 
         <dt><dfn class="lint-ignore" data-lt="Signature Validity Periods">Signature Validity Period</dfn>（署名の有効期間）</dt>
         <dd>
-          署名の有効期間は、署名された文書の署名に拠ってよい期間である。それは
-          文書の securing mechanism がその署名について記す期間であり
+          署名の有効期間は、署名済みデータの署名に拠るべき期間である。それは
+          署名済みデータの securing mechanism がその署名について記す期間であり
           (<a href="#common-properties"></a>)、始まりを含み、終わりを含まない。
-          署名された文書はすべてこれを持ち、本文書が時刻と比べる期間はこれだけ
+          署名済みデータはすべてこれを持ち、本文書が時刻と比べる期間はこれだけ
           である。
         </dd>
 
         <dt><dfn>Signed Data from Originator</dfn></dt>
         <dd>
-          [=Signed Data from Originator=] は、枠組みの署名済み文書の一般形である。
+          [=Signed Data from Originator=] は、枠組みの署名済みデータの一般形である。
           すなわち、それが帰属する当事者、つまり [=Originator=]（すべての issuer
-          はその一つである。<a href="#issuer-identity"></a>）が署名し、
-          <a href="#common-properties"></a> のプロパティを持つ文書である。
+          はその一つである。<a href="#issuer-identity"></a>）の名で署名され、
+          <a href="#common-properties"></a> のプロパティを持つものである。
+          それぞれは [=Profile Document=] であるか、[=Content Attestation=] と
+          同じく [=Originator Profile=] の外にあるもの（<a href="#documents-outside-the-originator-profile"></a>）である。
           [=Core Profile=]、[=Profile Annotation=]、[=Content Attestation=]、
-          [=Root Core Profile=] はその種類であり、それらが導かれるモデルは
-          [[?OPF-AOV]] が与える。
+          [=Root Core Profile=] は本文書が定める種類であり、[=Use Case
+          Specification=] はほかの種類を定めうる。それらが導かれるモデルは
+          [[?OPF-AOV]] が与える。あるものの署名を [=Verifier=] が受け入れるかは
+          別の問いである（<a href="#procedure"></a>）。署名を [=Verifier=] が
+          受け入れないものも、偽造されたものとして、その種類の名前で呼ぶ。
+          署名が、それが帰属する当事者のどの鍵でも検証できない場合（運ぶ途中で
+          改変された、壊れたときなど）も、もう受け入れられない鍵でしか検証できない
+          場合（鍵が、それを挙げていた [=Issuer Key Record=] や
+          [=Originator Key Record=] から取り除かれたときなど）も、同じである。
         </dd>
 
         <dt><dfn>Signing Key</dfn></dt>
@@ -738,7 +759,7 @@
           [=Use Case Specification=] は、Web Media や Email のような一つの
           ユースケースについての Originator Profile Framework の仕様であり、
           Core Specification の上に載る。[=Originator Profile=] とそれに伴う
-          文書がどのように [=Verifier=] に届くか、[=Presented Identity=] が何で
+          署名済みデータがどのように [=Verifier=] に届くか、[=Presented Identity=] が何で
           あり、それがどのように [=Originator=] へ結びつけられるか、検証が
           どこでいつ行われるか、そしてそこから導かれる security
           considerations を定める。
@@ -747,10 +768,10 @@
         <dt><dfn data-lt="Validated Attribute|Validated Attributes">Validated Attribute</dfn></dt>
         <dd>
           [=Validated Attribute=] は、ある [=Originator=] に関する情報のうち、
-          それを保持する文書を発行する前に、issuer がその真偽を評価したもので
+          それを保持する署名済みデータを発行する前に、issuer がその真偽を評価したもので
           ある。[=Core Profile=] と [=Profile Annotation=] は
           [=Validated Attributes=] から成り、それぞれ [=Core Profile Issuer=] と
-          [=Profile Annotation Issuer=] が発行の前にそれらを検証する。
+          [=Profile Annotation Issuer=] が発行の前にそれらを validate する。
         </dd>
 
         <dt><dfn>Verification Key</dfn></dt>
@@ -776,7 +797,7 @@
       <h2>識別子と名前</h2>
       <p>
         本節は、この枠組みが [=Originators=]、issuer、鍵を名づけるための識別子
-        と、[=Verifier=] が名前を導出せずに引けるように署名された文書が持つ
+        と、[=Verifier=] が名前を導出せずに引けるように [=Profile Documents=] が持つ
         DNS 名を規定する。
       </p>
 
@@ -797,7 +818,7 @@
           この [=Identity=] は、[=Use Case Specification=] が定める規則によって
           [=Presented Identity=] と比較される値である。これは [=Verifier=] が
           名前解決する名前ではない。issuer のレコードについて [=Verifier=] が
-          引く名前は、<a href="#record-names"></a> が規定するとおり文書が保持
+          引く名前は、<a href="#record-names"></a> が規定するとおり [=Profile Documents=] が保持
           している名前であり、[=Identity=] がそれらを組み立てるために使われることは
           ない。[=Identity=] から組み立てられる名前は、[=Originator=] 自身の
           レコードの名前だけである (<a href="#originator-records"></a>)。
@@ -836,11 +857,11 @@
         </p>
         <p>
           <strong>署名者の義務。</strong>
-          本仕様の文書に署名する者はすべて、[=Content Attestation=] に署名する
+          本仕様の定めるものに署名する者はすべて、[=Content Attestation=] に署名する
           [=Originator=] を含め、自らが行う署名の対象に入るすべてのドメイン名を
-          canonical form で書かなければならない (MUST)。それらの名前は、その文書が対象とする
-          [=Identity=]、その文書が issuer として保持する [=Identity=]
-          (<a href="#issuer-identity"></a>)、およびその文書が保持する
+          canonical form で書かなければならない (MUST)。それらの名前は、署名されたものが対象とする
+          [=Identity=]、それが issuer として保持する [=Identity=]
+          (<a href="#issuer-identity"></a>)、およびそれが保持する
           [=Originator Key Record Name=] または [=Revocation Record Name=]
           (<a href="#record-names"></a>) である。
         </p>
@@ -856,7 +877,7 @@
           form にないとき、たとえば [=Issuer Pinning Record=] の中の
           [=Core Profile Issuer=] の名前が大文字や末尾の点を含むとき、まずそれを canonical form にした上で受け入れなければ
           ならない (MUST)。そうした名前における大文字小文字の違いや末尾の点は、
-          失敗ではない。[=Verifier=] は、文書の中の canonical form にない値も、
+          失敗ではない。[=Verifier=] は、署名済みデータの中の canonical form にない値も、
           同じようにして受け入れてもよい (MAY)。いずれの場合も、canonical form
           が異なる二つの値を一致とみなしてはならない (MUST NOT)。
         </p>
@@ -866,10 +887,10 @@
           求めるドメイン名のすべての比較に適用される。
         </p>
         <ul>
-          <li>ある文書が保持する [=Identity=] と別の文書が保持する [=Identity=] との
+          <li>ある署名済みデータが保持する [=Identity=] と別の署名済みデータが保持する [=Identity=] との
             比較。</li>
           <li>[=Identity=] と DNS が返した名前との比較。</li>
-          <li>文書が保持する名前とそれが配下になければならない node との
+          <li>署名済みデータが保持する名前とそれが配下になければならない node との
             比較。</li>
         </ul>
         <p>
@@ -888,7 +909,7 @@
           [=Core Profile Issuer=]、[=Profile Annotation Issuer=]、
           [=Accreditation Body=]、[=Root Issuer=] は、それぞれ完全修飾
           ドメイン名によって識別される。本文書は、これらのいずれをも
-          <dfn>issuer</dfn> と呼ぶ。issuer が署名するすべての文書
+          <dfn>issuer</dfn> と呼ぶ。issuer が署名するすべてのもの
           は、その名前を自らの issuer として保持しなければならない (MUST)。
           形式は [=Originator=] の [=Identity=] と同じ <code>dns:</code> URI で
           ある。これは canonical form で書かれ、同じ規則で比較される
@@ -929,8 +950,8 @@
           digest アルゴリズムで計算された二つの [=Key Identifiers=] は、それらが
           同じ鍵を識別するとき、かつそのときに限って等しい。[=Key Identifier=]
           は、同じアルゴリズムで計算されたものとのみ比較されるので、値を使う側は、
-          どのアルゴリズムがそれを生んだかを知っていなければならない。署名された
-          文書が保持する値については SHA-256 であり、DNS の値についてはその
+          どのアルゴリズムがそれを生んだかを知っていなければならない。署名済み
+          データが保持する値については SHA-256 であり、DNS の値についてはその
           レコードの Matching Type がそれを示す。
         </p>
         <p>
@@ -941,17 +962,17 @@
           よい (MAY)。issuer (<a href="#issuer-identity"></a>) は、どの
           [=Verifier=] もサポートする形が常にあるように、DNS に公開するすべての
           [=Key Identifier=] について SHA-256 の形を公開しなければならず
-          (MUST)、加えて他の形を公開してもよい (MAY)。署名された文書が保持する
-          [=Key Identifier=] は SHA-256 の形でなければならず (MUST)、文書は
+          (MUST)、加えて他の形を公開してもよい (MAY)。署名済みデータが保持する
+          [=Key Identifier=] は SHA-256 の形でなければならず (MUST)、署名済みデータは
           アルゴリズムを示すものを何も保持しない。代わりに [=Key Identifier=] を
-          判定するに足るものを保持する文書 (<a href="#common-properties"></a>)
+          判定するに足るものを保持する署名済みデータ (<a href="#common-properties"></a>)
           は、SHA-256 の形を保持するものとして読む。本文書は、それを保持する
           プロパティを定めない。<a href="#data-model"></a> を参照。
         </p>
         <p>
           <strong>DNS のレコード。</strong>
-          本文書に従う [=Issuer Key Record=] と [=Originator Key Record=] は
-          [=Key Identifiers=] だけを保持する。
+          [=Issuer Key Record=] と [=Originator Key Record=] は
+          [=Key Identifiers=] だけを保持し、ほかには何も保持しない。
           レコードが [=Verifier=] にとって使える (usable) のは、その field values
           が [[OPF-DNS]] の受け入れるものであり、かつ [=Verifier=] がその
           Matching Type をサポートする場合に限られる。受け入れられる値は
@@ -963,7 +984,7 @@
           Matching Type 0 は、このフレームワークでは用いない。
         </p>
         <div class="note" title="レコードが運ぶのは鍵ではなくダイジェスト">
-          [=Verifier=] はすべての鍵を文書から取り、DNS には、それが現行かどうか
+          [=Verifier=] はすべての鍵を [=Core Profile=] から取り、DNS には、それが現行かどうか
           だけを尋ねる。鍵そのものを運ぶレコードは、答えの大きさを増やすだけで、
           照合が確かめることには何も加えない。耐量子の鍵では、その大きさが大きい。
         </div>
@@ -985,11 +1006,11 @@
           [=Originator Key Record Name=]（<a href="#procedure"></a> の段取り 6）か、
           issuer の [=Issuer Key Record=] の名前 (<a href="#issuer-key-record"></a>)
           である。その record set の中で探す [=Key Identifier=] は、自らが選び、
-          署名の検証に使う鍵から計算したものでなければならない (MUST)。文書が保持
+          署名の検証に使う鍵から計算したものでなければならない (MUST)。署名済みデータが保持
           する値や、[=Core Profile=] が鍵に添える値は、鍵を選ぶためだけに使う。
         </p>
         <div class="note" title="保持された値と計算した値">
-          文書が保持する値を record set と直接比べるとすれば、issuer が誤って記した値に
+          署名済みデータが保持する値を record set と直接比べるとすれば、issuer が誤って記した値に
           よって、取り下げた鍵による署名が、現行の鍵の [=Key Identifier=] の下で通り
           うる。署名を検証した鍵から計算すれば、値はその鍵が [=current=] である場合に
           限って一致し、誤って記した値は鍵を選び損ねるだけで済む。
@@ -1036,7 +1057,7 @@
         </p>
         <p>
           <strong>名前がどこにあるか、とその label。</strong>名前は
-          その文書の issuer が割り当てる。[=Originator Key Record Name=] は
+          その [=Profile Document=] の issuer が割り当てる。[=Originator Key Record Name=] は
           [=Core Profile Issuer=] が、[=Revocation Record Name=] は annotation の
           issuer が割り当てる。
           [=Originator Key Record Name=] は issuer の Originator Key Record node
@@ -1060,7 +1081,7 @@
           [=record label=] の生成方法を自ら選び、他のどの当事者もそれを導出しない
           ので、新しい名前についてはその選択をいつでも変えてよい (MAY)。
         </p>
-        <div class="note" title="再利用された名前と前の文書">
+        <div class="note" title="再利用された名前と前の Profile Document">
           名前を再利用しないのは、その名前を保持する前の [=Core Profile=] が、レコードの
           無くなった後も出回り続けるからである。その名前に別の [=Core Profile=] のための
           レコードを再び公開すれば、前のものが revoke されていないように見え、その鍵は
@@ -1084,9 +1105,9 @@
           <strong>Verifier が名前をどう使うか。</strong>
           [=Verifier=] は保持されたままの名前を用いなければならず (MUST)、
           [=Originator Key Record Name=] や [=Revocation Record Name=] を
-          [=Originator=] の [=Identity=] や文書の識別子から導いてはならない
+          [=Originator=] の [=Identity=] や [=Profile Document=] の識別子から導いてはならない
           (MUST NOT)。名前は issuer が割り当てるものであり、本文書はそれを
-          [=Identity=] にも文書にも結び付けない。[=Verifier=] が [=Originator=]
+          [=Identity=] にも [=Profile Document=] にも結び付けない。[=Verifier=] が [=Originator=]
           の [=Identity=] から組み立てる名前は、<a href="#originator-records"></a>
           の名前だけである。それは [=Identity=] から、[=Permitted Host Record=]
           についてはさらに host から組み立てる。issuer の [=Issuer Key Record=]
@@ -1108,7 +1129,7 @@
           する。
         </p>
         <div class="note" title="問い合わせの前の検査が防ぐもの">
-          検査が無ければ、文書が保持する record name が issuer 自身の名前空間の
+          検査が無ければ、[=Profile Document=] が保持する record name が issuer 自身の名前空間の
           外にある名前を指しうる。そうなると、[=Core Profile=] や annotation が
           revoke されたかを、issuer ではなくその名前を持つ者が決めることになる。
         </div>
@@ -1118,19 +1139,19 @@
     <section id="data-model">
       <h2>データモデル</h2>
       <p>
-        本節は、この枠組みの署名された文書のうち本文書が依拠するプロパティと、
-        その意味を規定する。すなわち、各文書が何を保持するか、どのプロパティが
+        本節は、この枠組みの署名済みデータのうち本文書が依拠するプロパティと、
+        その意味を規定する。すなわち、それぞれが何を保持するか、どのプロパティが
         署名の対象の内側にあるか、[=Profile Annotation=] が
         [=Core Profile=] にどう結びつけられるか、
         [=Originator Profile Bundle=] が何を含むかである。本節は、securing
-        mechanism を名指す以上には文書の直列化を定義しない。
+        mechanism を名指す以上には署名済みデータの直列化を定義しない。
       </p>
 
       <section id="common-properties">
-        <h3>署名された文書に共通のプロパティ</h3>
+        <h3>署名済みデータに共通のプロパティ</h3>
         <p>
-          <strong>署名された文書がみな保持するもの。</strong>
-          本文書が依拠する署名された文書、すなわち
+          <strong>署名済みデータがみな保持するもの。</strong>
+          本文書が依拠する署名済みデータ、すなわち
           [=Signed Data from Originator=] のすべてのインスタンスは、本文書の
           目的において次のものを保持する。
         </p>
@@ -1146,46 +1167,46 @@
         </ul>
         <p>
           <strong>時刻と比べる期間は 1 つ。</strong>
-          本文書が、文書がある時刻に有効かを問う所では、どこでもその文書の
+          本文書が、署名済みデータがある時刻に有効かを問う所では、どこでもその
           署名の有効期間がその時刻を含むかを問う。ほかのどの期間も時刻とは
           比べない。[=Profile Annotation=] は内容の
           有効期間も持ちうる。その期間は署名の有効期間を含みさえすればよい
           (<a href="#profile-annotation-model"></a>)。zone の RRSIG の有効期間は
-          zone の性質であり、署名された文書の性質ではない
+          zone の性質であり、署名済みデータの性質ではない
           (<a href="#revocation-model"></a>)。
         </p>
         <p>
-          <strong>文書の表現と、署名の内側にあるもの。</strong>
-          これらの文書は Verifiable Credentials のデータモデル
+          <strong>署名済みデータの表現と、署名の内側にあるもの。</strong>
+          これらの署名済みデータは Verifiable Credentials のデータモデル
           [[vc-data-model-2.0]] で表現し、type が <code>vc+jwt</code> である
           JSON Web Signature [[RFC7515]]、すなわち [[vc-jose-cose]] の JOSE の形として
           secure しなければならない (MUST)。それらの
           プロパティと <a href="#record-names"></a> の record name は、署名の
-          対象の内側になければならない (MUST)。それらを欠いた文書は DNS と
+          対象の内側になければならない (MUST)。それらを欠いた署名済みデータは DNS と
           照合できず、そのとき検証は失敗する。
         </p>
         <p>
           <strong>署名が記す期間と、プロパティの名前。</strong>
           securing mechanism が署名に
-          拠ってよい期間を記せるときは、本文書はその期間を署名の有効期間とする。
+          拠るべき期間を記せるときは、本文書はその期間を署名の有効期間とする。
           上の mechanism はそれができ、期間は token の <code>iat</code> claim から
           <code>exp</code> claim [[RFC7519]] までである。これに対し、内容の
           有効期間は securing mechanism ではなくデータモデルの側で記す
           (<a href="#profile-annotation-model"></a>)。本文書はプロパティを、
           それが何を保持するかによって呼ぶのであって、ある直列化における
           プロパティ名によって呼ぶのではない（上で名指した securing mechanism の
-          2 つの claim は別である）。その名前と、各プロパティが文書のどこに位置
+          2 つの claim は別である）。その名前と、各プロパティが署名済みデータのどこに位置
           するかは、[[Originator Profile Blueprints]] が定義する。
         </p>
         <div class="issue" title="Blueprints がまだ与えていないプロパティ名">
-          本文書は、署名された文書のプロパティ名を Originator Profile
+          本文書は、署名済みデータのプロパティ名を Originator Profile
           Blueprints [[Originator Profile Blueprints]] に委ねている。
           Blueprints は現状、[=Core Profile=] の [=Originator Key Record Name=]
           のためのプロパティを与えず、[=Profile Annotation=] の
           [=Revocation Record Name=] や発行ごとの識別子のためのものも与えず、
-          さらに [=Core Profile=] が自らの定義しないプロパティを運ぶことを
+          さらに Blueprints が定義しないプロパティを [=Core Profile=] が運ぶことを
           認めない。Blueprints がそれらのプロパティを与えるまでは、本文書が
-          求める名前を運ぶ文書を、両方の文書が受け入れる形で書くことはできない。
+          求める名前を運ぶ [=Profile Document=] を、両方の文書が受け入れる形で書くことはできない。
         </div>
       </section>
 
@@ -1228,7 +1249,7 @@
           <strong>複数の鍵、置き換えられた鍵、すべての鍵を同じに扱うこと。</strong>
           [=Core Profile Issuer=] は、理由を問わず、一つの [=Core Profile=]
           に複数の鍵を入れてよい (MAY)。鍵を置き換えるために [=Core
-          Profile=] を発行するときは、置き換えられる鍵を入れないべきである
+          Profile=] を発行するときは、置き換えられる鍵を入れるべきでない
           (SHOULD NOT)。新しい [=Core Profile=] が置き換えられた鍵を保持すると、
           その鍵は、先の [=Core Profile=] ではなく新しい [=Core Profile=] の
           期限が切れるか revoke されるまで使えるままになるからである。
@@ -1279,8 +1300,8 @@
           <a href="#procedure"></a> の段取り 8 の検査 (a) が求めるとおり、
           [=Verifier=] は、annotation が名指す [=Identity=] が [=Core Profile=]
           の保持する [=Identity=] であることを検査する。annotation は、特定の
-          [=Core Profile=] 文書や特定の鍵を参照してはならない (MUST NOT)。
-          そうすることで、[=Originator=] について新しい [=Core Profile=] が
+          [=Core Profile=] や特定の鍵を参照してはならない (MUST NOT)。
+          参照しないことで、[=Originator=] について新しい [=Core Profile=] が
           出ても、その鍵が変わっても変わらなくても、annotation は有効なままと
           なる。
         </p>
@@ -1360,12 +1381,12 @@
           [=Verifier=] は、自らが受け入れる [=Root Core Profiles=] を保持し、それ
           以外を受け入れない (<a href="#verifier-prerequisites"></a>)。したがって
           [=Originator Profile Bundle=] が運ぶ [=Root Core Profile=] は、[=Verifier=] が
-          保持するものと同じであってもなくても、用いない文書である
+          保持するものと同じであってもなくても、用いない [=Profile Document=] である
           (<a href="#originator-profile-bundle"></a>)。それら
           は検証ソフトウェアとともに届く。本文書は、プロトコル
           を通じて [=Root Core Profile=] を得る手段を定義しないし、ある issuer から
           その parent issuer を指す DNS のレコードも無い。したがって chain
-          は、コンテンツに付随する文書から検証される。
+          は、コンテンツに付随する [=Profile Documents=] から検証される。
           <a href="#chain-verification"></a> が規定するとおりである。
         </p>
         <p>
@@ -1406,11 +1427,11 @@
         <p>
           <strong>誰が accredit するか、accredit が与えないもの。</strong>
           [=Issuer Accreditation=] が [=Accreditation Chain=] の段となるのは、
-          その発行者が [=Root Issuer=] であるか、同じ chain の中で
+          その issuer が [=Root Issuer=] であるか、同じ chain の中で
           それより [=toward the root=]（root の側）で [=Accreditation Body=] として立てられた者である
           場合に限られる。[=Accreditation Body=] は、[=Root Issuer=] と同じく、どの立場を
           述べてもよい (MAY)。[=Accreditation Body=] の立場も含む。ある者が
-          与えてよいものと、自ら発行してよいものは別である。自ら文書を発行するには、
+          与えてよいものと、自ら発行してよいものは別である。自ら署名済みデータを発行するには、
           [=Accreditation Body=] はそのための立場を要する。
         </p>
         <ul>
@@ -1463,7 +1484,7 @@
           のに [=Profile Annotation Issuer=] の
           立場を別に持つ必要はない。<a href="#procedure"></a> の段取り 2 と
           8 では、その者を [=Accreditation Body=] として立てる chain、またはその者の
-          [=Root Core Profile=] が、その accreditation の発行者の chain の役を果たす。
+          [=Root Core Profile=] が、その accreditation の issuer の chain の役を果たす。
           それでも、自らが発行する [=Issuer Accreditations=] については、そのような者はその語
           の意味での [=Profile Annotation Issuer=] であり、
           <a href="#ordering-and-parallelism"></a> の上限 2 に一つとして数える。
@@ -1493,7 +1514,7 @@
         </p>
         <div class="note" title="二つめの chain を試す費用">
           最初の chain だけが決めるのは、DNS の確認が失敗したときに次を試すとすれば、
-          問い合わせの数が、文書から組み立てうる chain の数に左右されるからである。
+          問い合わせの数が、[=Profile Documents=] から組み立てうる chain の数に左右されるからである。
           [=Originator Profile Bundle=] を組み立てる者が順序を選び、有効と分かっている
           経路を先に置く。
         </div>
@@ -1513,7 +1534,7 @@
           <li>それが帰属する [=Originator=] の [=Originator Profile Bundle=]。
             すなわち次のもの。
             <ul>
-              <li><a href="#procedure"></a> の手順 5 で [=Verifier=] がその
+              <li><a href="#procedure"></a> の段取り 5 で [=Verifier=] がその
                 中から選ぶ、その [=Originator=] についての [=Core Profiles=]
                 （<a href="#ordering-and-parallelism"></a> の上限 5 の範囲）。</li>
               <li>[=Verifier=] が考慮すべき各 [=Profile Annotation=]。</li>
@@ -1529,7 +1550,7 @@
         <p>
           chain の全体を手元に持つことは、<a href="#ordering-and-parallelism"></a>
           が求めることである。chain の一部を検証するためにそれを取りに行かなければならない
-          [=Verifier=] は、まだ検証していない文書のために問い合わせを発して
+          [=Verifier=] は、まだ検証していない [=Profile Document=] のために問い合わせを発して
           いることになる。
         </p>
         <p>
@@ -1586,30 +1607,30 @@
       </section>
 
       <section id="documents-outside-the-originator-profile">
-        <h3>Originator Profile の外にある文書</h3>
+        <h3>Originator Profile の外にある署名済みデータ</h3>
         <p>
-          <strong>Originator が署名する文書。</strong>
+          <strong>Originator が署名するもの。</strong>
           [=Originator=] は、特定のユースケースの目的のために、自らの
-          [=Originator Verification Keys=] に対応する鍵で他の文書にも署名する。そのような
-          文書は [=Originator Profile=] の外にある。自らのレコードの名前を
+          [=Originator Verification Keys=] に対応する鍵でほかのものにも署名する。そのような
+          ものは [=Originator Profile=] の外にある。自らのレコードの名前を
           持たず、それについて答える DNS のレコードも無く、DNS で revoke
           されない。
         </p>
         <p>
-          <strong>Originator が署名する文書の有効性。</strong>
+          <strong>Originator が署名するものの有効性。</strong>
           その有効性は [=Originator Profile=] と、それに署名した鍵に従う。
           すなわち、<a href="#originator-key-records"></a> のいう意味でその鍵が現行の
           ものである間、かつそれを保持する [=Core Profile=] が有効である間
-          にのみ、それらの
-          文書は役に立つ。そのような文書が何を含み、[=Verifier=] がそれを
+          にのみ、それらは
+          役に立つ。そのようなものが何を含み、[=Verifier=] がそれを
           どう扱うかは [=Use Case Specification=] が定義する。
         </p>
         <p>
-          <strong>Core Profile Issuer が発行する文書。</strong>
-          [=Originator Profile=] の外にある文書のすべてが [=Originator=] に
+          <strong>Core Profile Issuer が発行するもの。</strong>
+          [=Originator Profile=] の外にある署名済みデータのすべてが [=Originator=] に
           よって署名されるわけではない。[=Use Case Specification=] が、
           [=Core Profile Issuer=] が [=Originator=] について発行するそのような
-          文書を定義し、それを [=Originator Profile=] に加えない場合、その文書は同じ意味で [=Originator Profile=] の
+          署名済みデータを定義し、それを [=Originator Profile=] に加えない場合、それは同じ意味で [=Originator Profile=] の
           外にあり、その有効性は同様に [=Originator Profile=] と、それに署名
           した鍵に従う。
         </p>
@@ -1629,7 +1650,7 @@
         DNS layer が DNS に掛ける負荷は、[[OPF-DNS]] がその Operational Considerations で
         述べている。検証 1 回あたりの問い合わせの数、権威サーバに届く量、応答の大きさ、
         TTL と negative caching、および issuer のゾーンに署名する負荷である。そこでの数字は、
-        本設計と、手元の実験環境で署名したテストゾーンに対する実測からの見積もりであり、
+        本設計と、閉じた実験環境で署名したテストゾーンに対する実測からの見積もりであり、
         実際の配備から得たものではない。
       </p>
       <p>
@@ -1650,7 +1671,7 @@
           <strong>名前と、それぞれの意味。</strong>
           この枠組みが DNS で用いる名前はすべて <code>_op</code> の label の
           下に置かれ、<code>_op</code> のすぐ下の label が、ある場合には、
-          その名前が枠組みのどの部分に関わるかを述べる。名前は次のとおりであり、本文書はこれ以外を定義
+          その名前がどの種類のレコードを持つかを述べる。名前は次のとおりであり、本文書はこれ以外を定義
           しない。RR 型の列は、各名前の record set の型を [[OPF-DNS]] の値で示す。
         </p>
         <table class="simple">
@@ -1738,7 +1759,7 @@
         <div class="note" title="別名や wildcard がもたらすもの">
           <p>
             これらの名前に別名があれば、答えは別名の先を持つ者に渡る。一方、
-            <a href="#record-names"></a> の検査が届くのは、文書が保持する名前だけである。
+            <a href="#record-names"></a> の検査が届くのは、[=Profile Document=] が保持する名前だけである。
             [=Core Profile=] や annotation が revoke されたかを決めるレコードは、
             別名の先を持つ者が公開するいずれかのレコードとなり、issuer 自身の
             名前空間の外に置かれることになる。NS レコードによる委任は、
@@ -1848,12 +1869,12 @@
         <p>
           <strong>存在が意味すること。</strong>
           その record set は、当該 issuer
-          の文書の上の署名を [=Verifier=] が受け入れる鍵の [=Key Identifiers=]
+          の署名済みデータの上の署名を [=Verifier=] が受け入れる鍵の [=Key Identifiers=]
           を列挙する。すなわち、issuer が署名に用いている鍵と、本節の以下が
           それに並べて保たせる鍵である。その record set に
           [=Key Identifier=] が存在することは、その鍵による署名が受け入れられる
           ことを意味する。存在しないことは、受け入れられないことを意味する。
-          その鍵で署名された文書が何と述べていようと同じである。
+          その鍵で署名されたものが何と述べていようと同じである。
         </p>
         <p>
           <strong>レコードが運ぶもの。</strong>
@@ -1861,21 +1882,21 @@
           だけを保持する。[=Originator=] の鍵は別の名前に列挙され
           (<a href="#originator-key-records"></a>)、ある issuer からその parent
           issuer を指す DNS のレコードは存在しない。
-          [=Accreditation Chain=] は文書から検証される。
+          [=Accreditation Chain=] は [=Profile Documents=] から検証される。
           <a href="#chain-verification"></a> が規定するとおりである。
         </p>
         <p>
           <strong>Verifier の検査。</strong>
-          [=Verifier=] は、issuer の鍵で署名を検証するすべての文書について、
+          [=Verifier=] は、issuer の鍵で署名を検証するすべての署名済みデータについて、
           その鍵の [=Key Identifier=] が当該 issuer の [=Issuer Key Record=] に
           存在することを確かめなければならない (MUST)。[=Root Core Profile=] 自体は
-          そのような文書ではない。[=Verifier=] はそれを DNS に照らして検証する
+          そのようなものではない。[=Verifier=] はそれを DNS に照らして検証する
           のではなく、保持する
           (<a href="#root-core-profile-and-accreditation-chain"></a>)。一方、
           [=Root Issuer=] が署名する [=Issuer Accreditations=] と
           それ以外の [=Core Profiles=] は
-          そのような文書である。chain の他の段のものと同じく、署名した
-          発行者の [=Issuer Key Record=] に照らして検査される
+          そのようなものである。chain の他の段のものと同じく、署名した
+          issuer の [=Issuer Key Record=] に照らして検査される
           (<a href="#chain-verification"></a>)。
         </p>
         <p>
@@ -1883,8 +1904,8 @@
           issuer が署名に用いる鍵を変えるときは、新しい鍵の
           [=Key Identifier=] を、前の鍵のものと並べて公開する。
           <a href="#revocation-model"></a> が求めるとおり、自らの
-          [=Issuer Key Record=] の TTL が過ぎてから、新しい鍵で署名した文書を
-          発行する。新しい鍵で署名した文書が検証を通るより前に、新しい鍵は
+          [=Issuer Key Record=] の TTL が過ぎてから、新しい鍵で署名したものを
+          発行する。新しい鍵で署名したものが検証を通るより前に、新しい鍵は
           その issuer の新しい [=Core Profile=] にも載っていなければならない。
           [=Verifier=] は issuer の鍵を issuer 自身の [=Core Profile=] から取る
           からである (<a href="#chain-verification"></a>)。その
@@ -1895,21 +1916,21 @@
         </p>
         <p>
           <strong>前の鍵を保つこと。</strong>
-          issuer は、その鍵で署名しかつ revoke していない文書のうち、有効である
+          issuer は、その鍵で署名しかつ revoke していないもののうち、有効である
           残りの期間が最も長いものの分と、その期間を越えて
           <a href="#originator-key-records"></a> の [=retention margin=] の分だけは、前の
           鍵の [=Key Identifier=] を公開し続ける。<a href="#revocation-model"></a> が
           求めるとおりである。
-          さもなければ、自らの日付の上では有効な文書、あるいは [=Verifier=] の
-          許容差の内になおある文書が検証不能になる。
+          さもなければ、自らの日付の上では有効な署名済みデータ、あるいは [=Verifier=] の
+          許容差の内になおある署名済みデータが検証不能になる。
           鍵が compromise された
           issuer は、その [=Key Identifier=] をただちに取り除かなければならない
-          (MUST)。これにより、その鍵で署名されたすべての文書が無効になる。
+          (MUST)。これにより、その鍵で署名されたすべてのものが無効になる。
         </p>
       </section>
 
       <section id="originator-key-records">
-        <h3>Originator Key Record</h3>
+        <h3>Originator Key Records</h3>
         <p>
           <strong>レコードとは何か、何を運ばないか。</strong>
           [=Core Profile Issuer=] は、自らが発行し、revoke していない
@@ -1973,7 +1994,7 @@
           レコードがそれを保持する各 [=Core Profile=] の
           [=Originator Key Record=] に残されているとき、<dfn>retired</dfn>
           （退役している）である。それで署名されたコンテンツは検証
-          可能なままであり、文書やレコードの中にそれが退役していることを示す
+          可能なままであり、署名済みデータやレコードの中にそれが退役していることを示す
           ものは何も無い (<a href="#core-profile-model"></a>)。鍵は、その
           レコードがそれを列挙するすべての [=Originator Key Record=] から
           取り除かれたとき、<dfn>withdrawn</dfn>（取り下げられている）である。
@@ -2046,7 +2067,7 @@
       </section>
 
       <section id="revocation-records">
-        <h3>Revocation Record</h3>
+        <h3>Revocation Records</h3>
         <p>
           <strong>Revocation Record とは何か。</strong>
           [=Profile Annotation Issuer=] は、[=Profile Annotation=] を期限切れ
@@ -2220,7 +2241,7 @@
         </p>
         <div class="note" title="誤った形から組み立てた名前">
           [=Issuer Pinning Record=] への問い合わせは、<span class="dns-state">Secure</span> な不在が
-          検証の継続を許す唯一の問い合わせである。誤って組み立てられた名前はどこか別の zone の名前であり、
+          検証を先へ進ませる問い合わせである。誤って組み立てられた名前はどこか別の zone の名前であり、
           その答えはこの [=Originator=] について何も述べない
           (<a href="#security-resolution-failures"></a>)。
         </div>
@@ -2292,8 +2313,9 @@
         </p>
         <p>
           <strong>Verifier の規則。</strong>
-          [=Verifier=] は、提示された host そのものから組み立てた名前を問い
-          合わせなければならず (MUST)、それ以外の名前は問い合わせない。
+          [=Verifier=] は、提示された host そのものから組み立てた名前だけを
+          問い合わせなければならず (MUST)、それ以外の名前を問い合わせては
+          ならない。
           [=Verifier=] は、record set が、[[OPF-DNS]] の読みで Permitted Host
           Record となるレコードを持つ場合に限り、
           その host を許されたものとして扱わなければならない (MUST)。そのような
@@ -2453,7 +2475,7 @@
         <p>
           <strong>四つの層、それぞれ二通りの終わり方。</strong>
           次の表の 4 つの層のそれぞれにおいて、有効性は、issuer または
-          [=Originator=] による DNS 上の行為によって終わるか、文書が発行し直され
+          [=Originator=] による DNS 上の行為によって終わるか、[=Profile Document=] が発行し直され
           ないまま期限切れになることによって終わる。
         </p>
         <table class="simple">
@@ -2511,7 +2533,7 @@
         <p>
           <strong>issuer への要件。</strong>
           issuer は次の要件を満たす。これらの要件は、
-          自らの日付の上で有効な文書が常に検証可能であり続けるようにする。
+          自らの日付の上で有効な署名済みデータが常に検証可能であり続けるようにする。
         </p>
         <ul>
           <li>[=Profile Annotation Issuer=] は、[=Profile Annotation=] に、
@@ -2528,7 +2550,7 @@
           </li>
 
           <li>issuer は、[=Key Identifier=] を自らの [=Issuer Key Record=] に、
-            その鍵で署名した revoke していない文書のうち、有効である残りの期間が
+            その鍵で署名した revoke していないもののうち、有効である残りの期間が
             最も長いものの分、および <a href="#originator-key-records"></a> の
             [=retention margin=] の分だけは残さなければならない (MUST)。例外は、
             compromise されたために取り除かれた鍵である
@@ -2536,7 +2558,7 @@
           </li>
           <li>
             <p>
-              issuer は、あるレコードに依存する文書を発行する前に、そのレコード
+              issuer は、あるレコードに依存する署名済みデータを発行する前に、そのレコード
               を公開しなければならず (MUST)、その二つの間に一定の期間を置かな
               ければならない (MUST)。さもなければ、[=Verifier=] がそのレコードを
               欠いた応答をキャッシュに持っているかもしれないからである。その期間は、名前が新しい場合は zone の negative
@@ -2566,7 +2588,7 @@
           <strong>zone の RRSIG の有効期間。</strong>
           zone の RRSIG の有効期間は、その zone の RRSIG レコード、したがって
           それらが署名する DNS の応答に拠ってよい期間である。RRSIG の有効期間は
-          zone の性質で、署名された文書の性質ではなく、応答（その中には不在の
+          zone の性質で、署名済みデータの性質ではなく、応答（その中には不在の
           証明もある）が replay されうる長さだけを抑える。本文書は、zone の RRSIG の有効期間について何も要求しない。
           <a href="#security-revocation-windows"></a> が代償を述べるその窓を、
           値を求める対象としてではなく、与えられた限界として扱う。その期間を
@@ -2616,18 +2638,18 @@
             <a href="#namespace"></a> のレコード型を取得できる DNS クライアント。</li>
         </ul>
         <p>
-          <strong>あらかじめ持つ文書。</strong>
+          <strong>あらかじめ持つ Profile Documents。</strong>
           [=Verifier=] は、[=Issuer Accreditations=] と issuer の
           [=Core Profiles=] をあらかじめ持っていてもよい (MAY)。しかし、それら
           を必須としてはならない (MUST NOT)。
         </p>
-        <div class="note" title="あらかじめ持つ文書が与えるもの">
+        <div class="note" title="あらかじめ持つ Profile Documents が与えるもの">
           この手続きが
           [=Root Core Profiles=] を超えて必要とするものは [=Originator Profile Bundle=] で届く。
-          あらかじめ持つ文書は [=Verifier=] の問い合わせを省くだけで、それ以上のことはしない。
+          あらかじめ持つ [=Profile Documents=] は [=Verifier=] の問い合わせを省くだけで、それ以上のことはしない。
           <a href="#chain-verification"></a> が求めるとおり、
-          [=Accreditation Chain=] は [=Originator Profile Bundle=] の文書だけから検証されるので、
-          あらかじめ持つ文書が、[=Originator Profile Bundle=] に欠けている段を補うことはない。
+          [=Accreditation Chain=] は [=Originator Profile Bundle=] の [=Profile Documents=] だけから検証されるので、
+          あらかじめ持つ [=Profile Document=] が、[=Originator Profile Bundle=] に欠けている段を補うことはない。
         </div>
       </section>
 
@@ -2672,7 +2694,7 @@
         </p>
         <p>
           <strong>問い合わせの前のローカルな検証。</strong>
-          [=Verifier=] は、[=Originator Profile Bundle=] の文書から取った名前について、その文書の
+          [=Verifier=] は、[=Originator Profile Bundle=] の [=Profile Document=] から取った名前について、その [=Profile Document=] の
           署名を、自らが受け入れる [=Root Core Profile=] で終わる
           [=Accreditation Chain=] を通じて検証し終えるまでは、DNS の問い合わせを
           発してはならない (MUST NOT)。[=Verifier=] は、さらに、DNS の
@@ -2689,7 +2711,7 @@
             および [=Core Profile=] や annotation が今なお有効かどうかだけである。
           </p>
           <p>
-            [=Content Attestation=] の検査はローカルで済む。それは、本物でない
+            [=Content Attestation=] の検査はローカルで済む。それは、署名がローカルに検証できない
             [=Content Attestation=] が、その横の [=Core Profile=] と
             [=Accreditation Chains=] が本物である場合でも、たとえばそれらが別の
             [=Originator Profile Bundle=] から写されたものである場合でも、
@@ -2698,7 +2720,7 @@
         </div>
         <p>
           <strong>並行する問い合わせ。</strong>
-          [=Verifier=] は、検証し終えた文書から導かれる問い合わせを並行して
+          [=Verifier=] は、検証し終えた署名済みデータから導かれる問い合わせを並行して
           発してよい (MAY)。それらは互いに依存しない。
           [=Presented Identity=] そのものは [=Originator Profile Bundle=]
           からではなく配送チャネルから来るが、
@@ -2746,7 +2768,7 @@
         <p>
           <strong>上限 4 と 5 での数え方。</strong>
           上限 4 と上限 5 は、[=Originator Profile Bundle=] が運ぶその種類の
-          文書をすべて、運ばれる順序で数える。[=Originator Profile Bundle=] が同じオクテット列
+          [=Profile Documents=] をすべて、運ばれる順序で数える。[=Originator Profile Bundle=] が同じオクテット列
           として複数回運ぶ文書は、どの上限に対しても 1 つと数え、一度だけ
           処理する。上限 3 の内側に
           ある [=Originator=] についての [=Issuer Accreditation=] は
@@ -2768,12 +2790,12 @@
             と同じである。</li>
           <li>上限 1: [=Accreditation Chain=] はそのようには
             切り詰められない。4 段より深い chain は検証されず、したがってその
-            末端の issuer の文書も検証されない。その issuer が
+            末端の issuer の署名済みデータも検証されない。その issuer が
             [=Core Profile Issuer=] である場合は検証が失敗し、
             [=Profile Annotation Issuer=] である場合は当該 annotation が有効で
             なくなる。</li>
-          <li>上限 4 と上限 5: どちらかを超えた文書は、この手続きが用いない文書と
-            して無視される (<a href="#originator-profile-bundle"></a>)。それ自体で検証を失敗
+          <li>上限 4 と上限 5: どちらかを超えた [=Profile Document=] は、この手続きが用いない
+            [=Profile Document=] として無視される (<a href="#originator-profile-bundle"></a>)。それ自体で検証を失敗
             させることはない。</li>
         </ul>
         <div class="note" title="順序と上限の理由">
@@ -2782,7 +2804,8 @@
           者を検証する前に問い合わせる [=Verifier=] は、[=Originator Profile Bundle=] を提示
           できる者なら誰にでも、任意の zone に、任意の数の問い合わせを、
           自らは何の費用も負わずに向けさせることになる。先にローカルで検証
-          すれば、偽造された文書は問い合わせを一つも生まない。
+          すれば、署名がローカルに検証できなかった [=Profile Document=] は
+          問い合わせを一つも生まない。
           [=Root Core Profile=] に至る chain を持たないからである。上限はさらに、
           本物の chain を持つ当事者が求めうる量を抑える。
         </p>
@@ -2839,10 +2862,10 @@
           またそれは既に上限で抑えられているからである。
         </p>
         <p>
-          上限が縛るのは文書の数であって、それらから組み立てられる chain の
+          上限が縛るのは [=Profile Documents=] の数であって、それらから組み立てられる chain の
           数ではない。ある当事者から root の側へ向かって最初に検証される
           chain は、その当事者と、root の側に残る段だけで決まるので、一度
-          求めれば使い回せる。ローカルの作業は、chain の数ではなく、文書の数と
+          求めれば使い回せる。ローカルの作業は、chain の数ではなく、[=Profile Documents=] の数と
           chain の深さで抑えられる。
         </p>
         </div>
@@ -2882,11 +2905,11 @@
           <li>
             <p>
               <strong>identity を結びつける。</strong>（[=Permitted Host
-              Record=] を参照する場合は DNS）[=Presented Identity=] が、
-              [=Core Profile=] の保持する [=Identity=] の [=Originator=] に属する
-              ことを確立する。[=Use Case Specification=] が定める規則により、
-              ドメイン名の比較は <a href="#originator-identity"></a> が規定する
-              とおりに行い、その規則が求める場合は
+              Record=] を参照する場合は DNS）[=Use Case Specification=] が
+              定める規則によって、[=Presented Identity=] が、[=Core Profile=]
+              の保持する [=Identity=] の [=Originator=] に属することを確立する。
+              その際、ドメイン名は <a href="#originator-identity"></a> が規定する
+              とおりに比較し、その規則が求める場合は
               [=Permitted Host Record=] を参照する
               (<a href="#originator-records"></a>)。
             </p>
@@ -2904,7 +2927,7 @@
             [=Use Case Specification=] が求める場合、または [=Verifier=] が
             そうすることを選んだ場合に参照し、
             <a href="#originator-records"></a> の結果を適用する。
-            [=Originator=] が pinned であったか unpinned であったか、または
+            [=Originator=] が pin されていたか、されていなかったか、または
             その [=Issuer Pinning Record=] を参照しなかったことを記録する
             (<a href="#outcome"></a>)。
           </li>
@@ -3003,19 +3026,19 @@
             <ol type="a">
               <li>それが名指す [=Identity=] が [=Core Profile=] の保持する
                 [=Identity=] であること (<a href="#originator-identity"></a>)。</li>
-              <li>その発行者がその種類を持つこと。すなわち次のいずれかが
+              <li>その issuer がその種類を持つこと。すなわち次のいずれかが
                 成り立つこと。
                 <ol type="i">
-                  <li>[=Verifier=] が、その発行者について、この annotation の
+                  <li>[=Verifier=] が、その issuer について、この annotation の
                     種類を含む種類の集合を保持する [=Issuer Accreditation=] を、
                     その accreditation の chain とともに検証する。</li>
                   <li>この annotation が [=Issuer Accreditation=] であり、
-                    [=Verifier=] が、その発行者について、
+                    [=Verifier=] が、その issuer について、
                     [=Accreditation Body=] の立場を述べる
                     [=Issuer Accreditation=] を、その accreditation の chain
                     とともに検証する。</li>
                   <li>この annotation が [=Issuer Accreditation=] であり、
-                    その発行者が、[=Verifier=] が受け入れる
+                    その issuer が、[=Verifier=] が受け入れる
                     [=Root Core Profile=] を持つ [=Root Issuer=] である
                     (<a href="#root-core-profile-and-accreditation-chain"></a>)。</li>
                 </ol>
@@ -3043,9 +3066,9 @@
               ことはない。
             </p>
             <p>
-              <strong>二つの chain。</strong>発行者がその種類を持つ根拠となる
-              [=Issuer Accreditation=] とその chain は、発行者の鍵を取る
-              registration と chain と同じでなくてよい。そのそれぞれを
+              <strong>二つの chain。</strong>issuer がその種類を持つ根拠となる
+              [=Issuer Accreditation=] とその chain は、issuer の鍵を取るときに通る
+              [=Issuer Accreditation=] と chain と同じでなくてよい。そのそれぞれを
               <a href="#chain-verification"></a> の DNS の確認とともに検証し、
               どちらかが成功しなければ、その annotation は有効でない。
             </p>
@@ -3078,7 +3101,7 @@
             [=Core Profile Issuer=] の名前についてのものであり、段取り 2 だけの
             後に続く。</li>
           <li>段取り 6 と 8 の問い合わせはいずれも、当該 issuer についての
-            段取り 2 と、その名前を取った文書の署名の検証の後に続く。
+            段取り 2 と、その名前を取った [=Profile Document=] の署名の検証の後に続く。
             [=Core Profile=] が保持する [=Originator Key Record Name=] に
             ついては、それは段取り 5 の検証である。</li>
           <li>段取り 7 が段取り 6 の応答を用いることを除けば、段取り 6 から 8 は
@@ -3094,11 +3117,11 @@
         <p>
           <strong>chain をどう検証するか。</strong>
           [=Verifier=] は、[=Accreditation Chain=] を、自らが受け入れる
-          [=Root Core Profile=] から始めて、[=Originator Profile Bundle=] の文書だけを用いて
+          [=Root Core Profile=] から始めて、[=Originator Profile Bundle=] の [=Profile Documents=] だけを用いて
           検証しなければならない (MUST)。まず最上位の [=Issuer Accreditation=] を、その
           [=Root Core Profile=] の鍵で検証し、そうして accredit された issuer の
           [=Core Profile=] から、次の [=Issuer Accreditation=] を検証する鍵を
-          取り、以下同様に、文書を検証している当の issuer に至るまで続ける。
+          取り、以下同様に、署名済みデータを検証している当の issuer に至るまで続ける。
         </p>
         <p>
           <strong>一つの Root Issuer の Root Core Profile が複数ある場合。</strong>
@@ -3127,8 +3150,9 @@
           それより root の側で [=Core Profile Issuer=] として立てられた issuer に
           よって発行されたのでなければ受け入れてはならない (MUST NOT)。
           それ以外の者が発行した [=Core Profile=] は、この手続きが用いない
-          文書として無視される (<a href="#originator-profile-bundle"></a>)。そのように発行された
-          [=Core Profile=] も、その発行者の鍵でその [=Core Profile=] の署名を
+          [=Profile Document=] として無視される (<a href="#originator-profile-bundle"></a>)。[=Root Issuer=] か、
+          そのように立てられた issuer が発行した [=Core Profile=] であっても、
+          その issuer の鍵でその [=Core Profile=] の署名を
           検証し、判断の時点においてその [=Core Profile=] が署名の有効期間の
           内側にあることを検査するまでは、用いてはならない (MUST NOT)
           (<a href="#outcome"></a>)。
@@ -3217,7 +3241,7 @@
         <p>
           <strong>キャッシュした chain。</strong>
           キャッシュした chain とは、一つの issuer について、[=Verifier=] が
-          検証したその [=Accreditation Chain=] の文書と、そのために参照した DNS
+          検証したその [=Accreditation Chain=] の [=Profile Documents=] と、そのために参照した DNS
           の応答である。それは [=Verifier=] 自身のものであり、後の検証が同じ
           問い合わせを繰り返さずに済むようにするためだけにある。
           [=Verifier=] は、検証した chain を issuer ごとにキャッシュしてよい
@@ -3228,13 +3252,13 @@
           [=Verifier=] は、その chain のために参照したレコードの time
           to live のうち最も短いものが経過した後に、キャッシュした chain を
           用いてはならない (MUST NOT)。chain の中の [=Root Core Profile=] 以外の
-          いずれかの文書の署名の有効期間が終わった後にも用いてはならない。そのような
-          文書のいずれかが覆わない判断の時点のために用いてはならない (MUST NOT)
+          いずれかの [=Profile Document=] の署名の有効期間が終わった後にも用いてはならない。そのような
+          [=Profile Document=] のいずれかが覆わない判断の時点のために用いてはならない (MUST NOT)
           (<a href="#outcome"></a>)。そのキャッシュは一回の検証より
-          長く残る記憶域に置くのがよい (SHOULD)。
+          長く残る記憶域に置くべきである (SHOULD)。
         </p>
         <div class="note" title="一回の検証より長く残るキャッシュ">
-          同じ chain が、その issuer の署名するすべての文書に役立つ。
+          同じ chain が、その issuer の署名するすべてのものに役立つ。
           キャッシュの価値は、後の検証が同じ問い合わせを繰り返さずに済むことに
           ある (<a href="#ordering-and-parallelism"></a>)。一回の検証の間しか
           残らないキャッシュでは、それが得られない。
@@ -3242,7 +3266,7 @@
         <p>
           <strong>キャッシュした chain と Originator Profile Bundle。</strong>
           キャッシュした chain は、
-          [=Originator Profile Bundle=] が運ぶ文書に代わるものではない。chain 上の issuer の
+          [=Originator Profile Bundle=] が運ぶ [=Profile Document=] に代わるものではない。chain 上の issuer の
           [=Core Profile=] で、キャッシュした chain が持つものとは別のものを
           [=Originator Profile Bundle=] が運ぶ場合、たとえばその issuer の鍵を替えている間には、
           [=Verifier=] はその段を [=Originator Profile Bundle=] が運ぶ [=Core Profile=] で検証する。
@@ -3293,6 +3317,12 @@
           どう示すかは、ここでは規定しない。
         </p>
         <p>
+          <strong>ユースケースの結果。</strong>
+          [=Use Case Specification=] は、この結論の上に自らの結果を定めることが
+          できる。そうした結果は、手続きが導くものも、上の要件のもとで
+          [=Verifier=] が報告するものも変えない。
+        </p>
+        <p>
           <strong>判断の時点。</strong>
           [=Use Case Specification=] が別に定めない限り、有効性は検証の時点で
           判断される。<a href="#procedure"></a> における署名の有効期間の
@@ -3305,9 +3335,9 @@
           <strong>署名者が書いた時刻は判断の時点にならない。</strong>
           [=Use Case Specification=] が有効性を判断する時点は、配送チャネルが
           [=Verifier=] に与えるものでなければならない (MUST)。署名者が書いた
-          時刻、たとえば文書自身の署名の有効期間の始まりや、署名の属性として保持
+          時刻、たとえば署名済みデータ自身の署名の有効期間の始まりや、署名の属性として保持
           された時刻は、有効性を判断する時点であってはならない (MUST NOT)。
-          判断される文書の持ち主がその値を選ぶからである。
+          判断される署名済みデータの持ち主がその値を選ぶからである。
         </p>
         <p>
           <strong>以前の状態は無い。</strong>
@@ -3359,7 +3389,7 @@
         までは、use case に関わる推奨値はその [=Use Case Specification=] に、
         issuer の zone の time to live、negative caching、RRSIG の有効期間に
         関わる推奨値は [[OPF-DNS]] に述べる。[=retired=] な鍵のレコードの
-        保持期間と issuer の鍵の重複期間については、推奨値は公開されていない。
+        保持期間と issuer の鍵の重なりの期間については、推奨値は公開されていない。
         どちらも下限は <a href="#revocation-model"></a> が与える。
       </p>
       <p>
@@ -3436,7 +3466,7 @@
           <tr>
             <td>issuer の鍵の重なりの期間</td>
             <td>当該 issuer</td>
-            <td>前の鍵で署名された文書が検証可能なままでいるかどうか。下からは
+            <td>前の鍵で署名されたものが検証可能なままでいるかどうか。下からは
               <a href="#revocation-model"></a> が抑える。
               <a href="#originator-key-records"></a> の [=retention margin=] を含む</td>
           </tr>
@@ -3454,7 +3484,7 @@
         [=Originator Key Record=] の time to live の内に見えるようになる。
       </div>
       <p>
-        <strong>DNS provider がしばしば設定する 2 つのパラメータ。</strong>
+        <strong>DNS プロバイダがしばしば設定する 2 つのパラメータ。</strong>
         zone の negative caching のパラメータと、その zone の RRSIG の有効期間は、
         zone について答える当事者ではなく、通常 DNS プロバイダが設定する。その 2 つを設定できない
         issuer は、自らの revocation がどれだけ早く効力を持つかも、新しい
@@ -3537,12 +3567,12 @@
         本文書が課さない要求を課してもよく (MAY)、本文書が任意としている
         ものを必須としてもよい (MAY)。[=Use Case Specification=] は、
         <a href="#terminology"></a> の用語を、そこで与えられた意味で用いる。
-        そのユースケースに固有の文書を [=Originator Profile=] に加える
-        (<a href="#terminology"></a>) [=Use Case Specification=] は、その文書が
+        そのユースケースに固有の署名済みデータを [=Originator Profile=] に加える
+        (<a href="#terminology"></a>) [=Use Case Specification=] は、それが
         何を含むか、[=Originator Profile Bundle=] がそれを運ばなければならない
         かどうか、およびそれがどのように [=Verifier=] に届くかを定義する。
-        また、それについて <a href="#procedure"></a> の手順に加える検査が
-        あれば、その検査も定義する。この手順自体は、その文書を検査しない。
+        また、それについて <a href="#procedure"></a> の手続きに加える検査が
+        あれば、その検査も定義する。この手続き自体は、それを検査しない。
       </p>
     </section>
 
@@ -3566,7 +3596,7 @@
           についての言明である
           (<a href="#dnssec-and-resolution-outcomes"></a>)。DNSSEC が無ければ、
           レコードは名前解決の経路上の誰にでも偽造され、また抑え込まれうる。
-          そして DNS は、[=Originator Profile Bundle=] の文書と
+          そして DNS は、[=Originator Profile Bundle=] の [=Profile Documents=] と
           [=Content Attestation=] が既に述べていることに何も加えない
           ことになる。したがってこの枠組みは、[=Verifier=] が自ら validation
           state を確立していないレコードから、いかなる保証も得ない。
@@ -3734,16 +3764,16 @@
       <section id="security-resource-exhaustion">
         <h3>資源の枯渇と増幅</h3>
         <p>
-          [=Verifier=] が問い合わせる名前は [=Originator Profile Bundle=] の文書から取られる。
+          [=Verifier=] が問い合わせる名前は [=Originator Profile Bundle=] の [=Profile Documents=] から取られる。
           本文書が定めているのは <code>_op</code> の下の label だけであり、
-          その接尾辞は、当該文書が主張する issuer の名前である。したがって、
+          その接尾辞は、当該 [=Profile Document=] が主張する issuer の名前である。したがって、
           [=Originator Profile Bundle=] を [=Verifier=] の前に差し出せる者は誰でも、それが
-          どの zone に、何回問い合わせるかを選べてしまう。これによって害を
+          どの zone に、いくつの zone に問い合わせるかを選べてしまう。これによって害を
           受けうる当事者は 3 者あり、本仕様はそのそれぞれに別のしかたで答える。
         </p>
         <p>
           <strong>第三者の zone に対する、反射による害。</strong>被害者の名前を
-          偽造した文書の issuer として書き、それを多数の [=Verifiers=] に
+          偽造した [=Profile Document=] の issuer として書き、それを多数の [=Verifiers=] に
           見せる攻撃者は、そのそれぞれに
           <code>_issuer-key._op.&lt;victim&gt;</code> を問い合わせさせることになる。
           問い合わせを送るのは [=Verifiers=] の resolver であり、その送信元
@@ -3764,19 +3794,23 @@
           <a href="#ordering-and-parallelism"></a> の二つの要求がこれに答える。
         </p>
         <p>
-          一つめは順序である。[=Verifier=] は、文書から取った名前を、その文書の
+          一つめは順序である。[=Verifier=] は、[=Profile Document=] から取った名前を、その [=Profile Document=] の
           署名が、自らの受け入れる [=Root Core Profile=] で終わる
           [=Accreditation Chain=] を通じて検証されるまでは問い合わせない。
           これが可能なのは、chain が [=Originator Profile Bundle=] の中にあり、どの署名も検証の
-          ために DNS を必要としないからである。偽造された文書はそのような
+          ために DNS を必要としないからである。署名がローカルに検証できなかった
+          [=Profile Document=] はそのような
           chain を持たないので、問い合わせを一つも生まない。それが
           [=Verifier=] に強いるのは署名の検証であり、これはローカルな費用で
-          ある。
+          ある。それを挙げていた [=Issuer Key Record=] や
+          [=Originator Key Record=] から後に取り除かれた鍵で署名された、偽造された
+          [=Profile Document=] は、ローカルには検証でき、そのような chain を持ち、
+          問い合わせで捕まる。それを作るには、issuer がかつて使った鍵が要る。
         </p>
         <p>
-          偽造された [=Content Attestation=] を、別の [=Originator Profile Bundle=] から
+          攻撃者は、署名がローカルに検証できない [=Content Attestation=] を、別の [=Originator Profile Bundle=] から
           写した本物の [=Core Profile=] と本物の [=Accreditation Chains=] の
-          横に置くことはできる。それが問い合わせを引き起こさないのは、
+          横に置くことができる。それが問い合わせを引き起こさないのは、
           [=Verifier=] がどの問い合わせよりも前に attestation 自身の署名を
           検証するからである (<a href="#ordering-and-parallelism"></a>)。
           そうしない [=Verifier=] は本物の issuer の名前を問い合わせることに
@@ -3802,7 +3836,7 @@
         <p>
           この順序は、これを得るために変えられた。設計の以前の版は、署名の
           検証と並行して問い合わせを発することを許していた。そのため、偽造
-          された文書が名前ごとに問い合わせ 1 回を生み、接尾辞は攻撃者が選ぶ
+          された [=Profile Document=] が名前ごとに問い合わせ 1 回を生み、接尾辞は攻撃者が選ぶ
           ものになっていた。
         </p>
         <p>
@@ -3811,18 +3845,18 @@
           問い合わせもそれに含まれる。その名前は [=Core Profile=] が運ぶ
           [=Identity=] から組み立てられるからである。それはミリ秒の単位である。chain の
           ローカルな検証は速いからである。この分析は chain が [=Originator Profile Bundle=] の
-          中にあることを前提としている。まだ検証していない文書に基づいて、
+          中にあることを前提としている。まだ検証していない [=Profile Document=] に基づいて、
           chain の一部を DNS でもほかの手段でも [=Verifier=] に取りに行かせる
           [=Use Case Specification=] は、検証されていない名前への要求を
           再び持ち込むことになり、この分析をやり直さなければならない。
         </p>
         <p>
-          <strong>本物の文書に対する、押し出しによる害。</strong>上限は、
-          署名を検証する前に [=Originator Profile Bundle=] の順序で文書を数える。したがって、
-          本物の文書より前に文書を置ける当事者、たとえば [=Originator Profile Bundle=] を中継
-          したり書き換えたりする当事者は、本物の文書を上限の外へ押し出し、
+          <strong>本物の Profile Document に対する、押し出しによる害。</strong>上限は、
+          署名を検証する前に [=Originator Profile Bundle=] の順序で [=Profile Documents=] を数える。したがって、
+          本物のものより前に [=Profile Documents=] を置ける当事者、たとえば [=Originator Profile Bundle=] を中継
+          したり書き換えたりする当事者は、本物のものを上限の外へ押し出し、
           検証を失敗させたり annotation を有効でなくしたりできる。そのような
-          当事者は本物の文書を取り除くこともできるので、上限がその当事者に
+          当事者は本物の [=Profile Documents=] を取り除くこともできるので、上限がその当事者に
           新しい能力を与えることはない。それが得るのは拒否であって、偽の
           結果では決してない。
         </p>
@@ -3840,7 +3874,7 @@
         <p>
           同じキャッシュは、新しく公開された名前を、その
           zone の negative caching の期間が過ぎるまで見えなくする。
-          <a href="#originator-key-records"></a> が、その名前を保持する文書を発行する前に
+          <a href="#originator-key-records"></a> が、その名前を保持する [=Profile Document=] を発行する前に
           issuer に待たせるのはこのためである。<a href="#namespace"></a> は、
           不在が <span class="dns-state">Secure</span> な証明になるよう、zone を Opt-Out なしで署名することを
           求める。NSEC と NSEC3 のどちらで署名するかは選択の問題であり、それに
@@ -3856,7 +3890,7 @@
         <h3>Revocation の遅れと replay の窓</h3>
         <p>
           この枠組みにおける revocation は即座ではなく、その遅れは、revoke する
-          当事者がしばしば設定できないパラメータによって抑えられる
+          当事者が設定しないことの多いパラメータによって抑えられる
           (<a href="#time-parameters"></a>)。そこから 3 つの窓が生じる。
         </p>
         <ul>
@@ -3889,10 +3923,16 @@
             その後に取り除かれた record set や、[=Revocation Record=] が公開
             される前に作られた不在の証明である。その窓は当該 zone の
             RRSIG の有効期間であり、プロバイダはこれを日や週の単位に設定するのが普通
-            である。その内側では、攻撃者が到達できる [=Verifier=] から
+            である。応答を自ら検証せず validating resolver に頼る [=Verifier=]
+            (<a href="#dnssec-and-resolution-outcomes"></a>) では、窓は、その
+            resolver が署名を確かめるときに見込むクロックのずれの分だけ長くなる。
+            その長さは resolver によるものであり、運用の規則がよく使われる 1 つに
+            ついて述べている [[?OPF-OPS]]。
+            窓の内側では、攻撃者が到達できる [=Verifier=] から
             revocation を隠せる。この攻撃には経路上の位置が要り、その効果は
-            署名とともに終わる。
+            窓とともに終わる。
           </li>
+
           <li>
             <strong>古い応答。</strong>権威サーバに到達できない間、古いデータ
             を提供する resolver [[?RFC8767]] は、取り除かれた record set を
@@ -3906,7 +3946,7 @@
           知った issuer は、いずれの窓が動き出すよりも前に、その変更を公開
           しなければならず、本文書はその時間を何も抑えていない。[=Verifier=] に対する
           キャッシュの上限 (<a href="#caching"></a>) は、これらの窓を zone の
-          パラメータが許すかぎり短く保つためのものである。文書や応答をそれ
+          パラメータが許すかぎり短く保つためのものである。署名済みデータや応答をそれ
           より長く保持する [=Verifier=] は、自らの遅れをそこに加えることに
           なる。
         </p>
@@ -3971,7 +4011,7 @@
         </p>
         <p>
           <strong>issuer の鍵。</strong>issuer の [=Issuer Key Record=] にある鍵の
-          compromise は、その鍵が署名したすべての文書に及ぶ。
+          compromise は、その鍵が署名したすべてのものに及ぶ。
           [=Core Profile Issuer=] であればそのすべての [=Core Profile=]
           （[=Root Issuer=] が発行したものを含む）に、
           [=Profile Annotation Issuer=] であればそのすべての
@@ -3986,15 +4026,15 @@
           <li>当該 issuer が、自らの [=Issuer Key Record=] からその鍵を取り除く。
             それで署名されたすべての署名は、その record set の time to live の
             内側で <a href="#issuer-key-record"></a> の検査を通らなくなる。</li>
-          <li>侵害された issuer の [=Issuer Accreditation=] を発行した issuer、
+          <li>compromise された issuer の [=Issuer Accreditation=] を発行した issuer、
             すなわちその [=parent issuer=] が、その accreditation の
             [=Revocation Record=] を公開する。
             その issuer を通るすべての [=Accreditation Chain=] が通らなくなる。
             <a href="#chain-verification"></a> が chain の最後の段だけでなく
             各段の revocation を検査するのはこのためである。その検査が無ければ、
             この手段は効力を持たない。</li>
-          <li>当該 issuer が、影響を受けるすべての文書を新しい鍵で発行し直し、
-            新しい文書が、[=Use Case Specification=] の定めるところにより
+          <li>当該 issuer が、影響を受けるすべてのものを新しい鍵で発行し直し、
+            発行し直したものが、[=Use Case Specification=] の定めるところにより
             [=Verifiers=] に届く。</li>
         </ol>
         <p>
@@ -4020,10 +4060,24 @@
           [=Issuer Key Record=] からの鍵の除去は
           [=Root Core Profile=] にも当てはまる。その [=Root Issuer=] も、他の issuer と
           同じく [=Issuer Key Record=] を公開するからである。compromise された鍵を
-          そのレコードから取り除けば、その鍵で署名されたすべての文書が
+          そのレコードから取り除けば、その鍵で署名されたすべてのものが
           DNS のキャッシュの時間の内側で通らなくなる。
           その間に、[=Root Core Profile=] の置き換えが、検証ソフトウェアが配布される
           経路を通じて進む。
+        </p>
+        <p>
+          <strong>署名から明かされる鍵。</strong>[=Profile Documents=] と
+          [=Content Attestations=] の署名は公開されており、誰でも集められる。
+          多くの署名アルゴリズムでは、署名ごとに、その署名だけの秘密の値を使って
+          署名を作る。その値が予測できる、偏っている、または繰り返すと、署名を
+          集めた者は、署名者に触れることなく、署名から [=Signing Key=] を
+          割り出せることがある。署名を見ても、その値がどう作られたかは分からない。
+          したがって [=Verifier=] はそのような署名を他の署名と見分けられず、その鍵は
+          compromise された鍵として扱われ、[=Issuer Key Record=] または、その鍵を
+          載せている [=Originator Key Records=] から取り除かれる。値を乱数源だけに
+          頼らずに作る方法、すなわち鍵とメッセージから導く方法や、それらを乱数の
+          入力に混ぜる方法を使えば、乱数源の不備があっても鍵は明かされない。値を
+          どう作るかは、運用文書 [[?OPF-OPS]] の扱う事柄である。
         </p>
       </section>
 
@@ -4037,7 +4091,7 @@
           よい issuer はどれかを述べることを可能にする。これにより、他の
           issuer からの profile は <a href="#originator-records"></a> で
           通らなくなる。またこれは、[=Originator=] が自らの条件で issuer を
-          変えることを可能にし、否定の形では、[=Core Profile Issuer=] の助けなしに自らの profile
+          変えることを可能にし、denying form では、[=Core Profile Issuer=] の助けなしに自らの profile
           を止めることを可能にする。本文書は、これらのいずれも
           [=Originator=] に求めていない。レコードが不在であれば、
           [=Verifier=] は pin されていない道を進む。
@@ -4111,8 +4165,8 @@
                 の際の期限と報告義務、</li>
               <li>その zone のキャッシュと署名のパラメータ、</li>
               <li>誤った発行に対する手立て、</li>
-              <li>そして [=Issuer Accreditation=] の失効に
-                issuer 自身の登録の終わりが伴うこと。
+              <li>そして issuer 自身の登録の終わりに、その
+                [=Issuer Accreditation=] の revocation が伴うこと。
                 <a href="#chain-verification"></a> は issuer の
                 [=Originator Key Records=] を参照しないことで、これに依っている。</li>
             </ul>
@@ -4165,9 +4219,9 @@
           [=Recipient=] が問うたかは知り得ない。問い合わせは resolver から
           来るからである。[=Profile Annotation Issuer=] も、自らの annotation
           について同じことを知る。[=Accreditation Chain=] のための問い合わせが、
-          その途中の issuer に伝えるのは、chain の始まる issuer の何らかの文書が検証
+          その途中の issuer に伝えるのは、chain の始まる issuer の何らかの署名済みデータが検証
           された、ということだけである。chain は、その issuer の署名する
-          すべての文書について同じであり、また、すべての中で最もよくキャッシュ
+          すべてのものについて同じであり、また、すべての中で最もよくキャッシュ
           されるからである。
         </p>
         <p>
@@ -4201,7 +4255,7 @@
       <section id="privacy-what-cannot-be-asked">
         <h3>DNS に問えないこと</h3>
         <p>
-          レコードの名前は文書によって運ばれるのであって [=Identity=] から導かれる
+          レコードの名前は [=Profile Documents=] によって運ばれるのであって [=Identity=] から導かれる
           ことは決してないので、[=Core Profile=] を持たない当事者は、ある
           [=Originator=] が登録されているか、どの issuer に登録されているかを
           DNS に問うことができない。また [=Profile Annotation=] を持たない
@@ -4213,8 +4267,11 @@
         <p>
           同じ性質から、[=Verifier=] は、与えられていない文書に
           ついて問い合わせを発せず、<a href="#ordering-and-parallelism"></a> に
-          より、署名を検証していない文書についても発しない。偽造した文書を
-          提示した当事者は、それが調べられたかどうかを DNS から何も知り得ない。
+          より、署名を検証していない [=Profile Document=] についても発しない。
+          そこでの推奨に従うなら、[=Content Attestation=] の署名を検証し終える
+          までも、問い合わせを発しない。したがって、署名がローカルに検証できなかった
+          [=Profile Document=] または [=Content Attestation=] を提示した
+          当事者は、それが調べられたかどうかを DNS から何も知り得ない。
         </p>
         <p>
           その代償は、第三者が issuer の登録を DNS だけから監査できないこと
@@ -4240,7 +4297,7 @@
       <h2>IANA Considerations</h2>
       <p>
         本文書は自らの登録を何も要請せず、本文書が依存する登録は [[OPF-DNS]]
-        が要請する。文書の
+        が要請する。署名済みデータの
         配送の形が独自の登録（メッセージのパートのメディア型など）を要する
         [=Use Case Specification=] は、その登録を自身で要請する。
       </p>
@@ -4251,7 +4308,7 @@
       <p>
         この附属書は、一つの通した例を与える。[=Originator=]、
         [=Core Profile Issuer=]、二つの [=Profile Annotation Issuers=] の
-        zone の内容、[=Originator Profile Bundle=] の文書と
+        zone の内容、[=Originator Profile Bundle=] の [=Profile Documents=] と
         [=Content Attestation=] が何を保持するか、そして
         <a href="#procedure"></a> の各段取りにおける問い合わせとその結果で
         ある。名前、[=record label=]、digest は架空のものであり、digest は
@@ -4376,7 +4433,7 @@ _issuer-key._op.factcheck.example.     3600  IN  TLSA  3 1 1 ( 8c40...pa2-key-sp
       </section>
 
       <section id="examples-documents">
-        <h3>文書が何を保持するか</h3>
+        <h3>署名済みデータが何を保持するか</h3>
         <p>
           [=Originator Profile Bundle=] と [=Content Attestation=] は
           次のものを保持する。各プロパティは、ある直列化に
@@ -4385,7 +4442,7 @@ _issuer-key._op.factcheck.example.     3600  IN  TLSA  3 1 1 ( 8c40...pa2-key-sp
         </p>
         <table class="simple">
           <thead>
-            <tr><th>文書</th><th>ここで保持するもの</th></tr>
+            <tr><th>署名済みデータ</th><th>ここで保持するもの</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -4457,7 +4514,7 @@ _issuer-key._op.factcheck.example.     3600  IN  TLSA  3 1 1 ( 8c40...pa2-key-sp
               <td>2 chain をローカルに検証する</td>
               <td>無し</td>
               <td>三つの chain はいずれも、[=Verifier=] が受け入れる
-                [=Root Core Profile=] まで検証される。これが成功するまで、文書が
+                [=Root Core Profile=] まで検証される。これが成功するまで、[=Profile Documents=] が
                 保持するどの名前についても問い合わせは発しない</td>
             </tr>
             <tr>
@@ -4547,6 +4604,123 @@ _issuer-key._op.factcheck.example.     3600  IN  TLSA  3 1 1 ( 8c40...pa2-key-sp
           段取り 7 は問い合わせを発さず、この例では段取り 3 も発しない
           (<a href="#ordering-and-parallelism"></a>)。
         </p>
+      </section>
+    </section>
+
+    <section id="changes" class="appendix informative">
+      <h2>変更点</h2>
+      <section id="changes-0.3-0.4">
+        <h3>v0.3 から v0.4 への変更点</h3>
+        <ul>
+          <li>[=Originator Profile=] を構成する署名済みデータと
+            [=Root Core Profile=] を言う語として、[=Profile Document=] を定義した。
+            本文でそれらを "documents" と言っていた所は、この語を用いる
+            (<a href="#terminology-core"></a>)。</li>
+          <li>[=Signed Data from Originator=] の定義に、次のことを書いた。それぞれは
+            [=Profile Document=] であるか、[=Originator Profile=] の外にある署名済みデータで
+            ある。[=Use Case Specification=] は独自の種類を定められる。署名を
+            [=Verifier=] が受け入れないものも、偽造されたものとして、その種類の名前で
+            呼ぶ。もう受け入れられない鍵でしか検証できないものも、これに含まれる
+            (<a href="#terminology-core"></a>)。</li>
+          <li>chain を持たない署名済みデータは問い合わせを生まない、という記述の主語を、
+            署名がローカルに検証できない [=Profile Document=] または
+            [=Content Attestation=] にした。また、[=Issuer Key Record=] または
+            [=Originator Key Record=] から後に取り除かれた鍵で署名された、偽造された
+            [=Profile Document=] は、問い合わせを生み、それによって見つかる、という
+            1 文を足した
+            (<a href="#ordering-and-parallelism"></a>、
+            <a href="#security-resource-exhaustion"></a>、
+            <a href="#privacy-what-cannot-be-asked"></a>)。</li>
+          <li>署名済みデータを提示した者は、それが調べられたかどうかを DNS から何も
+            知り得ない、という記述が、[=Content Attestation=] も覆うようになった。
+            これは、<a href="#ordering-and-parallelism"></a> が推奨するとおり、
+            問い合わせの前に [=Content Attestation=] の署名を検証する [=Verifier=]
+            についてである
+            (<a href="#privacy-what-cannot-be-asked"></a>)。</li>
+          <li>validating resolver に頼る [=Verifier=] にとって、replay の窓は、その
+            resolver が許す clock skew の分だけ長い、と書いた
+            (<a href="#security-revocation-windows"></a>)。</li>
+          <li>署名ごとに作る秘密の値が弱いときに、署名から [=Signing Key=] が
+            明かされることについての段を足した
+            (<a href="#security-key-compromise"></a>)。</li>
+          <li>[=Use Case Specification=] が結論の上に定める独自の結果についての段を
+            足した (<a href="#outcome"></a>)。</li>
+          <li>[=Use Case Specification=] と [=Validated Attribute=] の定義が、署名済み
+            データを言うようになった。[=Originator Profile=] に伴う署名済みデータと、
+            [=Validated Attribute=] を運ぶ署名済みデータである
+            (<a href="#terminology-core"></a>)。</li>
+          <li>レコードに digest を置くことについての note に、[=Verifier=] はすべての
+            鍵を [=Core Profile=] から取る、と書いた
+            (<a href="#key-identifier"></a>)。</li>
+          <li><code>_op</code> の直下のラベルは、その名前がどの種類のレコードを持つかを
+            言う、と書いた (<a href="#namespace"></a>)。</li>
+          <li>全体にわたる、言い回しの直し。</li>
+        </ul>
+      </section>
+      <section id="changes-0.2-0.3">
+        <h3>v0.2 から v0.3 への変更点</h3>
+        <ul>
+          <li>本文書は [[OPF-DNS]] の版 -01 を引く。レコードが DNS でどう表されるか、すなわち
+            レコードの型、欄、テキストの構文は、いまはそこだけが定める。
+            本文書は、各レコードの意味、誰が公開するか、[=Verifier=] がその有無を
+            どう判断するかを述べ、表し方は <a href="#namespace"></a> の表と例にだけ
+            示す (<a href="#scope"></a>、
+            <a href="#relationship-to-other-documents"></a>、
+            <a href="#namespace"></a>)。</li>
+          <li>[=Issuer Key Record=] と [=Originator Key Records=] は TLSA の record
+            set である。OPKEY のレコード型はもう用いない
+            (<a href="#namespace"></a>、<a href="#issuer-key-record"></a>、
+            <a href="#originator-key-records"></a>)。</li>
+          <li>移行期の公開の節を、[=Verifier=] の移行期の形への fallback とともに
+            取り除いた (<a href="#dns-layer"></a>、
+            <a href="#verifier-prerequisites"></a>)。</li>
+          <li>[=Issuer Pinning Record=] は SVCB の record set ではなく TXT レコードに
+            なった。その 2 つの形、すなわち許される [=Core Profile Issuer=] を名指す
+            形と、[=Originator=] が [=Originator Profile=] を持たないことを宣言する
+            形は、役割で呼ぶ。AliasMode の target と <code>mandatory</code> パラメータ
+            についての規則は取り除いた。[[OPF-DNS]] が [=Issuer Pinning Record=] の
+            レコードと読まないレコードは無視され、それを 1 つも持たない
+            <span class="dns-state">Secure</span> な record set は、[=Originator=] を
+            pin されていないままにする (<a href="#originator-records"></a>)。</li>
+          <li>[=Permitted Host Record=] と [=Revocation Record=] の形は [[OPF-DNS]] が
+            定めるものである。各 record set が 1 つの character-string の TXT
+            レコードを 1 つ持つ、という記述は取り除いた
+            (<a href="#originator-records"></a>、
+            <a href="#revocation-records"></a>)。</li>
+          <li>[=Originator=] は、どのラベルもアンダースコアで始まらない名前に、
+            wildcard も含めて、[=Permitted Host Record=] の形の TXT レコード、または
+            [=Issuer Pinning Record=] の版のタグで始まる TXT レコードを公開することを
+            禁じられるようになった (<a href="#namespace"></a>、
+            <a href="#originator-records"></a>)。</li>
+          <li>[=Verifier=] が無視するレコードの例と、不在と読む record set の例を、
+            wildcard から合成されたレコードではなく、他のプロトコルのレコードにした
+            (<a href="#originator-records"></a>)。</li>
+          <li>手続きの段取り 7 で、[=Content Attestation=] がその
+            署名の有効期間の内にあることを検査する
+            (<a href="#procedure"></a>、
+            <a href="#examples-procedure"></a>)。</li>
+          <li>chain が終わる [=Root Core Profile=] は [=Verifier=] が持つものである。
+            [=Originator Profile Bundle=] はそれを運ばなくてよく、運んだものは
+            用いられず、持っているものと同じものは上限 4 に数えない
+            (<a href="#originator-profile-bundle"></a>、
+            <a href="#root-core-profile-and-accreditation-chain"></a>、
+            <a href="#ordering-and-parallelism"></a>)。</li>
+          <li>[=Originator Key Record=] の鍵についての [=Verifier=] の規則は、その
+            レコードを参照する所、すなわち手続きの段取り 6 で効き、
+            [=Accreditation Chain=] の段では効かない、と書いた
+            (<a href="#originator-key-records"></a>、
+            <a href="#root-core-profile-and-accreditation-chain"></a>)。</li>
+          <li>IANA Considerations を、[[OPF-DNS]] で要求する登録への参照に縮めた
+            (<a href="#registrations"></a>)。</li>
+          <li>例は、[=Issuer Pinning Record=] の版のタグ <code>v=oppin1</code> を
+            含め、[[OPF-DNS]] -01 の TLSA と TXT のレコードを用いる
+            (<a href="#examples"></a>)。</li>
+          <li>全体にわたる、言い回しの直し。</li>
+        </ul>
+      </section>
+      <section id="changes-initial">
+        <h3>最初の版</h3>
+        <p>v0.2 が本文書の最初の版である。</p>
       </section>
     </section>
 
