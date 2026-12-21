@@ -27,6 +27,7 @@ Originator Profile では、発行や検証のために以下のツールとガ�
 
 - OP Inspector
 - Content Attestation Server Playground
+- OPCA CLI(CA Client)
 - OPVC CLI
 - WordPress プラグイン (CA Manager)
 - Debugger
