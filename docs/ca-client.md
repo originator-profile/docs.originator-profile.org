@@ -17,7 +17,7 @@ CA Client で発行する CA の種別は [Article](./opb/ca-model/article.md) �
 [CA Client が対応するバージョンの Node.js](https://github.com/originator-profile/originator-profile/tree/main/packages/ca-client#environment) を用意したうえで、プロジェクトルートにインストールします。
 
 ```sh
-npm install --save-dev @originator-profile/ca-client@0.8.0-beta.2
+npm install --save-dev @originator-profile/ca-client@latest
 ```
 
 ### 動作確認
@@ -68,14 +68,14 @@ npx opca init
   "publicDir": "public",
   "selectors": [
     {
-      "match": "^/articles/",
+      "path": "/articles/**",
       "selector": "article [itemprop='headline'], article [itemprop='articleBody']"
     }
   ],
   "externalResources": [
     {
-      "selector": "[itemprop='articleBody'] img[src]",
-      "identifyBy": "cssSelector"
+      "path": "/articles/**",
+      "selector": "[itemprop='articleBody'] img[src]"
     }
   ],
   "exclude": ["/articles/preview-*"],
@@ -85,32 +85,28 @@ npx opca init
 }
 ```
 
-| 項目                | 区分 | 設定内容                                                                                                                                                                                                                                                                                                                                       |
-| ------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `issuer`            | 必須 | CA サーバーに登録した発行者の OP ID（例: `dns:example.com`）。                                                                                                                                                                                                                                                                                 |
-| `origins`           | 任意 | 公開先のオリジン一覧（パスなし）。省略時は各ページの `canonical` または `og:url` に絶対 URL が必要です。                                                                                                                                                                                                                                       |
-| `distDir`           | 任意 | ビルド済み HTML の出力先。省略時は `dist/`。                                                                                                                                                                                                                                                                                                   |
-| `publicDir`         | 任意 | CAS の保存先。ビルド時に中身が `distDir` にコピーされるディレクトリ。省略時は `public/`。                                                                                                                                                                                                                                                      |
-| `selectors`         | 必須 | 署名対象を選ぶルールを 1 件以上指定します。最初に一致したルールを使います。対象を安定して特定できる CSS セレクターが推奨されます。[OPB「Text within DOM Integrity」](./opb/content-integrity-descriptor/text.md#プロパティ)<ul><li>`selector`（必須）: 対象を選ぶ CSS セレクター</li><li>`match`（任意）: ページのパスを絞るパターン</li></ul> |
-| `externalResources` | 任意 | 署名する画像や動画などを選ぶ[外部リソースの設定](#external-resources)。省略時または空配列 `[]` の場合、外部リソースは署名対象に含まれません。                                                                                                                                                                                                  |
-| `exclude`           | 任意 | 署名対象から除外するページのパスパターン。                                                                                                                                                                                                                                                                                                     |
-| `cas.path`          | 任意 | HTML から CAS を参照するパスのひな形。指定する場合は `{path}` が必須です。                                                                                                                                                                                                                                                                     |
-| `defaults.author`   | 任意 | ページに著者のメタ情報がない場合に使う著者名の配列。                                                                                                                                                                                                                                                                                           |
-| `defaults.editor`   | 任意 | ページに編集者のメタ情報がない場合に使う編集者名の配列。                                                                                                                                                                                                                                                                                       |
-| `defaults.genre`    | 任意 | ページにジャンルのメタ情報がない場合に使うジャンル名。                                                                                                                                                                                                                                                                                         |
+| 項目                | 区分 | 設定内容                                                                                                          |
+| ------------------- | ---- | ----------------------------------------------------------------------------------------------------------------- |
+| `issuer`            | 必須 | CA サーバーに登録した発行者の OP ID（例: `dns:example.com`）。                                                    |
+| `origins`           | 任意 | 公開先のオリジン一覧（パスなし）。省略時は各ページの `canonical` または `og:url` に絶対 URL が必要です。          |
+| `distDir`           | 任意 | ビルド済み HTML の出力先。省略時は `dist/`。                                                                      |
+| `publicDir`         | 任意 | CAS の保存先。ビルド時に中身が `distDir` にコピーされるディレクトリ。省略時は `public/`。                         |
+| `selectors`         | 必須 | 本文の署名対象を選ぶルールを 1 件以上指定します。ページに最初に一致したルールを使います。                         |
+| `externalResources` | 任意 | 署名する画像や動画などを選ぶ[外部リソースの設定](#external-resources)。省略した場合、外部リソースは署名しません。 |
+| `exclude`           | 任意 | 署名対象から除外するページのパスを glob パターンで指定します。                                                    |
+| `cas.path`          | 任意 | HTML から CAS を参照するパスのひな形。省略時は `/cas/{path}.cas.json`。                                           |
+| `defaults.author`   | 任意 | ページに著者のメタ情報がない場合に使う著者名の配列。                                                              |
+| `defaults.editor`   | 任意 | ページに編集者のメタ情報がない場合に使う編集者名の配列。                                                          |
+| `defaults.genre`    | 任意 | ページにジャンルのメタ情報がない場合に使うジャンル名。                                                            |
 
-#### 外部リソースの設定 {#external-resources}
+`selectors` と `externalResources` のルールには、次の項目を指定します。
 
-`externalResources` には、署名対象を選ぶルールを配列で指定します。上の例では、記事本文内の画像を署名対象にしています。
+| 項目       | 区分 | 設定内容                                                                             |
+| ---------- | ---- | ------------------------------------------------------------------------------------ |
+| `selector` | 必須 | 署名対象の HTML 要素を選ぶ CSS セレクター。                                          |
+| `path`     | 任意 | 署名対象のファイルパスを glob パターンで指定します。省略時は全ページに適用します。 |
 
-| 項目         | 区分 | 設定内容                                                                                       |
-| ------------ | ---- | ---------------------------------------------------------------------------------------------- |
-| `selector`   | 必須 | 署名する HTML 要素を選ぶ CSS セレクター。                                                      |
-| `match`      | 任意 | ルールを適用するページのパスに対する正規表現。省略時は全ページに適用します。                   |
-| `identifyBy` | 任意 | 検証時に要素を特定する方法。`"cssSelector"`（推奨・既定値）または `"integrity"` を指定します。 |
-
-- `"cssSelector"` の署名方式、CA に `cssSelector` と `integrity` を記録します。検証時は CSS セレクターで要素を特定するため、HTML に `integrity` 属性を付ける必要はありません。
-- `"integrity"` では、`opca inject` が HTML 要素に `integrity` 属性を書き込みます。CA には `cssSelector` を記録せず、検証時は `integrity` 属性の値で要素を特定します。
+本文の `selector` には、対象を安定して特定できる CSS セレクターを指定してください。[OPB「Text within DOM Integrity」](./opb/content-integrity-descriptor/text.md#プロパティ)
 
 ## 基本的な使い方
 
@@ -121,8 +117,6 @@ npx opca init
 ```sh
 npx opca inject
 ```
-
-`"identifyBy": "integrity"` を指定した場合は、ビルド出力内の外部リソースのハッシュを計算し、該当する要素の `integrity` 属性も追加・更新します。
 
 ### CA を発行・同期する (`sync`)
 
@@ -162,7 +156,7 @@ npx opca renew --all
 各コマンドの詳細なオプションは [README](https://github.com/originator-profile/originator-profile/tree/main/packages/ca-client#readme) を確認してください。
 
 - `opca init` — 初期設定ファイル (`ca.config.json`) を生成する
-- `opca inject` — ビルド済み HTML に CAS 参照を挿入し、必要に応じて外部リソースの `integrity` を追加・更新する
+- `opca inject` — ビルド済み HTML に CAS 参照を挿入する
 - `opca sync` — HTML と CAS を同期し、必要な CA を発行する
 - `opca renew` — 既存の CA を再署名する
 
