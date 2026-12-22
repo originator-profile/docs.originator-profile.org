@@ -106,7 +106,7 @@ npx opca init
 | `selector` | 必須 | 署名対象の HTML 要素を選ぶ CSS セレクター。                                        |
 | `path`     | 任意 | 署名対象のファイルパスを glob パターンで指定します。省略時は全ページに適用します。 |
 
-本文の `selector` には、対象を安定して特定できる CSS セレクターを指定してください。[OPB「Text within DOM Integrity」](./opb/content-integrity-descriptor/text.md#プロパティ)
+本文の `selector` には、対象を安定して特定できる CSS セレクターを指定してください。[OPB「Text within DOM Integrity」](./opb/content-integrity-descriptor/text.md#property)
 
 ## 基本的な使い方
 
