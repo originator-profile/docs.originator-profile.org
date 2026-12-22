@@ -2,7 +2,7 @@
 sidebar_position: 325
 ---
 
-# OPCA CLI(CA Client)
+# OPCA CLI (CA Client)
 
 CA Client (`@originator-profile/ca-client`) は、CA サーバーを使って [Content Attestation (CA)](./opb/ca.md) を発行し、[Content Attestation Set (CAS)](./opb/content-attestation-set.md) として公開するための Node.js パッケージおよび CLI ツールです。  
 CA Client で発行する CA の種別は [Article](./opb/ca-model/article.md) です。

@@ -27,7 +27,7 @@ Originator Profile では、発行や検証のために以下のツールとガ�
 
 - OP Inspector
 - Content Attestation Server Playground
-- OPCA CLI(CA Client)
+- OPCA CLI (CA Client)
 - OPVC CLI
 - WordPress プラグイン (CA Manager)
 - Debugger
@@ -46,9 +46,9 @@ Originator Profile では、発行や検証のために以下のツールとガ�
   テスト用にビルドされた OP Inspector を用いて検証まで行うことができます。  
   → [Content Attestation Server Playground](./playground.md)
 
-- **CA を発行したい（コンテンツへの署名）**
-  コンテンツへの Content Attestation (CA) を発行するコマンドラインツールです。
-  → [OPCA CLI(CA Client)](./ca-client.md)
+- **CA を発行したい（コンテンツへの署名）**  
+  コンテンツへの Content Attestation (CA) を発行するコマンドラインツールです。  
+  → [OPCA CLI (CA Client)](./ca-client.md)
 
 - **OP を発行したい**  
   CP、PA、WMP 等の発行を試せるコマンドラインツールである OPVC CLI を提供しています。  
