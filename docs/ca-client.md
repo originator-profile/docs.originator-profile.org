@@ -92,7 +92,7 @@ npx opca init
 | `distDir`           | 任意 | ビルド済み HTML の出力先。省略時は `dist/`。                                                                      |
 | `publicDir`         | 任意 | CAS の保存先。ビルド時に中身が `distDir` にコピーされるディレクトリ。省略時は `public/`。                         |
 | `selectors`         | 必須 | 本文の署名対象を選ぶルールを 1 件以上指定します。ページに最初に一致したルールを使います。                         |
-| `externalResources` | 任意 | 署名する画像や動画などを選ぶ[外部リソースの設定](#external-resources)。省略した場合、外部リソースは署名しません。 |
+| `externalResources` | 任意 | 署名する画像や動画などを選ぶルール。省略した場合、外部リソースは署名しません。 |
 | `exclude`           | 任意 | 署名対象から除外するページのパスを glob パターンで指定します。                                                    |
 | `cas.path`          | 任意 | HTML から CAS を参照するパスのひな形。省略時は `/cas/{path}.cas.json`。                                           |
 | `defaults.author`   | 任意 | ページに著者のメタ情報がない場合に使う著者名の配列。                                                              |
