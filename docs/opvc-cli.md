@@ -5,8 +5,13 @@ sidebar_position: 330
 # OPVC CLI
 
 OPVC CLI は、Originator Profile (OP) 仕様に準拠した Verifiable Credential (VC) を作成・管理するためのツールです。  
-Core Profile (CP)、Profile Annotation (PA)、Web Media Profile (WMP)、Website Profile (WSP)、Content Attestation (CA) などの OP に関連する VC をコマンドラインから発行できます。  
-このドキュメントでは、OPVC CLI を使用し、実際に CP や PA などの VC を発行することで、Originator Profile の理解を深めることができます。
+Core Profile (CP)、Profile Annotation (PA)、Web Media Profile (WMP)、Website Profile (WSP)、Content Attestation (CA) などの OP に関連する VC をコマンドラインから発行できます。
+
+:::tip
+Web サイトの記事にコンテンツ署名を付与する場合は、[OPCA CLI (CA Client)](./ca-client.md) の利用を推奨します。
+
+OPVC CLI は、各種 VC を自身で発行し、Originator Profile の仕様や仕組みを理解・検証したい場合に適しています。
+:::
 
 ## 始め方
 
