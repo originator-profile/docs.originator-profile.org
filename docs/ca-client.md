@@ -17,7 +17,7 @@ CA Client で発行する CA の種別は [Article](./opb/ca-model/article.md) �
 [CA Client が対応するバージョンの Node.js](https://github.com/originator-profile/originator-profile/tree/main/packages/ca-client#environment) を用意したうえで、プロジェクトルートにインストールします。
 
 ```sh
-npm install --save-dev @originator-profile/ca-client@latest
+npm install --save-dev @originator-profile/ca-client@beta
 ```
 
 ### 動作確認
