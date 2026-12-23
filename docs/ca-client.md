@@ -39,8 +39,6 @@ export CA_SERVER_URL=https://ca.example.com/sign
 export CCSP_CONFIG=CCSP:...
 ```
 
-`clientId` などの認証情報は、CA サーバーの提供元から受け取ってください。
-
 | 環境変数        | 設定値                                                                                                                                                   |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `CA_SERVER_URL` | CA サーバーのエンドポイント URL                                                                                                                          |
@@ -50,6 +48,8 @@ export CCSP_CONFIG=CCSP:...
 `CCSP_CONFIG` にはクライアントシークレットが含まれるため、Git リポジトリにコミットしないようにしてください。CI 環境では Secrets などに登録して利用します。  
 `CCSP_CONFIG` の生成例は [パッケージの README](https://github.com/originator-profile/originator-profile/tree/main/packages/ca-client#クライアントを生成する) を参照してください。
 :::
+
+`clientId` などの認証情報は、CA サーバーの提供元から受け取ってください。
 
 ### 設定ファイルの作成 (`ca.config.json`)
 
@@ -82,7 +82,7 @@ npx opca init
   ],
   "exclude": ["/articles/preview-*"],
   "cas": {
-    "path": "/cas/{path}.cas.json"
+    "basePath": "/cas"
   }
 }
 ```
@@ -94,14 +94,14 @@ npx opca init
 | `distDir`           | 任意 | ビルド済み HTML の出力先。省略時は `dist/`。                                                             |
 | `publicDir`         | 任意 | CAS の保存先。ビルド時に中身が `distDir` にコピーされるディレクトリ。省略時は `public/`。                |
 | `selectors`         | 必須 | 本文の署名対象を選ぶルールを 1 件以上指定します。ページに最初に一致したルールを使います。                |
-| `externalResources` | 任意 | 署名する画像や動画などを選ぶルール。省略した場合、外部リソースは署名しません。                           |
+| `externalResources` | 任意 | 署名する画像や動画などを選ぶルール。省略または空の配列の場合、外部リソースは署名しません。               |
 | `exclude`           | 任意 | 署名対象から除外するページのパスを glob パターンで指定します。                                           |
-| `cas.path`          | 任意 | HTML から CAS を参照するパスのひな形。省略時は `/cas/{path}.cas.json`。                                  |
+| `cas.basePath`      | 任意 | CAS を配置するディレクトリ。`publicDir` 内のこの場所に出力します。省略時は `/cas`。                      |
 | `defaults.author`   | 任意 | ページに著者のメタ情報がない場合に使う著者名の配列。                                                     |
 | `defaults.editor`   | 任意 | ページに編集者のメタ情報がない場合に使う編集者名の配列。                                                 |
 | `defaults.genre`    | 任意 | ページにジャンルのメタ情報がない場合に使うジャンル名。                                                   |
 
-`selectors` と `externalResources` のルールには、次の項目を指定します。
+`selectors` と `externalResources` のルールに指定できる項目は、次の 2 つです。
 
 | 項目       | 区分 | 設定内容                                                                                                       |
 | ---------- | ---- | -------------------------------------------------------------------------------------------------------------- |
@@ -110,20 +110,15 @@ npx opca init
 
 本文の `selector` には、対象を安定して特定できる CSS セレクターを指定してください。[OPB「Text within DOM Integrity」](./opb/content-integrity-descriptor/text.md#プロパティ)
 
-## 基本的な使い方
+## 記事の公開・更新 {#publish}
 
-次の順番で実行します。
+記事を公開・更新するたびに、ビルド、CAS の参照の挿入、CA の発行、デプロイの順に実行します。
 
-1. サイトをビルドする
-2. `opca inject` で CAS の参照を挿入する
-3. `opca sync` で CA を発行する
-4. サイトをデプロイする
+### 1. サイトをビルドする {#build}
 
-:::caution
-`publicDir` に出力された CAS は、リポジトリにコミットするなどして次回以降も残してください。残さない場合、次回の `opca sync` ですべての CA が再発行されます。
-:::
+お使いのサイト生成ツールで、HTML を `distDir` に出力します。
 
-### HTML に CAS の参照を挿入する (`inject`)
+### 2. HTML に CAS の参照を挿入する (`inject`) {#inject}
 
 ビルド済み HTML に対して、CAS を参照する `<script type="application/ca-set+json">` 要素を挿入します。
 
@@ -131,7 +126,7 @@ npx opca init
 npx opca inject
 ```
 
-### CA を発行・同期する (`sync`)
+### 3. CA を発行・同期する (`sync`) {#sync}
 
 `inject` が挿入した参照をたどり、CA が未発行のページや署名対象・メタデータが変更されたページに対して CA を発行し、CAS を出力します。
 
@@ -145,7 +140,15 @@ npx opca sync
 npx opca sync --check
 ```
 
-### CA を再発行する (`renew`)
+:::caution
+`publicDir` に出力された CAS は、リポジトリにコミットするなどして次回以降も残してください。残さない場合、次回の `opca sync` ですべての CA が再発行されます。
+:::
+
+### 4. サイトをデプロイする {#deploy}
+
+`sync` が出力した CAS を含めて、サイトを公開します。
+
+## CA の有効期限の更新 (`renew`) {#renew}
 
 既存の CAS を読み込み、期限切れまたは有効期限のない CA を再署名します。
 
@@ -158,6 +161,8 @@ npx opca renew
 ```sh
 npx opca renew --all
 ```
+
+実行すると `publicDir` の CAS が更新されます。更新された CAS をコミットし、サイトをデプロイすると反映されます。
 
 :::note
 `renew` は既存の CA の内容をそのまま再署名します。記事の本文やメタデータを変更した場合は、ビルド後に `opca sync` を実行してください。
