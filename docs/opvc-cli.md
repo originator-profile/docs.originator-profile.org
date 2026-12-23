@@ -10,7 +10,8 @@ Core Profile (CP)、Profile Annotation (PA)、Web Media Profile (WMP)、Website 
 :::tip
 Web サイトの記事にコンテンツ署名を付与する場合は、[OPCA CLI (CA Client)](./ca-client.md) の利用を推奨します。
 
-OPVC CLI は、各種 VC を自身で発行し、Originator Profile の仕様や仕組みを理解・検証したい場合に適しています。
+OPVC CLI は、各種 VC を自身で発行し、Originator Profile の仕様や仕組みを理解・検証したい場合に適しています。  
+OPVC CLI はローカルの署名鍵による発行にのみ対応しています。CA サーバーを使って CA を発行する場合は、CA Client を利用してください。
 :::
 
 ## 始め方
