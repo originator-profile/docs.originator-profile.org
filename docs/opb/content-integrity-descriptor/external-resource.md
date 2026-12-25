@@ -57,6 +57,14 @@ CA 発行者は、ページの動的な変化によらず `cssSelector` がマ�
 
 ## 対象要素 {#target-elements}
 
+External Resource Integrity の検証で取得してよいのは、検証を開始する時点で Document 内の対象要素が参照しているリソースに限られます (MUST)。検証者は、CA の記載だけを根拠に、Document が参照していない URL のリソースを取得してはなりません (MUST NOT)。
+
+:::note
+
+External Resource Integrity は、Document に含まれるコンテンツの完全性を確認するためのものです。取得する対象を Document が参照するリソースに限ることで、CA の発行者が、Document の作成者の意図しない相手への通信を検証者に発生させることを防ぎます。
+
+:::
+
 External Resource Integrity の検証対象となる HTML 要素は、[HTML Standard 4.8 Embedded content](https://html.spec.whatwg.org/multipage/embedded-content.html) に定義される要素のうち、次の表に列挙するものに限られます (MUST)。検証者は、表にない要素のリソースを取得してはなりません (MUST NOT)。表にない要素は検証対象から除きます。取得する URL に用いる `currentSrc` が空文字列の場合 (リソースの読み込み前や、`currentSrc` を実装しない環境など)、検証者は、その `currentSrc` を持つ `img` 要素、`video` 要素、`audio` 要素の `src` 属性を解決した URL を代わりに使用してもかまいません (MAY)。
 
 表の `src` 属性の URL は、当該要素のノード文書を基準に [encoding-parse a URL](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#encoding-parsing-a-url) で解決したものを使用します。
@@ -104,6 +112,26 @@ External Resource Integrity の検証対象となる HTML 要素は、[HTML Stan
 対象要素を限定するのは、ページ作成者が意図しない URL へのリクエストを検証者が発生させないためです。そのようなリクエストは、[SRI セクション 5.3](https://www.w3.org/TR/sri/#cross-origin-data-leakage) に述べられるクロスオリジン情報のリークにつながる可能性があります。
 
 また、攻撃者が既知あるいは事前に計算したハッシュ値により、[同一オリジンポリシー](https://developer.mozilla.org/ja/docs/Web/Security/Same-origin_policy)に違反してクロスオリジンリソースの内容を推測することを防ぐために、SRI 検証結果をクロスオリジンリソースの読み込み可否に使用する場合には、事前に[CORS](https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/CORS) プロトコルを使用してクロスオリジンリソースがリクエスト元と明示的に共有されていることを確認してください。
+
+:::
+
+## リソースの取得 {#resource-fetching}
+
+検証者は、可能な場合、ユーザーエージェントが対象要素のために取得した応答を検証に用いるべきです (SHOULD)。
+
+ユーザーエージェントが取得した応答を利用できない検証者は、[対象要素](#target-elements)の表に示す URL から改めて取得してもかまいません (MAY)。
+
+検証を開始する時点でユーザーエージェントがまだ取得していないリソースも、対象要素が参照している場合は取得してかまいません (MAY)。たとえば次の場合です。
+
+- `video` 要素または `audio` 要素内の `source` 要素のうち、選択されなかったもの
+- 有効になっていない `track` 要素
+- 遅延読み込みなどにより、まだ取得していない `img` 要素、`video` 要素、`audio` 要素
+
+:::note
+
+拡張機能として実装する検証者には、ユーザーエージェントが対象要素のために取得した応答を、ブラウザを問わず利用できる手段がありません。また、HTTP キャッシュだけを参照する [Fetch Standard](https://fetch.spec.whatwg.org/#concept-request-cache-mode) の `only-if-cached` は same-origin モードのリクエストでしか使えないため、別オリジンのリソースについて取得をキャッシュに限ることもできません。
+
+改めて取得する場合、その応答が、ユーザーエージェントが表示しているリソースと同一であるとは限りません。検証者は、ユーザーエージェントが取得した応答を利用できるようになった場合、それを用いることで、表示しているリソースそのものを検証できます。
 
 :::
 
@@ -274,7 +302,7 @@ External Resource Integrity:
    - 要素が1つも見つからない場合、検証失敗として扱うことがあります。
 2. 手順1に該当したすべての要素に対応するリソースを取得します。
    - [対象要素](#target-elements)の表にない要素は、リソースを取得せず検証対象から除きます。除いた結果、要素が1つも残らない場合、検証失敗として扱うことがあります。
-   - リソースは、[対象要素](#target-elements)の表に示す URL から[取得](https://fetch.spec.whatwg.org/)します。
+   - リソースは、[リソースの取得](#resource-fetching)にしたがい、[対象要素](#target-elements)の表に示す URL から[取得](https://fetch.spec.whatwg.org/)します。
    - ネットワークエラーが発生した場合、検証失敗として扱うことがあります。(例: [`TypeError`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError) `Failed to fetch.` など)
 3. 手順2で取得したそれぞれのリソースと `integrity` プロパティを [SRI セクション 3.3.5](https://www.w3.org/TR/SRI/#does-response-match-metadatalist) に規定されている方法で検証します。
    - サポートしていないハッシュアルゴリズムの場合、検証失敗として扱うことがあります。
