@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Originator Profile Framework &mdash; Core Specification v0.4 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Core Specification v0.5 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/core/",
         shortName: "op-core",
-        publishDate: "2026-12-21",
+        publishDate: "2026-12-28",
         github: "https://github.com/originator-profile/doc-opf-core-specification",
 
         editors: [ {
@@ -236,12 +236,10 @@
           record and how its text is read, is specified in [[OPF-DNS]]. This
           document states what each record means, how a [=Verifier=] judges
           its presence and absence, and who publishes it, in the terms of
-          the records themselves. It gives the representation in one place
-          only, the table of names and records of <a href="#namespace"></a>
-          with the same values as [[OPF-DNS]], and shows it in the examples
-          of <a href="#examples"></a>, which are informative. Other sections
-          refer to that
-          table or to [[OPF-DNS]] rather than restate it.
+          the records themselves. The names of the records and their RR
+          types are in the table of <a href="#namespace"></a>, with the same
+          values as [[OPF-DNS]], and the examples of
+          <a href="#examples"></a>, which are informative, show the records.
         </p>
         <p>
           Each
@@ -545,10 +543,10 @@
           An [=Issuer Key Record=] is a DNS record set that lists [=Key
           Identifiers=], not the keys themselves. An issuer
           (<a href="#issuer-identity"></a>) publishes it under its own name,
-          and it names the keys whose signatures on the issuer's documents
-          are to be accepted: the key the issuer signs with, a key it is
-          about to sign with, and a key whose signatures may still be
-          verified (<a href="#issuer-key-record"></a>).
+          and it names the keys with which the issuer's signatures on
+          [=Profile Documents=] are to be accepted: the key the issuer signs
+          with, a key it is about to sign with, and a key whose signatures
+          may still be verified (<a href="#issuer-key-record"></a>).
         </dd>
 
         <dt><dfn>Issuer Pinning Record</dfn></dt>
@@ -630,15 +628,20 @@
           carries an [=Originator Profile=]: one or more [=Core Profiles=]
           about the [=Originator=], among which the [=Verifier=] chooses in
           step 5 of <a href="#procedure"></a> within the bounds of
-          <a href="#ordering-and-parallelism"></a>, the [=Profile
-          Annotations=] presented with them, the [=Accreditation Chain=]
+          <a href="#ordering-and-parallelism"></a>; the [=Profile
+          Annotations=] presented with them; the [=Accreditation Chain=]
           of each [=Core Profile Issuer=] and of each [=Profile Annotation
-          Issuer=], short of the [=Root Core Profile=] at which it ends,
-          which the [=Verifier=] holds and the [=Originator Profile Bundle=]
-          need not carry and, where it does, is not used, and any [=Profile
-          Document=] a [=Use Case Specification=] adds to the [=Originator
-          Profile=]. How the [=Originator Profile Bundle=] is carried to the
-          [=Verifier=] is defined by the [=Use Case Specification=].
+          Issuer=]; and any [=Profile Document=] a [=Use Case
+          Specification=] adds to the [=Originator Profile=]. It need not
+          carry the [=Root Core Profile=] at which a chain ends, which the
+          [=Verifier=] holds; one it carries is not used. How the [=Originator Profile Bundle=] is carried to the
+          [=Verifier=] is defined by the [=Use Case Specification=]. What a
+          [=Verifier=] receives as an [=Originator Profile Bundle=] can also
+          contain documents that are not [=Profile Documents=]. A rule of
+          this document that speaks of the documents of an [=Originator
+          Profile Bundle=], rather than of its [=Profile Documents=], covers
+          them as well; a [=Verifier=] does not use them
+          (<a href="#originator-profile-bundle"></a>).
         </dd>
 
         <dt><dfn>Originator Verification Key</dfn></dt>
@@ -689,8 +692,8 @@
           [=Originator=], through the [=Identity=] both are about
           (<a href="#profile-annotation-model"></a>).
           Each kind of [=Profile Annotation=] serves a specific purpose,
-          such as the Organization Profile or an annotation specific to
-          a jurisdiction.
+          such as the <a data-cite="?OPF-AOV#dfn-organization-profile">Organization Profile</a>
+          or an annotation specific to a jurisdiction.
         </dd>
 
         <dt><dfn>Profile Annotation Issuer</dfn></dt>
@@ -768,13 +771,8 @@
           document defines, and a [=Use Case Specification=] can define
           others; [[?OPF-AOV]] gives the model they derive from. Whether a
           [=Verifier=] accepts the signature of one is a separate question
-          (<a href="#procedure"></a>). One whose signature a [=Verifier=]
-          does not accept is still named by its kind, as a forged one,
-          whether the signature does not verify under any key of the party
-          it is attributed to, as when the document was altered or damaged
-          on the way, or verifies only under a key that is no longer
-          accepted, as when the key has been removed from the [=Issuer Key
-          Record=] or the [=Originator Key Record=] that listed it.
+          (<a href="#procedure"></a>): one whose signature a [=Verifier=]
+          does not accept is still named by its kind.
         </dd>
 
         <dt><dfn>Signing Key</dfn></dt>
@@ -784,7 +782,9 @@
           piece of signed data. The other half of the key pair is the
           [=Verification Key=]. A [=Signing Key=] is privately controlled
           by a specific entity, the signer, and is used to generate the
-          signature that is part of signed data.
+          signature that is part of signed data. A [=Signing Key=] differs
+          from the key signing key (KSK) and the zone signing key (ZSK) of
+          DNSSEC, which sign the records of a zone.
         </dd>
 
         <dt><dfn data-lt="use case specifications">Use Case Specification</dfn></dt>
@@ -871,8 +871,8 @@
           <li>every label is an LDH label [[RFC5890]], so that an
             internationalized label appears as its A-label, except that in
             an [=Originator Key Record Name=] or a [=Revocation Record Name=]
-            a label that begins with an underscore [[RFC8552]] is also
-            permitted;</li>
+            a label that consists of an underscore [[RFC8552]] followed by an
+            LDH label is also permitted;</li>
           <li>no label is empty; and</li>
           <li>there is no trailing dot.</li>
         </ul>
@@ -999,8 +999,7 @@
         <p>
           <strong>SHA-256 for every party, and other algorithms in
           addition.</strong> A [=Verifier=] MUST support
-          SHA-256, SHOULD support SHA-512, and MAY support the other digest
-          algorithms for which [[OPF-DNS]] defines a Matching Type. An
+          SHA-256 and SHOULD support SHA-512. An
           issuer (<a href="#issuer-identity"></a>) MUST publish the SHA-256
           form of every [=Key Identifier=] it publishes in the DNS, so that a
           form every [=Verifier=] supports is always present, and MAY
@@ -1018,10 +1017,7 @@
           nothing else. A
           record is usable for a [=Verifier=] only where its field values are
           those [[OPF-DNS]] accepts and the [=Verifier=] supports its
-          Matching Type. The accepted values are Certificate Usage 3,
-          Selector 1, and Matching Type 1 (SHA-256) or 2 (SHA-512), with
-          Certificate Association Data of the length that the Matching Type
-          requires. A [=Verifier=] ignores every other record, as the Field
+          Matching Type. A [=Verifier=] ignores every other record, as the Field
           Values of [[OPF-DNS]] require, and a record it ignores identifies
           no key; Matching Type 0, which would carry the key itself, is not
           used in this framework.
@@ -1085,7 +1081,7 @@
           </p>
           <p>
             The same matching is why an issuer publishes a form for every key
-            or for none (<strong>The issuer's forms</strong>): a key that
+            or for none (the paragraph "The issuer's forms"): a key that
             lacked the form the [=Verifier=] matches against would not match
             at all.
           </p>
@@ -1229,6 +1225,14 @@
             Identifier=].</li>
         </ul>
         <p>
+          The [[Originator Profile Blueprints]] define what carries the
+          [=Key Identifier=], or what determines it. For a document that
+          stands for the [=Content Attestation=], the [=Use Case
+          Specification=] defines it. The [=Verifier=] determines the key
+          from nothing else in the document, and where that is missing it
+          does not try the keys of the issuer in turn.
+        </p>
+        <p>
           <strong>One period is compared with a time.</strong> Wherever this
           document asks whether a document is valid at some time, it asks
           whether the document's [=Signature Validity Period=] contains the
@@ -1246,8 +1250,57 @@
           as a JSON Web Signature [[RFC7515]] whose type is
           <code>vc+jwt</code>, the JOSE form of [[vc-jose-cose]]. Those properties, and the record names of
           <a href="#record-names"></a>, MUST be within the signature: a
-          document without them cannot be checked against the DNS, and the
-          verification then fails.
+          document that lacks one that it has to carry cannot be checked
+          against the DNS and does not verify; what follows from that is
+          what <a href="#procedure"></a> says for a document of its kind.
+        </p>
+        <p>
+          <strong>The signature algorithms a Verifier accepts.</strong> This
+          document lists the algorithms with which the signature on a signed
+          document is verified. In this version the list has one entry:
+          ECDSA using P-256 and SHA-256, which a JSON Web Signature names
+          <code>ES256</code> [[RFC7518]]. A [=Verifier=] MUST treat a
+          signature as one that does not verify where its algorithm is not
+          on the list, or where the algorithm it names does not fit the key
+          that the [=Verifier=] has selected. The same holds for the
+          signature on what a [=Use Case Specification=] has stand for the
+          [=Content Attestation=] (item 7 of
+          <a href="#use-case-interface"></a>), for which that specification can
+          list further algorithms. Those are accepted for that signature alone.
+        </p>
+        <p>
+          A later version of this
+          document can add an algorithm to the list or remove one from it.
+        </p>
+        <p>
+          <strong>A key that no listed algorithm uses.</strong> A [=Core
+          Profile=] can carry a key that no algorithm accepted for the
+          signature being verified uses, as while a new algorithm is being
+          introduced, or where the key is for the signature of another use
+          case. In verifying that signature, a [=Verifier=] MUST ignore such a
+          key, and MUST NOT treat the verification as failed because the key is
+          present.
+        </p>
+        <p>
+          <strong>A malformed key.</strong> A [=Core Profile=] is ignored as a
+          whole, as a [=Profile Document=] the procedure does not use
+          (<a href="#originator-profile-bundle"></a>), in either of these
+          cases:
+        </p>
+        <ul>
+          <li>a key in it that an algorithm accepted for the signature being
+            verified would use is malformed, such as one that is not a point
+            on its curve;</li>
+          <li>a key in it lacks a member that says what type of key it is, or
+            has that member empty, such as <code>kty</code>, or
+            <code>crv</code> where the key is an elliptic curve key.</li>
+        </ul>
+        <p>
+          This holds even where the signature was made with another key of
+          that [=Core Profile=]. A key that states a type the [=Verifier=]
+          does not know is in neither case: no accepted algorithm uses it, and
+          it is ignored as the paragraph "A key that no listed algorithm uses"
+          says.
         </p>
         <p>
           <strong>The period the signature states, and property
@@ -1324,7 +1377,9 @@
           gives a key no role beyond that. It defines no way to mark a key as
           one that is kept for checking signatures but no longer used to
           make them, and a [=Verifier=] MUST treat every key the [=Core
-          Profile=] carries alike.
+          Profile=] carries alike, apart from a key that no algorithm
+          accepted for the signature being verified uses, which it ignores
+          (<a href="#common-properties"></a>).
         </p>
 
 
@@ -1354,7 +1409,10 @@
           Annotation Issuer=] issues an annotation again, the result is a new
           issuance with its own identifier and its own [=Revocation Record
           Name=] (<a href="#record-names"></a>), and the revocation of the
-          earlier issuance says nothing about the later one.
+          earlier issuance says nothing about the later one. An annotation, an
+          [=Issuer Accreditation=] included, that lacks the identifier of its
+          issuance does not verify, just as one that lacks a property of
+          <a href="#common-properties"></a> does not.
         </p>
         <p>
           <strong>A second period, for what the annotation states.</strong> A
@@ -1362,7 +1420,9 @@
           Where it carries one, its [=Profile Annotation Issuer=] MUST choose
           it so that it contains the annotation's [=Signature Validity
           Period=], beginning no later and ending no earlier. A [=Verifier=]
-          checks that it does (step 8 of <a href="#procedure"></a>).
+          checks that it does (step 8 of <a href="#procedure"></a>). A [=Content
+          Validity Period=] can state one end alone; an end it does not state
+          sets no limit.
         </p>
         <p>
           <strong>How a Profile Annotation is bound to a Core
@@ -1376,6 +1436,19 @@
           document or to a particular key, so that a new [=Core Profile=] for
           the [=Originator=], with or without a change of its keys, leaves
           the annotations in force.
+        </p>
+        <p>
+          <strong>When the domain name passes to another party.</strong> The
+          binding does not tell one holder of a domain name from the next.
+          A party that comes to hold the name of an [=Originator=] and
+          obtains a [=Core Profile=] for it can present, with that [=Core
+          Profile=], the annotations issued about the earlier holder, and
+          they verify. What ends such an annotation is its revocation by its
+          [=Profile Annotation Issuer=], which each issuance needs
+          separately, or the end of its [=Signature Validity Period=]; the
+          change of holder does not. What the issuers do when a name
+          changes hands is a matter for the governance of the framework
+          [[?OPF-GOV]].
         </p>
 
       </section>
@@ -1462,7 +1535,8 @@
           no others (<a href="#verifier-prerequisites"></a>), so that a [=Root
           Core Profile=] an [=Originator Profile Bundle=] carries, whether or
           not it is the same as one the [=Verifier=] holds, is a [=Profile
-          Document=] it does not use (<a href="#originator-profile-bundle"></a>). They reach it
+          Document=] it does not use (<a href="#originator-profile-bundle"></a>). The [=Root Core
+          Profiles=] a [=Verifier=] accepts reach it
           with its verification software; this document defines no way to
           obtain a [=Root Core Profile=] through the protocol, and no record in
           the DNS points from an issuer to its parent issuer. A
@@ -1565,22 +1639,24 @@
           as one, including the checks in the DNS of
           <a href="#chain-verification"></a> for that chain. Such a party
           need not also hold the standing of a [=Profile Annotation
-          Issuer=] to issue [=Issuer Accreditations=]. In steps 2 and 8 of
-          <a href="#procedure"></a>, the chain that establishes it as an
-          [=Accreditation Body=], or its [=Root Core Profile=], serves as the
-          chain of the issuer of the accreditation. For the [=Issuer
+          Issuer=] to issue [=Issuer Accreditations=]. For the [=Issuer
           Accreditations=] it issues, such a party is nonetheless a [=Profile
           Annotation Issuer=] in the sense of that term, and it counts as one
-          toward bound 2 of <a href="#ordering-and-parallelism"></a>.
+          toward bound 2 of <a href="#ordering-and-parallelism"></a> where it
+          issues such an accreditation about the [=Originator=]. A
+          [=Root Issuer=] that issues an [=Issuer Accreditation=] about the
+          [=Originator=] counts as one toward that bound in the same way.
         </p>
         <p>
           <strong>More than one accreditation, more than one chain.</strong>
           Where an issuer has more than one [=Issuer Accreditation=], it
           holds a kind if any of them that the [=Verifier=] verifies grants
-          it. Where the accreditation can be reached by more than one chain,
-          the [=Verifier=] uses the first it verifies in the order of the
-          [=Originator Profile Bundle=], defined as follows. The order is built
-          from the step nearest the issuer, toward the root:
+          it. Where more than one chain leads to an issuer, whether through
+          the same accreditation or through different ones,
+          <a href="#chain-verification"></a> says which chain is used. The
+          [=Verifier=] takes the chains in the order of the [=Originator
+          Profile Bundle=], defined as follows. The order is built from the step nearest the
+          issuer, toward the root:
         </p>
         <ul>
           <li>chains through
@@ -1590,21 +1666,6 @@
           <li>chains through the same accreditation are ordered by the same
             rule applied to the next step toward the root.</li>
         </ul>
-        <p>
-          The chain used is
-          the first in
-          that order that verifies locally. The checks in the DNS of
-          <a href="#chain-verification"></a> are made for that chain alone
-          and decide the outcome, and no other chain is tried when they do
-          not succeed.
-        </p>
-        <div class="note" title="The cost of trying a second chain">
-          The first chain alone decides because trying the next on a failed
-          check in the DNS would make the number of queries depend on the
-          number of chains that can be built from the [=Profile Documents=]. The party
-          that assembles the [=Originator Profile Bundle=] chooses the order,
-          and places first a path it knows to be in force.
-        </div>
 
       </section>
 
@@ -1850,15 +1911,24 @@
           at these names and at no others. An [=Originator=] or an issuer
           MUST NOT publish a CNAME, DNAME or wildcard record whose owner
           name is <code>_op.&lt;name&gt;</code> or any name below it, where
-          <code>&lt;name&gt;</code> is its own name. An [=Originator=] MUST
-          NOT publish a TXT record of the form that [[OPF-DNS]] specifies
-          for a [=Permitted Host Record=], or one that begins with the
-          version tag of an [=Issuer Pinning Record=] ([[OPF-DNS]]), at any
-          name in its zone none of whose labels begins with an underscore,
-          a wildcard included: a host is permitted only by a record of its
-          own at its [=Permitted Host Record=] name
-          (<a href="#originator-records"></a>), and an [=Originator=] is
-          pinned only by the record at <code>_op.&lt;originator&gt;</code>.
+          <code>&lt;name&gt;</code> is its own name.
+        </p>
+        <p>
+          An [=Originator=] MUST NOT publish a TXT record of either of the
+          following kinds at any name in its zone none of whose labels begins
+          with an underscore, a wildcard included:
+        </p>
+        <ul>
+          <li>one of the form that [[OPF-DNS]] specifies for a [=Permitted
+            Host Record=];</li>
+          <li>one that begins with the version tag of an [=Issuer Pinning
+            Record=] ([[OPF-DNS]]).</li>
+        </ul>
+        <p>
+          A host is permitted only by a record of its own at its [=Permitted
+          Host Record=] name (<a href="#originator-records"></a>), and an
+          [=Originator=] is pinned only by the record at
+          <code>_op.&lt;originator&gt;</code>.
         </p>
         <div class="note" title="What an alias or a wildcard would do">
           <p>
@@ -1873,10 +1943,10 @@
           <p>
             A wildcard at or below <code>_op.&lt;name&gt;</code> would make
             every name under it appear present. At
-            <code>_originator-key._op</code> every [=Core Profile=] would appear
-            in force and none could be revoked by removing its record; at
-            <code>_revocation._op</code> every annotation would appear revoked;
-            and at <code>_site._op</code> a wildcard reading
+            <code>_originator-key._op</code> removing the record of a [=Core
+            Profile=] would no longer revoke it where the wildcard record lists
+            its key; at <code>_revocation._op</code> every annotation would
+            appear revoked; and at <code>_site._op</code> a wildcard reading
             <code>v=op1</code> would permit every host.
           </p>
         </div>
@@ -1890,7 +1960,11 @@
           validator cannot set the AD bit on such a denial ([[RFC5155]],
           Section 9.2), so a [=Verifier=] reads it as an <span class="dns-state">Insecure</span> answer.
           An <span class="dns-state">Insecure</span> answer is a failure at every name an issuer
-          publishes (<a href="#dnssec-and-resolution-outcomes"></a>).
+          publishes (<a href="#dnssec-and-resolution-outcomes"></a>). Every
+          zone that holds any of an issuer's names, a zone to which the
+          issuer has delegated part of its name space included, MUST also be
+          securely delegated, so that a chain of trust leads to it from the
+          root zone.
         </p>
         <p>
           <strong>Delegation.</strong> An issuer that wants another party to
@@ -1898,8 +1972,8 @@
           records; this keeps the names where this document places them
           (<a href="#record-names"></a>). A zone to which the issuer has
           delegated part of its name space holds the issuer's names, and is
-          signed as the signing of an issuer's zone requires. It has also to
-          be joined to the issuer's zone in the chain of trust: the issuer
+          signed and securely delegated as the signing of an issuer's zone
+          requires. For a delegated zone, the issuer
           publishes the DS record of the delegated zone in its own zone,
           since without the DS record every answer from the delegated zone
           is <span class="dns-state">Insecure</span>.
@@ -1914,10 +1988,7 @@
           prohibition of this section on aliases
           and wildcards at <code>_op.&lt;name&gt;</code> and below, except
           for the two kinds of TXT record named above, which
-          this section forbids at such names as well. A
-          wildcard does not reach <code>_op.&lt;originator&gt;</code> once
-          that name exists, and an [=Originator=] that publishes any record
-          at or below that name creates it.
+          this section forbids at such names as well.
         </p>
         <p>
           <strong>A wildcard at the apex before
@@ -1926,14 +1997,15 @@
           record at its apex is synthesized at every name below it, and a
           [=Verifier=] does not distinguish the synthesized answer
           (<a href="#dnssec-and-resolution-outcomes"></a>). A record of
-          another protocol, such as an SPF record, is not a [=Permitted Host Record=] and
-          permits nothing (<a href="#originator-records"></a>), and it is
-          not an [=Issuer Pinning Record=] ([[OPF-DNS]]); one of the form of
-          either is forbidden above. An [=Originator=]
-          that permits a host publishes a [=Permitted Host Record=] for that
-          host at <code>&lt;host&gt;._site._op.&lt;originator&gt;</code>;
-          doing so creates <code>_op.&lt;originator&gt;</code>, and the
-          wildcard at the apex reaches no name below it.
+          another protocol, such as an SPF record, is neither a [=Permitted
+          Host Record=] nor an [=Issuer Pinning Record=] and has no effect
+          (<a href="#originator-records"></a>, [[OPF-DNS]]); one of the form
+          of either is forbidden above. An [=Originator=] that permits a host
+          publishes a [=Permitted Host Record=] for that host at
+          <code>&lt;host&gt;._site._op.&lt;originator&gt;</code>. Once it
+          publishes that or any other record at or below
+          <code>_op.&lt;originator&gt;</code>, that name exists, and the
+          wildcard reaches neither it nor any name below it.
         </p>
         <p>
           <strong>A DNAME at the apex of an Originator's zone.</strong> An
@@ -1948,19 +2020,6 @@
           [=Originator=] that publishes nothing is unpinned, as it would be
           without the wildcard.
         </p>
-        <p>
-          <strong>What [[OPF-DNS]] defines, and what this
-          document defines.</strong> How each record is represented in the
-          DNS, that is, the fields of a TLSA record and their values, the
-          syntax of the TXT records and how their text is read, and the
-          registration of the <code>_op</code> underscored name, are specified
-          in [[OPF-DNS]]. The names and the RR types in the table of this
-          section are the same as those of [[OPF-DNS]], and the other
-          sections of this document do not restate them. The meaning of each
-          name in the table, and what a
-          [=Verifier=] does with the records found there, are defined by
-          this document.
-        </p>
 
       </section>
 
@@ -1974,18 +2033,19 @@
           Record=] at
           <code>_issuer-key._op.&lt;issuer&gt;</code>, where
           <code>&lt;issuer&gt;</code> is the name by which the issuer is
-          identified (<a href="#issuer-identity"></a>), in the form that
-          the table of <a href="#namespace"></a> gives.
+          identified (<a href="#issuer-identity"></a>), with the RR type
+          that the table of <a href="#namespace"></a> gives.
         </p>
         <p>
           <strong>What presence means.</strong> The record set lists
-          the [=Key Identifiers=] of the keys whose signatures on the
-          issuer's documents a [=Verifier=] accepts: the key the issuer
-          signs with, and the keys the rest of this section has it keep
-          beside that key. The presence of a
-          [=Key Identifier=] in that record set means that signatures with
-          the key are accepted; its absence means that they are not, whatever
-          the documents signed with it say.
+          the [=Key Identifiers=] of the keys with which a [=Verifier=]
+          accepts the issuer's signatures on [=Profile Documents=]: the key
+          the issuer signs with, and the keys the rest of this section has it
+          keep beside that key. The presence of a
+          [=Key Identifier=] in that record set means that such signatures
+          with the key are accepted, where this document lists an algorithm
+          that uses it (<a href="#common-properties"></a>); its absence means
+          that they are not, whatever the documents signed with it say.
         </p>
         <p>
           <strong>What the record carries.</strong> An [=Issuer Key
@@ -1998,7 +2058,7 @@
         </p>
         <p>
           <strong>The Verifier's check.</strong> A [=Verifier=] MUST
-          establish, for every document whose signature
+          establish, for every [=Profile Document=] it uses whose signature
           it verifies with an issuer's key, that the [=Key Identifier=] of
           that key is present in the issuer's [=Issuer Key Record=]. A [=Root
           Core Profile=] itself is not such a document: a [=Verifier=] holds it
@@ -2028,15 +2088,17 @@
         <p>
           <strong>Keeping the previous key.</strong> An issuer
           keeps the [=Key Identifier=] of the previous key published for
-          at least as long as the longest remaining validity of any document
-          it has signed with that key and has not revoked, and for the
+          at least as long as the longest remaining validity of any [=Profile
+          Document=] it has signed with that key and has not revoked, and for the
           [=retention margin=] of <a href="#originator-key-records"></a> beyond that
           validity, as <a href="#revocation-model"></a> requires.
           A document that is valid by its own dates, or one still within a
           [=Verifier=]'s tolerance, would otherwise become unverifiable.
           An issuer whose key is compromised MUST remove its
-          [=Key Identifier=] at once, which invalidates every document
-          signed with it.
+          [=Key Identifier=] at once, which invalidates every [=Profile
+          Document=] signed with it. A [=Content Attestation=] signed with it
+          is stopped at the [=Originator Key Record=] of the issuer's own
+          [=Core Profile=] instead (<a href="#security-key-compromise"></a>).
         </p>
       </section>
 
@@ -2045,10 +2107,12 @@
         <p>
           <strong>What the record is, and what it does not carry.</strong> A
           [=Core Profile Issuer=] MUST publish an [=Originator Key
-          Record=] for each [=Core Profile=] it has issued and has not
-          revoked. The record is published at the [=Originator Key
-          Record Name=] carried in that [=Core Profile=], in the form that
-          the table of <a href="#namespace"></a> gives; it contains one
+          Record=] for each [=Core Profile=], other than a [=Root Core
+          Profile=], it has issued and has not
+          revoked, until the [=retention margin=] after its expiry has
+          passed. The record is published at the [=Originator Key
+          Record Name=] carried in that [=Core Profile=], with the RR type
+          that the table of <a href="#namespace"></a> gives; it contains one
           record for each form of the [=Key Identifier=] of each
           [=Originator Verification Key=] in that [=Core Profile=]
           (<a href="#key-identifier"></a>). A [=Verifier=]
@@ -2167,6 +2231,11 @@
               A compromised key MUST be withdrawn at once, from every
               [=Originator Key Record=] that lists it; the [=Core Profile
               Issuer=] accepts that signatures made with it stop verifying.
+              Each [=Core Profile Issuer=] removes it from the records it
+              publishes itself. Where [=Core Profiles=] from more than one
+              issuer carry the key, as can happen while an [=Originator=]
+              moves from one issuer to another, it stays usable until all of
+              them have removed it, so the [=Originator=] asks each of them.
             </p>
           </li>
           <li>A [=Core Profile Issuer=] MUST keep each [=Originator Key
@@ -2251,8 +2320,8 @@
           Annotation=] has ended and the tolerance that
           <a href="#verifier-prerequisites"></a> allows a [=Verifier=]
           beyond that end has passed. After that the annotation no longer
-          verifies on any [=Verifier=]'s clock, and the record MAY be
-          removed. The longest such tolerance is the upper limit set in
+          verifies on a [=Verifier=] whose clock is right, and the record MAY
+          be removed. The longest such tolerance is the upper limit set in
           <a href="#time-parameters"></a>. An annotation that simply ceases
           to be renewed needs no record: it stops being in force when it
           expires. A [=Revocation Record=] is for ending an annotation before
@@ -2269,16 +2338,8 @@
           how long the record is kept permits. For an annotation whose period has ended
           by the time of verification, judged with that tolerance, absence
           therefore means nothing. A [=Verifier=] MUST NOT treat such an
-          annotation as in force, whatever the time of judgement a [=Use
+          annotation as in force, whatever the [=time of judgement=] a [=Use
           Case Specification=] names (<a href="#outcome"></a>).
-        </p>
-        <p>
-          <strong>How quickly a revocation is seen.</strong> The negative
-          caching parameters of the [=Profile Annotation Issuer=]'s zone and
-          the RRSIG validity period of the zone bound how soon a
-          revocation is seen. Those bounds are
-          properties of the operation of the zone, not of this protocol;
-          see <a href="#revocation-model"></a>.
         </p>
       </section>
 
@@ -2308,7 +2369,7 @@
           <strong>The Issuer Pinning Record.</strong> The first, the
           [=Issuer Pinning Record=], names the [=Core Profile Issuers=] that
           are permitted to issue for this [=Originator=]. It is published at
-          <code>_op.&lt;originator&gt;</code>, in the form that the table of
+          <code>_op.&lt;originator&gt;</code>, with the RR type that the table of
           <a href="#namespace"></a> gives. How a record of it is written,
           and which records at that name are records of it, are specified
           in [[OPF-DNS]]; what each record means for verification is defined
@@ -2316,11 +2377,11 @@
           forms.
         </p>
         <ul>
-          <li>A record of the first form names one permitted
+          <li>A record that names an issuer: it names one permitted
             [=Core Profile Issuer=].</li>
-          <li>A record of the second form declares that this [=Originator=]
-            has no [=Originator Profile=]. A record set that holds a record
-            of this form is the denying form of the [=Issuer Pinning
+          <li>A denying record: it declares that this [=Originator=]
+            has no [=Originator Profile=]. A record set that holds a denying
+            record is the denying form of the [=Issuer Pinning
             Record=].</li>
         </ul>
         <p>
@@ -2333,13 +2394,8 @@
           [[OPF-DNS]] specifies. A record that [[OPF-DNS]] does not read as a
           record of the [=Issuer Pinning Record=], such as a record of
           another protocol (an SPF record, for one), is disregarded, and a
-          record set that holds no record of it leaves the [=Originator=]
-          unpinned, as a <span class="dns-state">Secure</span> proof of
-          absence does. A record of the [=Issuer Pinning Record=] that is of
-          neither form is unusable. A
-          <span class="dns-state">Secure</span> record set that holds records
-          of the [=Issuer Pinning Record=] of which none is usable is a
-          failure; it does not leave the [=Originator=] unpinned.
+          record of the [=Issuer Pinning Record=] that is of neither form is
+          unusable.
         </p>
         <p>
           <strong>How a Verifier compares the named issuers.</strong> A
@@ -2347,10 +2403,10 @@
           [=Issuer Pinning Record=] with the issuer of the
           [=Core Profile=] as a domain name
           (<a href="#originator-identity"></a>) and MUST NOT resolve the
-          names. The records of the first form are read as a set: their
+          names. The records that name an issuer are read as a set: their
           order carries no meaning, and a [=Verifier=] MUST NOT prefer one
           named issuer to another, or disregard one, on account of the
-          record that names it.
+          order in which the records come.
         </p>
         <p>
           <strong>The name queried.</strong> A [=Verifier=] MUST build the
@@ -2360,39 +2416,38 @@
           verification; the [=Verifier=] MUST NOT proceed as though the
           [=Originator=] were unpinned.
         </p>
-        <div class="note" title="A name built from the wrong form">
-          The query for the [=Issuer Pinning Record=] is the one whose
-          <span class="dns-state">Secure</span> absence lets verification go
-          on. A name built wrongly would be a name in some other zone, whose
-          answer says nothing about this [=Originator=]
-          (<a href="#security-resolution-failures"></a>).
-        </div>
         <p>
           <strong>The outcomes.</strong> A [=Verifier=] that consults this
           record set MUST treat the outcomes as follows.
         </p>
         <ul>
-          <li>A <span class="dns-state">Secure</span> answer that holds records of the first form
-            and none of the second: the [=Originator=] is pinned. If
+          <li>A <span class="dns-state">Secure</span> answer that holds records that name
+            an issuer and no denying record: the [=Originator=] is pinned. If
             the issuer of the [=Core Profile=] is not among the issuers they
-            name, verification fails. A record set of the [=Issuer Pinning
-            Record=] in which no record is usable names no issuer, and
-            verification fails.</li>
+            name, that [=Core Profile=] cannot be used, and verification
+            fails unless step 5 of <a href="#procedure"></a> finds another
+            that can be used.</li>
+          <li>A <span class="dns-state">Secure</span> answer that holds records of the
+            [=Issuer Pinning Record=] of which none is usable: verification
+            fails. The [=Originator=] is not unpinned.</li>
           <li>A <span class="dns-state">Secure</span> answer in the denying form:
             verification fails. This holds also where the record set,
             contrary to the [=Originator=]'s requirement on the two forms,
-            holds records of the first form as well: a
+            holds records that name an issuer as well: a
             [=Verifier=] MUST NOT read such a record set as one that names
             permitted issuers.</li>
           <li>A <span class="dns-state">Secure</span> proof of absence, a
             <span class="dns-state">Secure</span> record set that holds no
             record of the [=Issuer Pinning Record=], or an <span class="dns-state">Insecure</span> answer: the
-            [=Originator=] is unpinned. Verification continues and the
+            [=Originator=] is unpinned, unless the [=Use Case
+            Specification=] requires the record, in which case it is a
+            failure. Where the [=Originator=] is unpinned, verification
+            continues and the
             outcome records that it was unpinned
             (<a href="#outcome"></a>). An answer reached through an alias
             is read as this case
             (<a href="#dnssec-and-resolution-outcomes"></a>).</li>
-          <li>Any failure to resolve, and an <span class="dns-state">Indeterminate</span> outcome:
+          <li>A <span class="dns-state">Bogus</span> or <span class="dns-state">Indeterminate</span> outcome, or no usable answer:
             verification fails. It MUST NOT be
             treated as absence, since an attacker who holds a [=Core
             Profile=] from another issuer could otherwise remove the pinning
@@ -2401,8 +2456,8 @@
         <p>
           <strong>The Permitted Host Record.</strong> The second is the
           [=Permitted Host Record=], published at
-          <code>&lt;host&gt;._site._op.&lt;originator&gt;</code> in the form
-          that the table of <a href="#namespace"></a> gives, whose
+          <code>&lt;host&gt;._site._op.&lt;originator&gt;</code> with the RR
+          type that the table of <a href="#namespace"></a> gives, whose
           <span class="dns-state">Secure</span> presence permits that host to present the
           [=Originator Profile=] of this [=Originator=]. A permission is
           given host by host. An [=Originator=] that permits
@@ -2431,12 +2486,13 @@
           since everything the record says is said by its being there. As <a href="#namespace"></a>
           requires, an [=Originator=] publishes no wildcard record under
           <code>_site._op</code>, and no record of this form at a name
-          without an underscore label, a wildcard at the apex included;
-          either would permit every host at once.
+          without an underscore label, a wildcard at the apex included; a
+          wildcard of this form in either place could permit every host at
+          once.
         </p>
         <p>
           <strong>The Verifier's rules.</strong> A [=Verifier=] MUST query
-          the name built from the host as presented, and no other name. A
+          the name built from the canonical form of the host presented, and no other name. A
           [=Verifier=] MUST treat the host as permitted only if the record
           set holds a record that is a Permitted Host Record as [[OPF-DNS]]
           reads it; a record set that holds no such record, for
@@ -2463,6 +2519,8 @@
         <p>
           <strong>The four validation states.</strong> The outcomes named <span class="dns-state">Secure</span>, <span class="dns-state">Insecure</span>, <span class="dns-state">Bogus</span> and <span class="dns-state">Indeterminate</span> are
           the security states of [[RFC4035]], Section 4.3.
+          DNSSEC in this document is as described in [[RFC9364]], which
+          includes the updates that [[RFC6840]] makes to [[RFC4035]].
           Every statement this document makes about the presence or absence
           of a record is a statement about a DNSSEC validation state.
         </p>
@@ -2502,6 +2560,25 @@
           <span class="dns-state">Insecure</span>.
         </p>
         <p>
+          <strong>A Verifier that validates for itself.</strong> A
+          [=Verifier=] that validates for itself MUST NOT accept as
+          <span class="dns-state">Secure</span> an answer synthesized from a
+          wildcard if the signature on it was made with a key of a zone
+          other than the one the wildcard belongs to, such as a zone
+          delegated from it. Such an answer is
+          <span class="dns-state">Bogus</span>. How a [=Verifier=] ensures
+          this is its own matter.
+        </p>
+        <p>
+          <strong>A truncated response.</strong> A response whose TC bit is
+          set has been truncated ([[RFC1035]], Section 4.1.1), and a record
+          or a proof that is missing from it is not shown to be absent. A
+          [=Verifier=] MUST NOT read an outcome from such a response, by
+          whichever of the two means it establishes the state. A
+          [=Verifier=] that does not obtain the complete response, for
+          example by repeating the query over TCP, has no usable answer.
+        </p>
+        <p>
           <strong>Aliases.</strong> At the names this document defines
           (<a href="#namespace"></a>), a [=Verifier=] MUST use a record only
           at the name it queried and MUST NOT follow an alias. This rule
@@ -2510,11 +2587,11 @@
         </p>
         <p>
           <strong>An answer reached through an alias.</strong> An answer in
-          which the record set belongs
-          to another owner name, because a CNAME or DNAME record redirected
-          the query, whether that record was published or synthesized from a
-          wildcard, is a failure for every record an issuer publishes,
-          whatever its validation state. For the [=Originator=]'s records
+          which a CNAME or DNAME record redirected the query to another
+          name, whether that record was published or synthesized from a
+          wildcard, and whether the answer ends in a record set or in a
+          proof of absence, is a failure for every record an issuer
+          publishes, whatever its validation state. For the [=Originator=]'s records
           (<a href="#originator-records"></a>) such an answer is read as an
           <span class="dns-state">Insecure</span> answer would be, unless its validation state is <span class="dns-state">Bogus</span> or
           <span class="dns-state">Indeterminate</span>, in which case the last row of the table of
@@ -2555,7 +2632,8 @@
             </tr>
             <tr>
               <td><span class="dns-state">Bogus</span>, <span class="dns-state">Indeterminate</span>, or no usable answer (a SERVFAIL, a
-                timeout, or any other failure to obtain an answer)</td>
+                timeout, a truncated response that was not completed, or any
+                other failure to obtain an answer)</td>
               <td>Verification fails at that name. It is never read as
                 absence.</td>
             </tr>
@@ -2573,15 +2651,12 @@
         </p>
         <div class="note" title="Indeterminate for the two kinds of Verifier">
           <p>
-            A [=Verifier=] that obtains the state from a resolver sees an
-            <span class="dns-state">Indeterminate</span> outcome as the resolver reports it, which is
-            commonly as it reports an <span class="dns-state">Insecure</span> one; the last row applies in
-            full only to a [=Verifier=] that validates for itself.
-            With a trust anchor for the root, and under the assurance
-            required of a [=Verifier=] that relies on a resolver, an
-            <span class="dns-state">Indeterminate</span> outcome does not arise in practice. What
-            remains is the case in which the DNSSEC records cannot be
-            obtained, which is a resolution failure.
+            With a trust anchor for the root, an
+            <span class="dns-state">Indeterminate</span> outcome arises only where the DNSSEC
+            records needed to determine the state cannot be obtained, which
+            is a resolution failure. A [=Verifier=] that validates for
+            itself sees this directly. A [=Verifier=] that obtains the state
+            from a resolver sees it as the resolver reports it.
           </p>
           <p>
             A [=Verifier=] that
@@ -2613,8 +2688,9 @@
           <tbody>
             <tr>
               <td>One [=Originator Verification Key=]</td>
-              <td>The [=Core Profile Issuer=] removes that key's record from
-                every [=Originator Key Record=] that lists it</td>
+              <td>Each [=Core Profile Issuer=] that lists the key removes its
+                record from every [=Originator Key Record=] of its own that
+                lists it</td>
               <td>Every [=Core Profile=] that carries the key expires</td>
             </tr>
             <tr>
@@ -2657,8 +2733,12 @@
         </p>
         <p>
           <strong>The issuers' requirements.</strong> Issuers meet the
-          following requirements, which keep a document that is valid by its
-          own dates always verifiable.
+          following requirements, without which a document could fail to verify
+          within its own dates. They are not sufficient by themselves: a
+          document also stops verifying when no [=Core Profile=] of its issuer
+          that carries the key is within its period, except where that [=Core
+          Profile=] is a [=Root Core Profile=], which is not judged by its
+          dates.
         </p>
         <ul>
           <li>A [=Profile Annotation Issuer=] MUST NOT give a [=Profile
@@ -2670,13 +2750,14 @@
             of each [=Core Profile=] that contains that key until that [=Core
             Profile=] has expired, and for the [=retention margin=] of
             <a href="#originator-key-records"></a>. The exceptions are a key
-            [=withdrawn=] because it is compromised, and a [=Core Profile=] that is
+            [=withdrawn=] because it is compromised or because the
+            [=Originator=] asks for it, and a [=Core Profile=] that is
             revoked.
             </li>
 
           <li>An issuer MUST keep a [=Key Identifier=] in its [=Issuer Key
             Record=] for at least the longest remaining validity of any
-            unrevoked document it signed with that key, and for the
+            unrevoked [=Profile Document=] it signed with that key, and for the
             [=retention margin=] of <a href="#originator-key-records"></a>. The
             exception is a key removed because it is compromised
             (<a href="#issuer-key-record"></a>).
@@ -2701,28 +2782,20 @@
           therefore does not say which [=Core Profile=] the first of the
           issuers' requirements is measured against. In any case, once
           the [=Signature Validity Period=] of the [=Core Profile=] has ended
-          at the time of judgement, a verification that would rely on it
+          at the [=time of judgement=], a verification that would rely on it
           fails at step 5 of <a href="#procedure"></a>, and no annotation is
           verified with it.
         </div>
         <p>
           <strong>How quickly an act is seen, and the replay
-          window.</strong> The caching parameters of the zone decide how
-          quickly an act in the DNS is seen, and its RRSIG validity period
-          the window in which an old proof can be replayed. This
-          document fixes no values for either; see
-          <a href="#time-parameters"></a>.
-        </p>
-        <p>
-          <strong>The RRSIG validity period of a zone.</strong> A zone's
-          RRSIG validity period is the period within which the RRSIG
-          records of the zone, and so the DNS answers they sign, can be
-          relied on; it belongs to the zone, not to any signed document, and
-          it bounds only how long an answer, a proof of absence among them,
-          can be replayed. This document places no requirement on the RRSIG validity period of a
-          zone; it treats that window, whose cost
-          <a href="#security-revocation-windows"></a> sets out, as a given
-          limit rather than requiring a value for it. The value recommended
+          window.</strong> The caching parameters of a zone decide how
+          quickly an act in the DNS is seen. Its RRSIG validity period,
+          within which the RRSIG records of the zone can be relied on,
+          bounds how long an old answer, a proof of absence included, can be
+          replayed (<a href="#security-revocation-windows"></a>); it belongs
+          to the zone, not to any signed document. This document fixes no
+          values for either and places no requirement on the RRSIG validity
+          period; see <a href="#time-parameters"></a>. The value recommended
           where that period can be set belongs to the operational rules
           under which issuers run their zones [[?OPF-OPS]].
         </p>
@@ -2760,14 +2833,14 @@
             times, within the upper limit that
             <a href="#time-parameters"></a> sets; an accuracy of minutes is
             sufficient for that limit. When it judges whether a [=Signature
-            Validity Period=] contains the time as of which validity is
-            judged, a
+            Validity Period=] contains the [=time of judgement=], a
             [=Verifier=] MAY treat a time that lies outside the period, but
             within its tolerance of either end, as lying within it.
             </li>
-          <li>The ability to parse the documents of the [=Originator Profile
-            Bundle=] and the document that stands for the [=Content
-            Attestation=], and to verify their signatures. A DNS client that
+          <li>The ability to parse the [=Profile Documents=] of the
+            [=Originator Profile Bundle=] and the document that stands for
+            the [=Content Attestation=], and to verify their signatures. A
+            DNS client that
             can retrieve the record types of <a href="#namespace"></a>.
             </li>
         </ul>
@@ -2806,11 +2879,12 @@
           <li>Whether the [=Originator=]'s [=Issuer Pinning Record=] is
             consulted, and
             whether an unpinned result is acceptable.</li>
-          <li>The time at which validity is judged, where it is not the
+          <li>The [=time of judgement=], where it is not the
             default of <a href="#outcome"></a>.</li>
           <li>What serves as the [=Content Attestation=] in that use case,
-            and how the [=Originator=] is determined where that attestation
-            does not name one.</li>
+            any further algorithm accepted for the signature on it
+            (<a href="#common-properties"></a>), and how the [=Originator=] is
+            determined where that attestation does not name one.</li>
         </ul>
         <p>
           Everything else in this procedure is the same in every use case.
@@ -2858,8 +2932,8 @@
         </div>
         <p>
           <strong>Parallel queries.</strong> A [=Verifier=] MAY issue in
-          parallel the queries that follow from documents it has verified;
-          they do not depend on one another. The names of
+          parallel the queries that follow from [=Profile Documents=] it has
+          verified; they do not depend on one another. The names of
           <a href="#originator-records"></a> are built from the [=Identity=] the
           [=Core Profile=] carries, although the [=Presented Identity=]
           itself comes from the delivery channel rather than from the
@@ -2901,6 +2975,14 @@
           counted as one about another party: where the [=Originator=] is
           <code>example.com</code>, a [=Core Profile=] about
           <code>news.example.com</code> counts toward bound 4, not bound 5.
+          Whether the [=Verifier=] can use a [=Profile Document=] makes no
+          difference to the count under bounds 2 to 5, apart from the copy
+          of a [=Root Core Profile=] named below. A [=Profile
+          Document=] signed with an algorithm the [=Verifier=] does not
+          accept is counted, and so is one that lacks something it has to
+          carry. What is not a well-formed JSON Web Signature, or does not
+          show its kind, its issuer or the [=Identity=] it is about, is
+          nonetheless not counted.
         </p>
         <p>
           <strong>Counting under bounds 4 and 5.</strong> Bounds 4 and 5
@@ -2909,12 +2991,13 @@
           carries them. A document that the [=Originator Profile Bundle=]
           carries more than once, as the same sequence of octets, counts
           once toward every bound and is processed once. An [=Issuer
-          Accreditation=] about the [=Originator=] that falls within bound 3
-          may also serve as a step of an [=Accreditation Chain=], and a
+          Accreditation=] about the [=Originator=] that falls within bounds 2
+          and 3 may also serve as a step of an [=Accreditation Chain=], and a
           [=Root Core Profile=] that is the same sequence of octets as one the
           [=Verifier=] holds is not used
           (<a href="#root-core-profile-and-accreditation-chain"></a>); neither
-          is counted toward bound 4.
+          is counted toward bound 4, and such a [=Root Core Profile=] is not
+          counted toward bound 5 either.
         </p>
         <p>
           <strong>Exceeding a bound.</strong> Exceeding a bound is not by
@@ -2923,18 +3006,26 @@
         </p>
         <ul>
           <li>Bounds 2 and 3: the [=Verifier=] takes the [=Profile
-            Annotations=] in the order in which the [=Originator Profile
-            Bundle=] presents them (<a href="#originator-profile-bundle"></a>),
-            counting distinct [=Profile Annotation Issuers=] in that same
-            order, and stops when either bound is reached. An annotation it
+            Annotations=] about the [=Originator=] in the order in which the
+            [=Originator Profile Bundle=] presents them
+            (<a href="#originator-profile-bundle"></a>), counting both the
+            annotations and the distinct
+            [=Profile Annotation Issuers=] in that same order. Once it has
+            counted eight issuers, it passes over an annotation of any other
+            issuer without counting it. It takes no annotation after the
+            thirty-second it has counted. An annotation it passes over or
             does not reach is not in force, as with any other annotation it
             does not use.</li>
           <li>Bound 1: an [=Accreditation Chain=] cannot be shortened in that
             way. A chain deeper than four steps is not verified, so the
-            documents of the issuer at its end are not verified either. This
-            fails the verification where that issuer is the [=Core Profile
-            Issuer=], and leaves the annotation out of force where it is a
-            [=Profile Annotation Issuer=].</li>
+            [=Profile Documents=] issued by the issuer at its end are not
+            verified through it.
+            If no other chain to that issuer verifies locally, the excess
+            depth fails the verification where that issuer is the [=Core
+            Profile Issuer=], unless step 5 of <a href="#procedure"></a> finds
+            another [=Core Profile=] that can be used, and leaves the
+            annotation out of force where it is a [=Profile Annotation
+            Issuer=].</li>
           <li>Bounds 4 and 5: a [=Profile Document=] beyond either is
             ignored, as a [=Profile Document=] the procedure does not use
             (<a href="#originator-profile-bundle"></a>); it does not by
@@ -2949,8 +3040,8 @@
           to themselves. Verifying locally first means that a
           [=Profile Document=] whose signature does not verify locally produces
           no query at all, because it has no chain to a
-          [=Root Core Profile=]. The bounds then limit what a party with a
-          genuine chain can ask for.
+          [=Root Core Profile=]. The bounds then limit how many queries a
+          party with a genuine chain can cause.
         </p>
         <p>
           They also keep the cost of a
@@ -2958,13 +3049,16 @@
           issues one query for the [=Issuer Pinning Record=], two for the
           [=Core Profile Issuer=], one for each [=Profile Annotation
           Issuer=], one for each [=Profile Annotation=], and three for each
-          step of each chain. At the bounds that is one hundred and
-          fifty-one queries, and one more where the [=Permitted Host
-          Record=] is consulted; once the chains are cached, which
-          <a href="#chain-verification"></a> permits, the same verification
-          costs forty-three. Opaque [=record labels=] leave a zone's negative
-          answers aggressively cacheable, which is what keeps the repeated
-          absence checks cheap for the zones that answer them.
+          step of each chain, and one more where the [=Permitted Host
+          Record=] is consulted. The bounds limit how many [=Profile
+          Documents=] a [=Verifier=] processes in one verification, and so
+          how many DNS records it looks up. A record that several chains share needs to be asked for
+          only once. Once the chains are cached, which
+          <a href="#chain-verification"></a> permits, the queries for their
+          steps are no longer issued. Opaque [=record labels=] leave a
+          zone's negative answers aggressively cacheable, which is what
+          keeps the repeated absence checks cheap for the zones that answer
+          them.
         </p>
         <p>
           The values are chosen with room above what is deployed rather than
@@ -2990,10 +3084,15 @@
           present.
         </p>
         <p>
-          Thirty-six is four steps for each of the nine chains a
-          verification can need, one for the [=Core Profile Issuer=] and one
-          for each of eight [=Profile Annotation Issuers=]. An [=Originator
-          Profile Bundle=] within the other bounds never needs more, and the bound keeps the
+          Thirty-six is reached by counting chains: one for the [=Core
+          Profile Issuer=] and one for each [=Profile Annotation Issuer=],
+          of which bound 2 allows eight, make nine chains, and each has at
+          most four steps (bound 1). An [=Originator Profile Bundle=] within
+          the other bounds needs no more while it uses one chain and carries
+          one [=Core Profile=] for each issuer. A second [=Core
+          Profile=] of an issuer whose keys are being changed takes one of
+          the thirty-six places, so an [=Originator Profile Bundle=] that
+          fills them has no room for it. The bound keeps the
           local work of building chains as predictable as the queries that
           follow.
         </p>
@@ -3010,12 +3109,11 @@
         </p>
         <p>
           The bounds limit the number of [=Profile Documents=], not the
-          number of chains that can be built from them. The first chain that
-          verifies from a party toward the root depends only on that party
-          and on the steps that remain toward the root. It can therefore be
-          found once and used again, and the local work is bounded by the
-          number of [=Profile Documents=] and the depth of a chain rather
-          than by the number of chains.
+          number of chains that can be built from them. The signature of a
+          [=Profile Document=] is verified once, whatever the number of
+          chains the [=Profile Document=] appears in, so the number of
+          signature verifications is bounded by the number of [=Profile
+          Documents=] rather than by the number of chains.
         </p>
         </div>
 
@@ -3025,7 +3123,7 @@
         <h3>Procedure</h3>
         <p>
           <strong>The steps, and what a failure is.</strong> A [=Verifier=]
-          carries out the following steps. Unless a step says
+          MUST carry out the following steps. Unless a step says
           otherwise, a check that does not succeed is a failure of the
           verification as a whole. Each step that queries the DNS is marked
           (DNS); the order in which the queries may be made is at the end of
@@ -3033,13 +3131,23 @@
         </p>
         <ol class="algorithm">
           <li>
-            <strong>Take the inputs.</strong> Obtain the [=Originator Profile
-            Bundle=], the [=Content Attestation=] or what the [=Use Case
-            Specification=] has stand for it
-            (<a href="#use-case-interface"></a>, item 7), and the
-            [=Presented Identity=] as the [=Use Case Specification=]
-            defines. Ignore any document in the [=Originator Profile Bundle=]
-            that this procedure does not use; its presence is not a failure.
+            <p>
+              <strong>Take the inputs.</strong> Obtain the [=Originator Profile
+              Bundle=], the [=Content Attestation=] or what the [=Use Case
+              Specification=] has stand for it
+              (<a href="#use-case-interface"></a>, item 7), and the
+              [=Presented Identity=] as the [=Use Case Specification=]
+              defines. Ignore any document in the [=Originator Profile Bundle=]
+              that this procedure does not use; its presence is not a failure.
+            </p>
+            <p>
+              <strong>Where nothing attests the content.</strong> Where there is
+              neither a [=Content Attestation=] nor what the [=Use Case
+              Specification=] has stand for it, the procedure ends at this step
+              and yields no outcome (<a href="#outcome"></a>). This is not a
+              failure, and nothing has verified; what is said in that case is a
+              matter for the [=Use Case Specification=].
+            </p>
           </li>
           <li>
             <strong>Verify the chains locally</strong> (DNS for the checks
@@ -3049,7 +3157,8 @@
             the bounds of <a href="#ordering-and-parallelism"></a> allow,
             verify its [=Accreditation Chain=] from a [=Root Core Profile=] the
             [=Verifier=] accepts, as specified in
-            <a href="#chain-verification"></a>. No DNS query is issued for
+            <a href="#chain-verification"></a>, which also says which chain
+            is used where there is more than one. No DNS query is issued for
             an issuer whose chain has not been verified; for a [=Root
             Issuer=], its [=Root Core Profile=] serves as that chain.
           </li>
@@ -3081,17 +3190,27 @@
             [=Verifier=] elects to, and apply the outcomes of
             <a href="#originator-records"></a>. Record whether the
             [=Originator=] was pinned or unpinned, or that its [=Issuer
-            Pinning Record=] was not consulted (<a href="#outcome"></a>).
+            Pinning Record=] was not consulted; where the answer leaves it
+            neither pinned nor unpinned, record nothing about pinning
+            (<a href="#outcome"></a>).
           </li>
           <li>
             <p>
               <strong>Check the [=Core Profile=]</strong> (DNS). Verify the
               signature on the [=Core Profile=] with the key of the [=Core
               Profile Issuer=] taken from that issuer's own [=Core Profile=],
-              which step 2 verified or the [=Verifier=] holds as a [=Root Core
+              which step 2 verified (where there is more than one, the one
+              chosen as <a href="#chain-verification"></a> specifies)
+              or the [=Verifier=] holds as a [=Root Core
               Profile=]. Check that the [=Core Profile=] is
-              within its [=Signature Validity Period=] at the time of
-              judgement (<a href="#outcome"></a>).
+              within its [=Signature Validity Period=] at the [=time of
+              judgement=] (<a href="#outcome"></a>), and, whatever the [=time
+              of judgement=], that that period has not ended at the time of
+              verification, judged with the tolerance of
+              <a href="#verifier-prerequisites"></a>. Some time after the
+              period has ended the [=Originator Key Record=] can be removed
+              (<a href="#originator-key-records"></a>), and its absence then
+              no longer means a revocation.
             </p>
             <p>
               <strong>The issuer's standing and its key.</strong> Check also
@@ -3114,7 +3233,9 @@
               <a href="#originator-profile-bundle"></a>, within bound 5 of
               <a href="#ordering-and-parallelism"></a>. For each in turn,
               carry out step 2 for its [=Core Profile Issuer=], step 4, the
-              checks of this step, step 6 and step 7; the [=Core
+              checks of this step, step 6 and step 7, and any check the
+              [=Use Case Specification=] adds that depends on the [=Core
+              Profile=] (<a href="#use-case-interface"></a>); the [=Core
               Profile=] used is the first for which all of these succeed.
             </p>
           </li>
@@ -3151,7 +3272,7 @@
             </p>
             <p>
               <strong>The period.</strong> Check also that the [=Content Attestation=]
-              is within its [=Signature Validity Period=] at the time of judgement
+              is within its [=Signature Validity Period=] at the [=time of judgement=]
               (<a href="#outcome"></a>), which needs no query either. Where what the
               [=Use Case Specification=] has stand for the [=Content Attestation=]
               (<a href="#use-case-interface"></a>, item 7) states no [=Signature
@@ -3187,7 +3308,8 @@
               <li>Its issuer holds its kind, that is, one of the following
                 holds:
                 <ol type="i">
-                  <li>the [=Verifier=] verifies for that issuer an [=Issuer
+                  <li>this annotation is not an [=Issuer Accreditation=], and
+                    the [=Verifier=] verifies for that issuer an [=Issuer
                     Accreditation=], with the chain of that accreditation,
                     that carries a set of kinds containing the kind of this
                     annotation;</li>
@@ -3204,11 +3326,13 @@
               </li>
               <li>Its signature verifies with the key of its [=Profile
                 Annotation Issuer=] taken from that issuer's [=Core
-                Profile=], which step 2 verified or the [=Verifier=] holds as
+                Profile=], which step 2 verified (where there is more than
+                one, the one chosen as <a href="#chain-verification"></a>
+                specifies) or the [=Verifier=] holds as
                 a [=Root Core Profile=].</li>
 
-              <li>It is within its [=Signature Validity Period=] at the time
-                of judgement, and, whatever the time of judgement, that
+              <li>It is within its [=Signature Validity Period=] at the [=time
+                of judgement=], and, whatever the [=time of judgement=], that
                 period has not ended at the time of verification, judged with
                 the tolerance of <a href="#verifier-prerequisites"></a>
                 (<a href="#revocation-records"></a>). Where it carries a
@@ -3229,10 +3353,10 @@
             <p>
               <strong>Two chains.</strong> The [=Issuer Accreditation=]
               through which the issuer holds the kind, and its chain, need not
-              be those through which the issuer's key is taken. Each is
-              verified, with the checks in the DNS of
-              <a href="#chain-verification"></a>, and either failing leaves
-              the annotation out of force.
+              be those through which the issuer's key is taken; the table of
+              <a href="#chain-verification"></a> says which chain is used for
+              each. Each is verified, with the checks in the DNS of that
+              section, and either failing leaves the annotation out of force.
             </p>
             <p>
               <strong>An [=Issuer Accreditation=] about the
@@ -3271,9 +3395,12 @@
           <li>Apart from step 7's use of the answer of step 6, steps 6 to 8
             do not depend on one another.</li>
           <li>Where step 5 chooses among several [=Core Profiles=] about the
-            [=Originator=], it does so with the results of steps 4, 6 and 7
-            for each candidate in turn, each obtained after the signature on
-            that candidate has been verified.</li>
+            [=Originator=], it does so with the results of steps 2, 4, 5, 6
+            and 7, and of the checks a [=Use Case Specification=] adds, for
+            each candidate in turn, those of steps 4, 6 and 7
+            obtained after the signature on
+            that candidate has been verified.
+            </li>
         </ul>
       </section>
 
@@ -3287,7 +3414,11 @@
           Accreditation=] with a key of that [=Root Core Profile=], takes from the
           [=Core Profile=] of the issuer so accredited the key that verifies
           the next [=Issuer Accreditation=], and so on until it reaches the
-          issuer whose document it is verifying.
+          issuer whose document it is verifying. The order in which the
+          [=Originator Profile Bundle=] presents the [=Profile Documents=]
+          does not say which of them depends on which: the [=Verifier=] does
+          not assume that what it needs to verify a [=Profile Document=]
+          comes before that [=Profile Document=].
         </p>
         <p>
           <strong>More than one Root Core Profile of a Root Issuer.</strong>
@@ -3301,13 +3432,8 @@
           <strong>The periods of each Issuer Accreditation.</strong> The
           [=Verifier=] MUST check the periods of each [=Issuer Accreditation=] along the chain
           as step 8 of <a href="#procedure"></a> checks those of an
-          annotation, the time of judgement being that of
+          annotation, the [=time of judgement=] being that of
           <a href="#outcome"></a>.
-        </p>
-        <p>
-          The [=Root Core Profile=], which is not an [=Issuer
-          Accreditation=], is not judged by its dates
-          (<a href="#root-core-profile-and-accreditation-chain"></a>).
         </p>
         <p>
           <strong>The Core Profile of each issuer along the chain.</strong>
@@ -3318,9 +3444,17 @@
           else issued is ignored, as a [=Profile Document=] the procedure
           does not use (<a href="#originator-profile-bundle"></a>). It MUST NOT use a
           [=Core Profile=] so issued until it has verified the signature on
-          that [=Core Profile=] with a key of its issuer and checked that
-          the [=Core Profile=] is within its [=Signature Validity Period=] at
-          the time of judgement (<a href="#outcome"></a>).
+          that [=Core Profile=] with a key of its issuer and checked its
+          [=Signature Validity Period=] as step 5 of
+          <a href="#procedure"></a> checks that of a [=Core Profile=] about
+          the [=Originator=]: against the [=time of judgement=] and, for its
+          end, against the time of verification as well. Some time after the
+          period has ended, the key that signed the [=Core Profile=] can be
+          removed from its issuer's [=Issuer Key Record=], and the result of
+          check (b) would depend on when that was done. The [=Root Core
+          Profile=], which is not judged by its dates
+          (<a href="#root-core-profile-and-accreditation-chain"></a>), is
+          not subject to this check.
         </p>
         <div class="note" title="Where an issuer's Core Profile may come from">
           Accepted only from the [=Root Issuer=] or a [=Core Profile Issuer=]
@@ -3337,12 +3471,20 @@
           <a href="#originator-identity"></a> specifies. The [=Originator
           Profile Bundle=] can carry more than one [=Core Profile=] about
           that [=Identity=] issued by an issuer so established, as happens while
-          the issuer's keys are being changed. The [=Verifier=] MUST then
-          take the first of them in the order of the [=Originator Profile
-          Bundle=] whose signature verifies and that is within its
-          [=Signature Validity Period=] at the time of judgement. All of them
-          count toward bound 4
-          of <a href="#ordering-and-parallelism"></a>.
+          the issuer's keys are being changed.
+        </p>
+        <p>
+          To verify a [=Profile Document=] signed by the issuer those
+          [=Core Profiles=] are about, the [=Verifier=] MUST then take the
+          first of them, in the order of the [=Originator Profile Bundle=],
+          that carries the key which signed the [=Profile Document=], whose
+          own signature verifies and whose [=Signature Validity Period=]
+          passes the check that the paragraph "The Core Profile of each issuer
+          along the chain" requires. A chain in which none of them
+          can be so taken does not verify locally for that [=Profile
+          Document=]. The choice is made locally, and no other [=Core
+          Profile=] of that issuer is tried for the [=Profile Document=]
+          being verified where a check in the DNS does not succeed.
         </p>
         <p>
           <strong>What is not an Accreditation Chain.</strong> A party
@@ -3364,6 +3506,112 @@
           [=Identity=].
         </div>
         <p>
+          <strong>When a chain verifies locally.</strong> A chain verifies
+          locally where all of the following hold:
+        </p>
+        <ul>
+          <li>it is an [=Accreditation Chain=] that ends at an
+            accepted [=Root Core Profile=] and is within bound 1 of
+            <a href="#ordering-and-parallelism"></a>;</li>
+          <li>the signature and the
+            periods of each of its [=Issuer Accreditations=] pass the checks
+            of this section;</li>
+          <li>the [=Revocation Record Name=] of each of its [=Issuer
+            Accreditations=] lies below the Revocation Record node of the
+            issuer that signed it (<a href="#record-names"></a>); and</li>
+          <li>for each [=Issuer Accreditation=] that an
+            issuer along it other than the [=Root Issuer=] signed, a [=Core
+            Profile=] of that issuer can be taken as the paragraphs under
+            "Which Core Profile is the next" say.</li>
+        </ul>
+        <p>
+          A chain verifies locally for a
+          [=Profile Document=] where a [=Core Profile=] of the issuer it
+          leads to can be so taken for that [=Profile Document=] as well. An
+          [=Issuer Accreditation=] about the [=Originator=] that the
+          [=Verifier=] passes over or does not reach under bounds 2 and 3
+          does not serve as a step.
+        </p>
+        <p>
+          <strong>Which chain is used.</strong> More than one chain can lead
+          to an issuer. For each of the following, the [=Verifier=] uses the
+          first of the chains considered, in the order of
+          <a href="#root-core-profile-and-accreditation-chain"></a>, that
+          verifies locally as the last column says. It passes over one that
+          does not, and takes the next.
+        </p>
+        <table class="simple">
+          <thead>
+            <tr>
+              <th>What is verified</th><th>Chains considered</th>
+              <th>What has to verify locally</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A [=Core Profile=] about the [=Originator=], and the key
+                that signed it</td>
+              <td>those that establish its issuer as a [=Core Profile
+                Issuer=]</td>
+              <td>the chain, for that [=Core Profile=]</td>
+            </tr>
+            <tr>
+              <td>That the issuer of a [=Profile Annotation=] holds its
+                kind</td>
+              <td>those that end with an [=Issuer Accreditation=] that
+                grants the kind, whether the same one or different ones; for
+                an [=Issuer Accreditation=], one that states the standing of
+                an [=Accreditation Body=]</td>
+              <td>the chain, whether or not a [=Core Profile=] of the issuer
+                itself can be taken in it</td>
+            </tr>
+            <tr>
+              <td>The key that signed a [=Profile Annotation=]</td>
+              <td>those that establish its issuer as a [=Profile Annotation
+                Issuer=] or, for an [=Issuer Accreditation=], as an
+                [=Accreditation Body=] instead; only where none of these
+                verifies locally for the annotation, those that establish
+                the issuer in another standing, in the same order</td>
+              <td>the chain, for that annotation</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          The chain of the first row is chosen for each [=Core Profile=]
+          about the [=Originator=] that step 5 of
+          <a href="#procedure"></a> checks, and the issuer's key is taken
+          through that chain alone. Where the issuer is a [=Root Issuer=],
+          its [=Root Core Profile=] serves as the chain; in the second row
+          it does so for an [=Issuer Accreditation=] only.
+        </p>
+        <p>
+          <strong>One chain for the checks in the DNS.</strong> The checks in
+          the DNS are made for the chain so chosen alone and decide the
+          outcome. Where they do not succeed, no other chain is tried in its
+          place for the [=Profile Document=] being verified, whatever
+          standing the chain establishes.
+        </p>
+        <div class="note" title="The cost of trying a second chain">
+          The first chain alone decides because trying the next on a failed
+          check in the DNS would make the number of queries depend on the
+          number of chains that can be built from the [=Profile Documents=]. The party
+          that assembles the [=Originator Profile Bundle=] chooses the order,
+          and places first a path it knows to be in force.
+        </div>
+        <p>
+          <strong>Two standings in one Issuer Accreditation.</strong> The
+          standing of an issuer along a chain is what the [=Issuer
+          Accreditation=] of its step states; another accreditation of the
+          same issuer, which is not a step of that chain, adds nothing to
+          it. An [=Accreditation Body=] that also issues the [=Core
+          Profile=] of an issuer it accredits therefore holds both
+          standings, that of an [=Accreditation Body=] and that of a [=Core
+          Profile Issuer=], in one [=Issuer Accreditation=]. Were they
+          stated in two, no chain would contain both, and what the issuer
+          signed would not verify with that [=Core Profile=], although it is
+          genuine.
+        </p>
+        <p>
           <strong>The checks in the DNS.</strong> For each step of a
           verified chain, the [=Verifier=] MUST then check in the DNS that:
         </p>
@@ -3372,28 +3620,34 @@
             Accreditation=] of that step is present in the [=Issuer Key
             Record=] of the parent issuer, which issued that accreditation
             (for the topmost step, the [=Root Issuer=]);</li>
-          <li>the [=Key Identifier=] of the key that signed the [=Core
-            Profile=] of the issuer accredited at that step is present in
-            the [=Issuer Key Record=] of the issuer that issued that [=Core
-            Profile=]; and</li>
-          <li>the [=Revocation Record Name=] of the [=Issuer Accreditation=] of
-            that step lies below the Revocation Record node of the parent issuer
-            (<a href="#record-names"></a>), and the accreditation has not been
-            revoked, by the checks of <a href="#revocation-records"></a>.</li>
+          <li>for each [=Core Profile=] of the issuer accredited at that step
+            that the [=Verifier=] uses for the [=Profile Document=] it is
+            verifying, the [=Key Identifier=] of the key that signed that
+            [=Core Profile=] is present in the [=Issuer Key Record=] of the
+            issuer that issued it; and
+            </li>
+          <li>the [=Issuer Accreditation=] of that step has not been revoked, by
+            the checks of <a href="#revocation-records"></a> at the
+            [=Revocation Record Name=] it carries.</li>
         </ol>
         <p>
-          <strong>A check that does not succeed.</strong> A check (a) to (c)
-          that does not succeed, like a check of the [=Signature Validity
-          Period=] of an
-          [=Issuer Accreditation=], has the following effect, as for a
+          <strong>A check that does not succeed.</strong>
+          Where no chain verifies locally, or a check (a) to (c) does not
+          succeed, the effect is the following, as for a
           chain that is too deep (<a href="#ordering-and-parallelism"></a>):
         </p>
         <ul>
           <li>where the chain is that of the [=Core Profile Issuer=], the
-            verification fails;</li>
+            [=Core Profile=] about the [=Originator=] that is being tried
+            cannot be used, and the verification fails unless step 5 of
+            <a href="#procedure"></a> finds another that can;</li>
           <li>where the chain is that of a [=Profile Annotation Issuer=],
             the annotation is out of force.</li>
         </ul>
+        <p>
+          A check (b) that does not succeed for one [=Core Profile=] of an
+          issuer affects only what is verified with that [=Core Profile=].
+        </p>
         <p>
           Every step is checked because an issuer whose own accreditation has
           been revoked cannot pass on a standing it no longer has.
@@ -3419,20 +3673,15 @@
         <p>
           <strong>How long a cached chain may be used.</strong> The
           [=Verifier=] MUST NOT use a cached chain after the shortest time to live of
-          the records it consulted for that chain has elapsed, nor after the
+          the DNS answers it consulted for that chain, proofs of absence
+          included, has elapsed, nor after the
           end of the [=Signature Validity Period=] of any [=Profile Document=] in the
           chain other than
-          the [=Root Core Profile=]. It MUST NOT use it for a time of
-          judgement that any such [=Profile Document=] does not cover
+          the [=Root Core Profile=]. It MUST NOT use it for a [=time of
+          judgement=] that any such [=Profile Document=] does not cover
           (<a href="#outcome"></a>). It SHOULD keep that cache in storage
           that outlives a single verification.
         </p>
-        <div class="note" title="A cache that outlives one verification">
-          The same chain serves every document that issuer signs. The value
-          of the cache is that a later verification need not repeat the
-          same queries (<a href="#ordering-and-parallelism"></a>), which a
-          cache that lasted one verification would not give.
-        </div>
         <p>
           <strong>A cached chain and the Originator Profile Bundle.</strong>
           A cached chain does not take the place of a [=Profile Document=] the
@@ -3442,7 +3691,7 @@
           issuer's keys are being changed, the [=Verifier=] verifies that
           step with the [=Core Profile=] the [=Originator Profile Bundle=]
           carries. Where it carries several, the [=Verifier=] chooses among
-          them as <strong>Which Core Profile is the next</strong> says.
+          them as the paragraphs under "Which Core Profile is the next" say.
         </p>
 
       </section>
@@ -3458,9 +3707,13 @@
             <a href="#procedure"></a>;</li>
           <li>the [=Identity=] of the [=Originator=] it is attributed to;</li>
           <li>which [=Profile Annotations=] are in force, each with the
-            [=Profile Annotation Issuer=] that issued it;</li>
+            [=Profile Annotation Issuer=] that issued it, or, where the
+            verification failed, nothing about the [=Profile Annotations=];</li>
           <li>whether the [=Originator=] was pinned or unpinned, or whether
-            its [=Issuer Pinning Record=] was not consulted;</li>
+            its [=Issuer Pinning Record=] was not consulted, or, where the
+            answer leaves the [=Originator=]
+            neither pinned nor unpinned (<a href="#originator-records"></a>),
+            nothing about pinning;</li>
           <li>whether the [=Presented Identity=] was bound to the
             [=Originator=]'s [=Identity=], or whether the binding was not
             checked because the setting supplied no [=Presented Identity=]
@@ -3476,11 +3729,15 @@
         <ul>
           <li>MUST NOT present a [=Profile Annotation=] that is not in force
             as though it were;</li>
-          <li>MUST distinguish a pinned [=Originator=], an unpinned one and
-            one whose [=Issuer Pinning Record=] was not consulted from one
-            another; and</li>
+          <li>MUST distinguish in the outcome between a pinned
+            [=Originator=], an unpinned one and one whose [=Issuer Pinning
+            Record=] was not consulted; and</li>
           <li>MUST report a binding that was not checked as such.</li>
         </ul>
+        <p>
+          Whether and how a [=Recipient=] is shown that distinction is
+          outside the second requirement.
+        </p>
         <p>
           <strong>What an outcome with the binding not checked says.</strong>
           Such an outcome says that the [=Content Attestation=] verified,
@@ -3491,13 +3748,14 @@
         <p>
           <strong>Results of a use case.</strong> A [=Use Case
           Specification=] can define results of its own on top of this
-          outcome. Such results do not change what the procedure yields, nor
-          what a [=Verifier=] reports under the requirements above.
+          outcome; they change neither it nor the requirements above.
         </p>
         <p>
-          <strong>The time of judgement.</strong> Unless the [=Use Case
-          Specification=] defines otherwise, validity
-          is judged at the time of verification: every check of a
+          <strong>The time of judgement.</strong> The <dfn>time of
+          judgement</dfn> is the time as
+          of which validity is judged. Unless the [=Use Case
+          Specification=] defines otherwise, it is the time of verification:
+          every check of a
           [=Signature Validity Period=] in
           <a href="#procedure"></a> is made against that time. A
           [=Use Case Specification=] that judges at another time, such as
@@ -3507,7 +3765,8 @@
         </p>
         <p>
           <strong>A time the signer wrote is never the time of
-          judgement.</strong> A time at which a [=Use Case Specification=]
+          judgement.</strong> A time, other than the time of verification,
+          at which a [=Use Case Specification=]
           judges validity MUST be one the delivery channel gives the
           [=Verifier=]. A time the signer wrote, such as the beginning of a
           document's own [=Signature Validity Period=], or a time carried as
@@ -3589,6 +3848,15 @@
         and it gives no protection against an attack that sets the
         [=Verifier=]'s clock itself.
       </div>
+      <p>
+        <strong>A clock that is wrong.</strong> A clock that runs behind errs
+        toward accepting: a [=Profile Document=] whose period has ended
+        appears valid, and so does a revoked [=Profile Annotation=] whose
+        [=Revocation Record=] has since been removed, because the time for
+        which the record is kept (<a href="#revocation-records"></a>) allows
+        for the tolerance alone and not for an error of the clock as well. A
+        clock that runs ahead errs toward failure.
+      </p>
 
       <table class="simple">
         <thead>
@@ -3670,15 +3938,6 @@
         admissible. The revocation is seen within the time to live of its
         [=Originator Key Record=], whatever the length of the period.
       </div>
-      <p>
-        <strong>Two parameters a DNS provider often sets.</strong> The
-        negative caching parameters of a zone and its RRSIG validity period
-        are commonly set by a DNS provider rather than by the party that
-        answers for the zone. An
-        issuer that cannot set those two cannot promise how quickly its
-        revocations take effect, nor how soon a new record can be relied
-        on.
-      </p>
     </section>
 
     <section id="use-case-interface">
@@ -3760,9 +4019,15 @@
         <code>_op</code>, change what presence or absence means at any name
         of <a href="#namespace"></a>, or weaken a requirement of this
         document. It MAY impose requirements this document does not, and
-        MAY require what this document leaves optional. A [=Use Case
+        MAY require what this document leaves optional. It MAY also list
+        further algorithms for the signature on what stands for the [=Content
+        Attestation=] (<a href="#common-properties"></a>); doing so does not
+        weaken a requirement of this document. A [=Use Case
         Specification=] uses the terms of <a href="#terminology"></a> with
-        the meanings given there. A [=Use Case Specification=] that adds a
+        the meanings given there.
+      </p>
+      <p>
+        A [=Use Case Specification=] that adds a
         document particular to its use case to the [=Originator Profile=]
         (<a href="#terminology"></a>) defines what it contains, whether an
         [=Originator Profile Bundle=] has to carry it, and how it reaches
@@ -3813,6 +4078,20 @@
           that the resolver validates.
         </p>
         <p>
+          Assurance that a resolver validates is not assurance that it
+          validates correctly. A [=Verifier=] that relies on a resolver
+          depends on that resolver being kept up to date and on how it is
+          configured, and one that validates for itself depends in the same
+          way on its own software. While a fault in either is not corrected,
+          a forged answer can appear validated, a record that exists can
+          appear absent, and a signed zone can appear unsigned. A negative
+          trust anchor that the operator of a resolver has set for a zone
+          makes the zone appear unsigned while it is in place. Either can
+          make a pinned [=Originator=] appear unpinned. A fault can also
+          hide the revocation of a [=Profile Annotation=], for longer than
+          the windows of <a href="#security-revocation-windows"></a>.
+        </p>
+        <p>
           A [=Verifier=] that has neither
           means cannot tell a <span class="dns-state">Secure</span> answer from any other, and every DNS
           step of the procedure fails for it. This is a real constraint on
@@ -3827,11 +4106,60 @@
           issuer's zone controls what the framework believes about that
           issuer's keys and about the [=Core Profiles=] or [=Profile
           Annotations=] it has issued, and whoever controls
-          an [=Originator=]'s zone controls its pinning. The security of a
-          zone's DNSSEC keys and of the interface through which it is
-          provisioned is therefore part of the security of the framework.
+          an [=Originator=]'s zone controls its pinning. That control passes
+          with the domain name. A party that comes to hold an issuer's name
+          can publish the key records the issuer had published and leave out
+          its [=Revocation Records=]. What the issuer had revoked then
+          appears valid, and a key it had withdrawn appears current, until
+          the [=Signature Validity Periods=] of the [=Profile Documents=]
+          concerned end or the
+          issuer's own [=Issuer Accreditation=] is revoked. A party that
+          comes to hold an [=Originator=]'s name and obtains a [=Core
+          Profile=] for it can have its own content shown with the [=Profile
+          Annotations=] issued about the earlier holder, until their issuers
+          revoke them or their periods end
+          (<a href="#profile-annotation-model"></a>). The security of a
+          zone's DNSSEC keys, of the interface through which it is
+          provisioned and of the registration of its domain name is
+          therefore part of the security of the framework.
           The requirements that follow are operational and are not stated
           here.
+        </p>
+      </section>
+
+      <section id="security-transport">
+        <h3>Dependence on TLS, and What TLS Does Not Establish</h3>
+        <p>
+          In most cases [=Content=] travels over TLS, and so do the
+          [=Originator Profile Bundle=] and the [=Content Attestation=] that
+          accompany it. This document does not specify TLS, but the
+          framework assumes that it works. What each use case relies on,
+          including any signature the channel itself puts on what it
+          delivers, is stated by its [=Use Case Specification=]
+          (<a href="#security-elsewhere"></a>).
+        </p>
+        <p>
+          TLS protects the exchange while it is under way. About the party
+          at the other end, all that a [=Verifier=] can rely on TLS to
+          establish is that the party controls the domain name under which
+          it was reached. Some certificates also name an organization, but a
+          [=Verifier=] cannot count on that, and no certificate says that
+          the party is the [=Originator=] of the [=Content=]. This is not
+          enough for a [=Recipient=] to judge who stands behind the
+          [=Content=], which is why the framework exists
+          (<a href="#introduction"></a>). What the framework adds depends in
+          its turn on the control of domain names, those of the issuers
+          included (<a href="#security-dnssec"></a>).
+        </p>
+        <p>
+          The signatures and the DNS checks of this document do not take the
+          place of the protection TLS gives to the exchange. They let a
+          [=Verifier=] detect a change to what is signed, but they do not
+          keep [=Content=] secret. Nor do they stop an attacker who can
+          alter the exchange from taking the [=Originator Profile Bundle=]
+          and the [=Content Attestation=] away. That produces no false
+          result, but what arrives then looks like content that never had
+          them.
         </p>
       </section>
 
@@ -3839,9 +4167,9 @@
         <h3>Resolution Failures and the Pinning Downgrade</h3>
         <p>
           <a href="#dnssec-and-resolution-outcomes"></a> reads a <span class="dns-state">Bogus</span>
-          answer, an <span class="dns-state">Indeterminate</span> outcome, a SERVFAIL, a timeout and any
-          other absence of a usable answer as a failure of the
-          verification, at every name, and never as absence. The reason is the [=Issuer Pinning Record=].
+          answer, an <span class="dns-state">Indeterminate</span> outcome and any other absence of a
+          usable answer as a failure of the check made at that name, and
+          never as absence. The reason is the [=Issuer Pinning Record=].
         </p>
         <p>
           Suppose a [=Verifier=]
@@ -3869,14 +4197,36 @@
           its zone is signed (<a href="#originator-records"></a>).
         </p>
         <p>
+          A fault or a setting of the kind <a href="#security-dnssec"></a>
+          describes can also give one of these two outcomes for a record
+          that exists in a signed zone.
+        </p>
+        <p>
+          Signing the zone is not always enough. Where a validator supports
+          none of the algorithms that the DS records of a zone name, it
+          treats the zone as one that is not signed ([[RFC4035]], Section
+          5.2), and it may read a proof of absence as <span class="dns-state">Insecure</span> where the
+          NSEC3 records in it have an iteration count above zero
+          ([[?RFC9276]], Section 3.2). For a [=Verifier=] that depends on
+          such a validator, an [=Issuer Pinning Record=] in that zone has no
+          effect, unless the [=Use Case Specification=] requires the record,
+          and an issuer's records there fail.
+        </p>
+        <p>
           The records that issuers publish are read more strictly: an
           <span class="dns-state">Insecure</span> answer at any of them is a failure
           (<a href="#dnssec-and-resolution-outcomes"></a>), including at a
           [=Revocation Record Name=], where absence is the ordinary answer.
-          An attacker on the path cannot make a signed zone answer <span class="dns-state">Insecure</span>.
-          What produces an <span class="dns-state">Insecure</span> answer at such a name is an error on the
+          An attacker on the path cannot make a signed zone answer <span class="dns-state">Insecure</span>,
+          except by replaying the parent zone's proof that there was no DS
+          record, made before the DS record was published, until the
+          signatures on that proof expire. The faults and settings of
+          <a href="#security-dnssec"></a> can also give that answer. What
+          otherwise produces an <span class="dns-state">Insecure</span> answer at such a name is an error on the
           issuer's side, such as delegating the zone that holds its records
-          (<a href="#record-names"></a>) without signing it.
+          (<a href="#record-names"></a>) without signing it or without
+          publishing its DS record, or a way of signing it that the
+          validator does not support.
         </p>
         <p>
           Were <span class="dns-state">Insecure</span>
@@ -3886,79 +4236,48 @@
           cannot be parsed counts as a revocation
           (<a href="#revocation-records"></a>). The cost is that an issuer
           cannot publish its records, its [=Revocation Records=] included,
-          in a zone it does not sign, so that in effect every zone in which
-          an issuer publishes has to be signed.
+          in a zone that is not signed and securely delegated, as
+          <a href="#namespace"></a> requires.
         </p>
         <p>
-          A <span class="dns-state">Secure</span> proof of absence can nevertheless be supplied by an
-          attacker who forges nothing. A proof that the [=Issuer Pinning
-          Record=] did not exist, made before the [=Originator=] published it, remains
-          valid until the signatures in it expire, and an attacker on the
-          path between a [=Verifier=] and the authoritative servers can
-          replay it within that period. The [=Verifier=] then proceeds as
-          for an unpinned [=Originator=], and a [=Core Profile=] from an
-          issuer that the [=Issuer Pinning Record=] does not name is
-          accepted.
+          A <span class="dns-state">Secure</span> answer can nevertheless be
+          out of date. An attacker on the path between a [=Verifier=] and
+          the authoritative servers can replay an earlier answer of the
+          [=Originator=]'s zone until the signatures in it expire
+          (<a href="#security-revocation-windows"></a>): the proof that
+          there was no [=Issuer Pinning Record=], or a record that named a
+          previous issuer. The [=Verifier=] can then accept a [=Core
+          Profile=] that the present record, the denying form
+          (<a href="#originator-records"></a>) included, would have it
+          refuse. A new or changed [=Issuer Pinning Record=] therefore has
+          its full effect only once the signatures on the earlier answers of
+          the zone have expired, a period commonly set by its DNS provider
+          (<a href="#time-parameters"></a>). Where the zone has only
+          recently been signed, the signatures on the parent zone's proof
+          that it had no DS record have to have expired as well.
         </p>
         <p>
-          The denying form of that record set
-          (<a href="#originator-records"></a>) is
-          exposed in the same way. Until the older proof of absence has
-          expired, an [=Originator=] that has declared that it has no
-          [=Originator Profile=] is not protected by the declaration against
-          a [=Verifier=] the attacker can reach. This is the replay of
-          <a href="#security-revocation-windows"></a> applied to the [=Issuer
-          Pinning Record=], with the same bounds: it needs that position on the path,
-          and it ends with the signature.
+          A failure to put a domain name into canonical form generally
+          costs only a failed check, since absence means failure at every
+          name but that of the [=Issuer Pinning Record=]. That name is built
+          from the [=Originator=]'s [=Identity=]; built wrongly, it is a name
+          in some other zone, whose <span class="dns-state">Secure</span>
+          proof of absence would turn a pinned [=Originator=] into an
+          unpinned one. This is why <a href="#originator-records"></a>
+          requires it to be built from the canonical form, and an
+          [=Identity=] that cannot be put into that form to be a failure. A
+          normalization that maps two distinct names to one form would make
+          the [=Verifier=] accept a name it was not given, which is why
+          <a href="#originator-identity"></a> permits no loose match.
         </p>
         <p>
-          When an [=Originator=] changes the
-          issuer that its [=Issuer Pinning Record=] names, an earlier answer naming the
-          previous issuer can be replayed in the same way, and a [=Core
-          Profile=] from that previous issuer is then accepted until the
-          signatures on that answer expire. An [=Originator=] that publishes
-          an [=Issuer Pinning Record=], or changes the issuer it names, therefore
-          obtains its full effect only once the
-          signatures on the earlier answers of its zone have expired, a
-          period commonly set by its DNS provider
-          (<a href="#time-parameters"></a>).
-        </p>
-        <p>
-          The same asymmetry, that absence means failure at every name but
-          that of the [=Issuer Pinning Record=], also puts a weight on how
-          domain names are compared.
-          <a href="#originator-identity"></a> requires a [=Verifier=] to put
-          both sides into canonical form and then match them exactly. It
-          does not permit a loose match: two values whose canonical
-          forms differ are two different names however alike they look.
-        </p>
-        <p>
-          A
-          normalization that maps two distinct names to one canonical form
-          would make the [=Verifier=] accept a name it was not given. A
-          normalization that fails where it should succeed generally costs
-          only a failed check, since absence means failure at every name but
-          one.
-        </p>
-        <p>
-          The exception is the [=Issuer Pinning Record=], which is queried under a
-          name built from the [=Originator=]'s [=Identity=]. A name built wrongly
-          is a name in some other zone, whose <span class="dns-state">Secure</span> proof of absence is a
-          true answer about a question nobody asked; taking it would
-          turn a pinned [=Originator=] into an unpinned one. This is why
-          <a href="#originator-records"></a> requires that name to be built
-          from the canonical form, and an [=Identity=] that cannot be put into
-          canonical form to be a failure rather than an unpinned outcome.
-        </p>
-        <p>
-          The cost of this rule is availability. A fault in the DNS of any
+          The cost of never reading a failure as absence is availability. A
+          fault in the DNS of any
           party the procedure consults, including the [=Originator=]'s own
           zone when the [=Use Case Specification=] consults it, becomes a
-          failed verification rather than an unpinned one. A [=Verifier=]
-          can retry before it concludes that there is no usable answer, and
-          how it does so is its own matter; it does not proceed as though
-          the answer had been absence, which
-          <a href="#dnssec-and-resolution-outcomes"></a> forbids.
+          failed verification rather than an unpinned one; a fault at a name
+          consulted only for a [=Profile Annotation=] costs that annotation
+          alone (step 8 of <a href="#procedure"></a>).
         </p>
         <p>
           An [=Originator=] that pins publishes the record at
@@ -3966,8 +4285,10 @@
           change to its own zone can remove it. A CNAME or a wildcard
           elsewhere in the zone has no effect on a name that exists, and an
           alias at the name itself is read as an <span class="dns-state">Insecure</span> answer would be
-          and is never followed. No other zone can therefore make the [=Originator=] pinned
-          or unpinned (<a href="#dnssec-and-resolution-outcomes"></a>).
+          and is never followed. Where the answers are validated correctly,
+          no other zone can therefore make the [=Originator=] pinned or
+          unpinned (<a href="#dnssec-and-resolution-outcomes"></a>,
+          <a href="#security-dnssec"></a>).
         </p>
       </section>
 
@@ -4014,7 +4335,7 @@
           whose signature does not verify locally has no
           such chain, so it produces no query at all, and what it costs the
           [=Verifier=] is signature verifications, a local cost.
-          A forged [=Profile Document=] signed with a key that has since
+          A [=Profile Document=] signed with a key that has since
           been removed from the [=Issuer Key Record=] or the [=Originator
           Key Record=] that listed it does verify locally, has such a chain
           and is caught by the queries; making one needs a key the issuer
@@ -4033,8 +4354,8 @@
         <p>
           The second
           is the bounds on the number of [=Profile Annotation Issuers=] and
-          on chain depth, which limit that local cost and limit what a
-          party with a genuine chain can ask for. Between them, the cost of
+          on chain depth, which limit that local cost and the number of
+          queries a party with a genuine chain can cause. Between them, the cost of
           one verification is predictable.
         </p>
         <p>
@@ -4043,7 +4364,8 @@
           for the [=Core Profile Issuer=], one for each [=Profile Annotation
           Issuer=], one for each [=Profile Annotation=], and three for each
           step of each chain. Where the [=Permitted Host
-          Record=] is consulted, it issues one more. This is the count of the note of
+          Record=] is consulted, it issues one more. The queries are counted
+          here as in the note of
           <a href="#ordering-and-parallelism"></a>. Once the chains are
           cached, which they can be per issuer
           (<a href="#chain-verification"></a>), the queries for the steps of
@@ -4111,8 +4433,8 @@
       <section id="security-revocation-windows">
         <h3>Revocation Latency and Replay Windows</h3>
         <p>
-          Revocation in the framework is not immediate, and the delays are
-          bounded by parameters that the revoking party often does not set
+          Revocation in the framework is not immediate, and the delays
+          depend on parameters that the revoking party often does not set
           (<a href="#time-parameters"></a>). Three windows follow.
         </p>
         <ul>
@@ -4120,10 +4442,10 @@
             <p>
             <strong>Detection delay.</strong> The withdrawal of a key, the
             revocation of a [=Core Profile=] or the end of a registration is
-            seen when the positive
+            normally seen when the positive
             answer cached for the [=Originator Key Record=] or the [=Issuer
             Key Record=] expires, that is, within its time to live. The
-            revocation of a [=Profile Annotation=] is seen when the cached
+            revocation of a [=Profile Annotation=] is normally seen when the cached
             proof that no [=Revocation Record=] existed expires, that is,
             within the negative caching
             period of the [=Profile Annotation Issuer=]'s zone.
@@ -4134,8 +4456,9 @@
             issuer, and can be of the order of a day. This specification
             accepts this because the use cases defined so far need revocation
             within days rather than minutes. An issuer that can set the
-            negative caching parameters of its zone, or that delegates its
-            Revocation Record node to a zone where it can, shortens the delay; a
+            negative caching parameters of its zone, or that delegates the
+            whole of <code>_op.&lt;issuer&gt;</code> to a zone where it can,
+            shortens the delay; a
             use case that needed more than that would have to revisit this
             part of the specification.
             </p>
@@ -4153,29 +4476,39 @@
             longer by the clock skew that resolver allows for when it checks
             the signatures; that length depends on the resolver, and the
             operational rules note it for a common one [[?OPF-OPS]].
-            Within the window a revocation can be hidden from
-            a [=Verifier=] the attacker can reach; the attack needs that
-            position, and its effect ends with the window.
+            Within the window a revocation can be hidden.
           </li>
 
           <li>
             <strong>Stale answers.</strong> A resolver that serves stale
-            data while the authoritative servers cannot be reached
-            [[?RFC8767]] can keep a removed record set alive beyond its time
-            to live. Exploiting this requires making the issuer's servers
-            unreachable, so the availability of those servers is part of
-            the revocation guarantee an issuer gives.
+            data [[?RFC8767]] can keep giving an old answer beyond its time
+            to live, for as long as its
+            configuration allows. This needs no attack and can happen even
+            while the issuer's servers answer correctly; keeping their
+            answers available and valid reduces this but does not prevent
+            it. Such a resolver can also return an answer whose signatures
+            have expired ([[?RFC8767]], Section 10).
           </li>
         </ul>
         <p>
           Before any of these three windows, there is also the time a party
           takes to act: an issuer that learns of a compromise has to publish
           the change before any of the windows starts to run, and this
-          document bounds none of that time.
-          The caching bounds on the [=Verifier=] (<a href="#caching"></a>)
-          are what keep the windows as short as the zone parameters allow;
-          a [=Verifier=] that held a document or an answer longer would add
-          a delay of its own.
+          document bounds none of that time. A fault in validation can hide a revocation
+          for longer than the three windows
+          (<a href="#security-dnssec"></a>).
+        </p>
+        <p>
+          <strong>A lost Revocation Record.</strong> Where the issuer's
+          other records remain, a [=Verifier=] cannot
+          tell a [=Revocation Record=] that was lost, for example when the
+          zone was moved to another DNS provider, from one that was never
+          published: the revoked [=Profile Annotation=] appears valid until
+          the record is published again or
+          its [=Signature Validity Period=] ends. Nothing in this
+          specification detects the loss, and keeping the records in place,
+          as <a href="#revocation-records"></a> requires, is
+          a matter of the issuer's operation [[?OPF-OPS]].
         </p>
       </section>
 
@@ -4186,9 +4519,10 @@
           the [=Signing Key=] that corresponds to an [=Originator
           Verification Key=] can sign
           [=Content Attestations=] in the [=Originator=]'s name until the
-          key ceases to be current. The [=Core Profile Issuer=] ends that
-          by removing the key's record from every [=Originator Key Record=]
-          that lists it, with the detection delay above. The retention that
+          key ceases to be current. It does so, with the detection delay
+          above, once every [=Core Profile Issuer=] that lists the key has
+          removed its record from every [=Originator Key Record=] of its own
+          that lists it (<a href="#originator-key-records"></a>). The retention that
           <a href="#revocation-model"></a> otherwise requires does not apply
           to a compromised key, and the issuer accepts that content signed
           with it stops verifying.
@@ -4202,25 +4536,17 @@
           zone is signed, and only in use cases where the [=Verifier=]
           consults the record. An [=Originator=] without it depends on how
           fast its [=Core Profile Issuer=] acts, which is a service level
-          this document does not set. The asymmetry is inherent: an issuer
-          writes the end of a [=Signature Validity Period=] inside its
-          signature, so an
-          [=Originator=] cannot extend one, and can only cut it short.
+          this document does not set. An [=Originator=] cannot extend a
+          [=Signature Validity Period=], which an issuer signs, and can only
+          cut it short (<a href="#revocation-model"></a>).
         </p>
         <p>
           <strong>Keeping a replaced key.</strong> An [=Originator=] that
-          replaces a key has to choose between keeping the replaced key as a
-          [=retired=] key and having its [=Core Profile Issuer=] withdraw it.
-          A retired key's record stays in
-          the [=Originator Key Record=] of
-          each [=Core Profile=] that carries it until that [=Core Profile=]
-          has expired or been revoked
-          (<a href="#originator-key-records"></a>); withdrawing the key
-          removes its record from every [=Originator Key Record=] at
-          once. The choice is an exchange of
-          one property for another. Keeping it
-          keeps every [=Content Attestation=] already signed with it
-          verifiable while that [=Core Profile=] lasts; withdrawing it closes
+          replaces a key either keeps the replaced key as a [=retired=] key
+          or has its [=Core Profile Issuer=] withdraw it
+          (<a href="#originator-key-records"></a>). Keeping it leaves every
+          [=Content Attestation=] already signed with it verifiable while a
+          [=Core Profile=] that carries it lasts; withdrawing it closes
           the window in which a compromise of that key could be used.
         </p>
         <p>
@@ -4259,16 +4585,14 @@
         </p>
         <ol>
           <li>The issuer removes the key from its [=Issuer Key Record=]. Every
-            signature made with it then fails the check of
+            [=Profile Document=] signed with it then fails the check of
             <a href="#issuer-key-record"></a>, within the time to live of that
             record set.</li>
           <li>The issuer that issued the compromised issuer's [=Issuer
             Accreditation=], its [=parent issuer=], publishes the
             [=Revocation Record=] of that accreditation.
             Every [=Accreditation Chain=] through that issuer then fails.
-            This is why <a href="#chain-verification"></a> checks the
-            revocation of every step of a chain rather than only the last:
-            without that check this means would have no effect.</li>
+            </li>
           <li>The issuer issues every affected document again with a new
             key, and the new documents reach the [=Verifiers=] as the
             [=Use Case Specification=] provides.</li>
@@ -4276,31 +4600,58 @@
         <p>
           The first two take effect within DNS caching times; the third
           takes as long as redistribution does, and until it is complete
-          the affected [=Originators=] cannot be verified. The deadlines
+          the affected documents are not accepted. The deadlines
           within which an issuer acts, and what it must report, are matters
           for the governance of the framework and are not stated here.
         </p>
         <p>
-          <strong>A [=Root Core Profile=].</strong> A [=Root Issuer=] has no
-          [=parent issuer=], so its [=Root Core Profile=] has no accreditation
-          that could be revoked. Its
-          compromise is
-          handled by removing it from the set that [=Verifiers=] accept,
-          through the channel by which verification software is distributed
-          and updated, which is also how the [=Root Core Profile=] arrived
-          (<a href="#verifier-prerequisites"></a>). This is the treatment
-          DNSSEC gives its root trust anchor, and that X.509 root stores
-          give a compromised root.
+          None of the three stops a [=Content Attestation=] that the attacker
+          signs with the key in the issuer's own name. The [=Core Profile=]
+          of an issuer other than a [=Root Issuer=] carries the key, and
+          step 7 of <a href="#procedure"></a> checks it against the
+          [=Originator Key Record=] of that [=Core Profile=]. The [=Core
+          Profile Issuer=] that issued that [=Core Profile=] therefore
+          withdraws the key there as well.
         </p>
         <p>
-          Removal of the key from the [=Issuer Key Record=]
-          applies to a [=Root Core Profile=] as well, since its [=Root Issuer=]
-          publishes an [=Issuer Key Record=] like any issuer. Removing the
-          compromised
-          key from that record makes every document signed with
-          the key fail within DNS caching times, while the replacement of
-          the [=Root Core Profile=] proceeds through the channel by which
-          verification software is distributed.
+          <strong>What a stolen issuer key can forge.</strong>
+          An issuer has keys of two kinds: the DNSSEC keys that sign its
+          zone (KSK and ZSK), and the [=Signing Keys=] that sign its
+          documents. Protecting one does not protect what the other signs. A
+          party that has stolen only a [=Signing Key=] cannot change the
+          zone, but can forge any kind of [=Profile Document=] the issuer
+          may issue, such as [=Core Profiles=], [=Profile Annotations=] or,
+          with an [=Accreditation Body=]'s key, [=Issuer Accreditations=]
+          for issuers the party controls. Nothing in the zone reveals this.
+          An [=Originator Key Record=] shows that the issuer published it,
+          not for which [=Identity=] (<a href="#record-names"></a>), so a
+          party registered with the issuer can name its own record in a
+          forged [=Core Profile=]. The absence of a [=Revocation Record=]
+          shows that an annotation is not revoked, not that the issuer
+          issued it.
+        </p>
+        <p>
+          The comparison with the [=Presented Identity=], where there is one,
+          and an [=Issuer Pinning Record=] that names only other issuers
+          protect an [=Originator=] from a [=Core Profile=] forged for its
+          [=Identity=]. Neither stops a party that presents a forged
+          [=Profile Document=] about an [=Identity=] of its own. Removing the
+          key from the [=Issuer Key Record=], or revoking the issuer's
+          [=Issuer Accreditation=], stops every [=Profile Document=] signed
+          with the key, genuine ones included. At the name a forged one
+          carries, removing the [=Originator Key Record=] or publishing a
+          [=Revocation Record=] stops only those that carry the name.
+        </p>
+        <p>
+          <strong>A [=Root Core Profile=].</strong> A [=Root Core Profile=]
+          has no accreditation that could be revoked. Where its key is
+          compromised, it is removed instead from the set that [=Verifiers=]
+          accept, through the channel by which verification software is
+          distributed and updated (<a href="#verifier-prerequisites"></a>),
+          as a DNSSEC root trust anchor or a root in an X.509 root store is.
+          The key is also removed from the [=Root Issuer=]'s [=Issuer Key
+          Record=], as for any issuer, which stops every [=Profile
+          Document=] signed with it while that software is being updated.
         </p>
         <p>
           <strong>A key revealed by its signatures.</strong> The signatures on
@@ -4312,7 +4663,7 @@
           signer. Nothing in a signature shows how its value was made, so a
           [=Verifier=] cannot tell such signatures from others, and the key is
           dealt with as a compromised key, by removing it from the [=Issuer
-          Key Record=] or the [=Originator Key Records=] that list it. A way of
+          Key Record=] and the [=Originator Key Records=] that list it. A way of
           making the value that does not depend on a random source alone,
           deriving it from the key and the message or mixing them into the
           random input, keeps a failure of that source from revealing the
@@ -4335,7 +4686,8 @@
           form, stop its profile without its [=Core Profile Issuer=]'s help.
           None of this is
           required of an [=Originator=] by this document, and a
-          [=Verifier=] proceeds unpinned when the record is absent.
+          [=Verifier=] proceeds unpinned when the record is absent, unless
+          the [=Use Case Specification=] requires it.
         </p>
 
         <p>
@@ -4517,9 +4869,9 @@
           The same property means
           that a [=Verifier=] issues no query about a document it has not
           been given and, by <a href="#ordering-and-parallelism"></a>, none
-          about a [=Profile Document=] whose signature it has not verified,
-          nor, if it follows the recommendation there, any before it has
-          verified the signature on the [=Content Attestation=]. A party
+          about a [=Profile Document=] whose signature it has not verified.
+          If it follows the recommendation there, it also issues none before
+          it has verified the signature on the [=Content Attestation=]. A party
           that presents a [=Profile Document=] or [=Content
           Attestation=] whose signature does not verify locally therefore
           learns nothing from the DNS about whether it was examined.
@@ -4868,6 +5220,136 @@ _issuer-key._op.factcheck.example.     3600  IN  TLSA  3 1 1 ( 8c40...pa2-key-sp
 
     <section id="changes" class="appendix informative">
       <h2>Changes</h2>
+      <section id="changes-0.4-0.5">
+        <h3>Changes from v0.4 to v0.5</h3>
+        <ul>
+          <li>A [=Core Profile=] other than a [=Root Core Profile=] is not
+            used once its [=Signature Validity Period=] has ended by the time
+            of verification, whatever the [=time of judgement=], whether it is
+            about the [=Originator=] or about an issuer along an
+            [=Accreditation Chain=] (<a href="#procedure"></a>,
+            <a href="#chain-verification"></a>).</li>
+          <li>The signature algorithms a [=Verifier=] accepts are listed:
+            <code>ES256</code> alone, to which a [=Use Case Specification=]
+            can add for the signature on what stands for the [=Content
+            Attestation=]. A signature whose algorithm is not listed, or does
+            not fit the key, does not verify. A key that no algorithm accepted
+            for the signature being verified uses is ignored; a [=Core
+            Profile=] with a key that is malformed for such an algorithm, or
+            that does not say its type, is ignored as a whole
+            (<a href="#common-properties"></a>,
+            <a href="#core-profile-model"></a>,
+            <a href="#use-case-interface"></a>).</li>
+          <li>A [=Verifier=] determines the key that signed a document only
+            from what the [[Originator Profile Blueprints]], or the [=Use Case
+            Specification=] for what stands for the [=Content Attestation=],
+            define for that purpose, and does not try the keys of the issuer
+            in turn (<a href="#common-properties"></a>).</li>
+          <li>The permission to support digest algorithms other than SHA-256
+            and SHA-512 is removed (<a href="#key-identifier"></a>).</li>
+          <li>Every zone that holds an issuer's names is required to be
+            securely delegated, so that a chain of trust leads to it from the
+            root zone (<a href="#namespace"></a>).</li>
+          <li>In a record name, a label that begins with an underscore is
+            limited to one underscore followed by an LDH label
+            (<a href="#originator-identity"></a>).</li>
+          <li>On reading DNS answers: DNSSEC includes the updates of
+            [[RFC6840]]; no outcome is read from a truncated response; a
+            [=Verifier=] that validates for itself does not accept as
+            <span class="dns-state">Secure</span> an answer synthesized from a
+            wildcard and signed with a key of a zone other than the
+            wildcard's; and an answer reached through an alias is a failure
+            for every record an issuer publishes, also where it ends in a
+            proof of absence
+            (<a href="#dnssec-and-resolution-outcomes"></a>).</li>
+          <li>Where the [=Use Case Specification=] requires the [=Issuer
+            Pinning Record=], its absence and an
+            <span class="dns-state">Insecure</span> answer for it are failures
+            (<a href="#originator-records"></a>).</li>
+          <li>Where an [=Originator Profile Bundle=] carries more than one
+            [=Core Profile=] of an issuer, the [=Verifier=] uses, for each
+            [=Profile Document=] the issuer signed, the first that both
+            verifies and carries the key which signed it, rather than the
+            first that verifies. It makes check (b) in the DNS for each one it
+            uses, and a failure affects only what is verified with that one.
+            The order of the bundle does not say which [=Profile Document=]
+            depends on which (<a href="#chain-verification"></a>).</li>
+          <li>Which chain is used is specified for each purpose. The key of a
+            [=Core Profile Issuer=] is taken only through a chain that
+            establishes it as one; that of a [=Profile Annotation Issuer=]
+            through one that establishes the standing the annotation calls for
+            or, only where none of those verifies locally, through one that
+            establishes another standing. The chain through which an issuer
+            holds a kind needs no [=Core Profile=] of that issuer. A chain that
+            does not verify locally, as where an [=Issuer Accreditation=] is
+            outside its [=Signature Validity Period=] or its [=Revocation
+            Record Name=] is not below its issuer's node, is passed over for
+            the next (<a href="#chain-verification"></a>).</li>
+          <li>Where the chain of a [=Core Profile Issuer=] fails, or the
+            [=Issuer Pinning Record=] does not name that issuer, the next
+            [=Core Profile=] about the [=Originator=] is tried; the checks that
+            a [=Use Case Specification=] adds and that depend on the [=Core
+            Profile=] are made for each one tried (<a href="#procedure"></a>,
+            <a href="#originator-records"></a>).</li>
+          <li>An [=Accreditation Body=] that also issues the [=Core Profile=]
+            of an issuer it accredits needs both standings in one [=Issuer
+            Accreditation=] (<a href="#chain-verification"></a>). An [=Issuer
+            Accreditation=] is accepted only from an [=Accreditation Body=] or
+            a [=Root Issuer=], whatever kinds its issuer holds
+            (<a href="#procedure"></a>).</li>
+          <li>A cached chain is also not used beyond the time to live of the
+            proofs of absence consulted for it
+            (<a href="#chain-verification"></a>).</li>
+          <li>Beyond eight issuers of [=Profile Annotations=] about the
+            [=Originator=], the [=Verifier=] passes over those of the ninth and
+            later issuers and still takes, within bound 3, the later ones of
+            the first eight. An [=Issuer Accreditation=] about the
+            [=Originator=] that is passed over, or not reached, does not serve
+            as a step of a chain, and an [=Accreditation Body=] or a [=Root
+            Issuer=] that issues one counts as one of the eight
+            (<a href="#ordering-and-parallelism"></a>,
+            <a href="#root-core-profile-and-accreditation-chain"></a>).</li>
+          <li>Bounds 2 to 5 count a [=Profile Document=] whether or not the
+            [=Verifier=] can use it, unless it is not a well-formed JSON Web
+            Signature or does not show its kind, its issuer or the [=Identity=]
+            it is about. A [=Root Core Profile=] that is the same as one the
+            [=Verifier=] holds is no longer counted toward bound 5
+            (<a href="#ordering-and-parallelism"></a>).</li>
+          <li>Of an [=Originator Profile Bundle=], a [=Verifier=] is required
+            to be able to parse the [=Profile Documents=] alone; it does not
+            use any other document in it
+            (<a href="#verifier-prerequisites"></a>,
+            <a href="#terminology-core"></a>).</li>
+          <li>The procedure yields no outcome where there is neither a
+            [=Content Attestation=] nor what stands for it. The outcome says
+            nothing about the [=Profile Annotations=] where the verification
+            fails, and nothing about pinning where the answer for the [=Issuer
+            Pinning Record=] leaves the [=Originator=] neither pinned nor
+            unpinned (<a href="#procedure"></a>,
+            <a href="#outcome"></a>).</li>
+          <li>A [=Profile Annotation=] that lacks the identifier of its
+            issuance, or another property it has to carry, does not verify.
+            That, like a failure to obtain an answer at a name consulted only
+            for the annotation, costs the annotation alone and does not fail
+            the verification. A [=Content Validity Period=] can state one end
+            alone (<a href="#profile-annotation-model"></a>,
+            <a href="#common-properties"></a>,
+            <a href="#security-resolution-failures"></a>).</li>
+          <li>A [=Core Profile Issuer=] can withdraw a replaced key before
+            the [=Core Profile=] that carries it has expired, where the
+            [=Originator=] asks for it (<a href="#revocation-model"></a>).</li>
+          <li>The check against an [=Issuer Key Record=] is required for
+            [=Profile Documents=] alone. To stop a [=Content Attestation=]
+            signed with a compromised key of an issuer, the key is withdrawn
+            from the [=Originator Key Record=] of the issuer's own [=Core
+            Profile=] as well (<a href="#issuer-key-record"></a>,
+            <a href="#security-key-compromise"></a>).</li>
+          <li>Limits and explanations are added, mainly in
+            <a href="#security-considerations"></a>; none of them changes what
+            a [=Verifier=] or an issuer has to do.</li>
+          <li>Editorial changes throughout.</li>
+        </ul>
+      </section>
       <section id="changes-0.3-0.4">
         <h3>Changes from v0.3 to v0.4</h3>
         <ul>
