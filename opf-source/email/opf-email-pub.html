@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Originator Profile Framework &mdash; Email Use Case Specification v0.4 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Email Use Case Specification v0.5 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/email/",
         shortName: "op-email",
-        publishDate: "2026-12-21",
+        publishDate: "2026-12-28",
         github: "https://github.com/originator-profile/doc-opf-email",
 
         editors: [ {
@@ -166,9 +166,9 @@
         kind and does not represent the consensus of the OP-CIP Membership.
       </p>
       <p>
-        This is the first draft of this document. It does not itself settle
-        any design question. Points that are deliberately left open are
-        marked as issues in the body and are not resolved here.
+        This document does not itself settle any design question. Points that
+        are deliberately left open are marked as issues in the body and are
+        not resolved here.
       </p>
       <p>
         <strong>What has been checked.</strong> The data models and the DNS
@@ -227,7 +227,8 @@
         content is delivered to a [=Use Case Specification=] for each way of
         delivering it. This document is the [=Use Case
         Specification=] for electronic mail. The model that it defines, which
-        applies the Base Model [[?OPF-AOV]] to email signed with S/MIME
+        applies the <a data-cite="?OPF-AOV#dfn-base-model">Base Model</a>
+        [[?OPF-AOV]] to email signed with S/MIME
         [[RFC8551]], is the <dfn class="lint-ignore">Email Specific Model</dfn>.
       </p>
       <p>
@@ -260,8 +261,8 @@
           records a failure, the [=Mail Client=] honours it.
         </li>
         <li>
-          The time as of which validity is judged is the time of display, or
-          the Mail Client's own recorded time of receipt. The S/MIME
+          The time as of which validity is judged is the time of verification,
+          which is that of display. The S/MIME
           verification of the message, the validation of the signer's
           certificate path included, is the S/MIME implementation's and lies
           outside the framework. What the framework adds is the check that the
@@ -290,7 +291,8 @@
         </p>
         <ul>
           <li>
-            The Base Model and the data models of the [=Core Profile=] and
+            The <a data-cite="?OPF-AOV#dfn-base-model">Base Model</a> and
+            the data models of the [=Core Profile=] and
             the [=Profile Annotation=] are described in the Architectural
             Overview [[?OPF-AOV]] and specified in the Core Specification
             [[OPF-CORE]]. The terms this document uses are defined in
@@ -305,13 +307,9 @@
             [=Sending Domain=] of a message and the [=Identity=] of the
             [=Originator=]), and the general rule for the time as of which
             validity is judged, are defined in the Core Specification
-            [[OPF-CORE]]. How those records are represented in the DNS, that
-            is, their resource record types, the fields of their data and the
-            reading of their text strings, is specified in [[?OPF-DNS]], and
-            the Core Specification gathers their names in one table. This
-            document refers to each record by its role, such as the
-            [=Issuer Pinning Record=], and does not restate that
-            representation.
+            [[OPF-CORE]]. How those records are represented in the DNS is
+            specified in [[?OPF-DNS]]; this document refers to each record by
+            its role.
           </li>
           <li>
             The cryptographic verification of an S/MIME signature, and the
@@ -369,214 +367,225 @@
         <dl>
           <dt><dfn data-lt="Accreditation Chains">Accreditation Chain</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-accreditation-chain">[[OPF-CORE]],
-            Accreditation Chain</a>. It is unrelated to the certificate path of
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-accreditation-chain">Accreditation
+            Chain</a>. It is unrelated to the certificate path of
             an X.509 certificate.
           </dd>
 
-          <dt><dfn data-lt="Content Attestations">Content Attestation</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-content-attestation" data-lt="Content Attestations">Content Attestation</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-content-attestation">[[OPF-CORE]], Content
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-content-attestation">Content
             Attestation</a>.
           </dd>
 
-          <dt><dfn class="lint-ignore" data-lt="Content Validity Periods">Content Validity Period</dfn></dt>
+          <dt><dfn class="lint-ignore" data-cite="OPF-CORE#dfn-content-validity-periods" data-lt="Content Validity Periods">Content Validity Period</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-content-validity-periods">[[OPF-CORE]],
-            Content Validity Period</a>. 
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-content-validity-periods">Content Validity
+            Period</a>. 
           </dd>
 
-          <dt><dfn data-lt="Core Profiles">Core Profile</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-core-profile" data-lt="Core Profiles">Core Profile</dfn></dt>
           <dd>
-            Imported. See <a data-cite="OPF-CORE#dfn-core-profile">[[OPF-CORE]],
-            Core Profile</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-core-profile">Core Profile</a>.
           </dd>
 
-          <dt><dfn data-lt="Core Profile Issuers">Core Profile Issuer</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-core-profile-issuer" data-lt="Core Profile Issuers">Core Profile Issuer</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-core-profile-issuer">[[OPF-CORE]], Core
-            Profile Issuer</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-core-profile-issuer">Core Profile
+            Issuer</a>.
           </dd>
 
-          <dt><dfn>current</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-current">current</dfn></dt>
           <dd>
-            Imported. See <a data-cite="OPF-CORE#dfn-current">[[OPF-CORE]],
-            current</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-current">current</a>.
           </dd>
 
-          <dt><dfn data-lt="Identities">Identity</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-identity" data-lt="Identities">Identity</dfn></dt>
           <dd>
-            Imported. See <a data-cite="OPF-CORE#dfn-identity">[[OPF-CORE]],
-            Identity</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-identity">Identity</a>.
           </dd>
 
-          <dt><dfn data-lt="Issuer Key Records">Issuer Key Record</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-issuer-key-record" data-lt="Issuer Key Records">Issuer Key Record</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-issuer-key-record">[[OPF-CORE]], Issuer Key
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-issuer-key-record">Issuer Key
             Record</a>.
           </dd>
 
-          <dt><dfn>Issuer Pinning Record</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-issuer-pinning-record">Issuer Pinning Record</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-issuer-pinning-record">[[OPF-CORE]], Issuer
-            Pinning Record</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-issuer-pinning-record">Issuer Pinning
+            Record</a>.
           </dd>
 
-          <dt><dfn data-lt="Key Identifiers">Key Identifier</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-key-identifier" data-lt="Key Identifiers">Key Identifier</dfn></dt>
           <dd>
-            Imported. See <a data-cite="OPF-CORE#dfn-key-identifier">[[OPF-CORE]],
-            Key Identifier</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-key-identifier">Key Identifier</a>.
           </dd>
 
-          <dt><dfn data-lt="Originators">Originator</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-originator" data-lt="Originators">Originator</dfn></dt>
           <dd>
-            Imported. See <a data-cite="OPF-CORE#dfn-originator">[[OPF-CORE]],
-            Originator</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-originator">Originator</a>.
           </dd>
 
-          <dt><dfn data-lt="Originator Key Records">Originator Key Record</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-originator-key-record" data-lt="Originator Key Records">Originator Key Record</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-originator-key-record">[[OPF-CORE]],
-            Originator Key Record</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-originator-key-record">Originator Key
+            Record</a>.
           </dd>
 
-          <dt><dfn data-lt="Originator Profiles">Originator Profile</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-originator-profile" data-lt="Originator Profiles">Originator Profile</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-originator-profile">[[OPF-CORE]], Originator
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-originator-profile">Originator
             Profile</a>.
           </dd>
 
           <dt><dfn data-lt="Originator Profile Bundles">Originator Profile Bundle</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-originator-profile-bundles">[[OPF-CORE]],
-            Originator Profile Bundle</a>. In this specification it is carried
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-originator-profile-bundles">Originator
+            Profile Bundle</a>. In this specification it is carried
             as a single MIME part of the signed content of a message
             (<a href="#bundle"></a>).
           </dd>
 
-          <dt><dfn data-lt="Originator Verification Keys">Originator Verification Key</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-originator-verification-key" data-lt="Originator Verification Keys">Originator Verification Key</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-originator-verification-key">[[OPF-CORE]],
-            Originator Verification Key</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-originator-verification-key">Originator
+            Verification Key</a>.
           </dd>
 
-          <dt><dfn data-lt="Permitted Host Records">Permitted Host Record</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-permitted-host-record" data-lt="Permitted Host Records">Permitted Host Record</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-permitted-host-record">[[OPF-CORE]],
-            Permitted Host Record</a>.
-          </dd>
-
-          <dt><dfn data-lt="Presented Identities">Presented Identity</dfn></dt>
-          <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-presented-identity">[[OPF-CORE]], Presented
-            Identity</a>.
-          </dd>
-
-          <dt><dfn data-lt="Profile Documents">Profile Document</dfn></dt>
-          <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-profile-documents">[[OPF-CORE]], Profile
-            Document</a>.
-          </dd>
-
-          <dt><dfn data-lt="Profile Annotations">Profile Annotation</dfn></dt>
-          <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-profile-annotation">[[OPF-CORE]], Profile
-            Annotation</a>.
-          </dd>
-
-          <dt><dfn data-lt="Profile Annotation Issuers">Profile Annotation Issuer</dfn></dt>
-          <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-profile-annotation-issuer">[[OPF-CORE]],
-            Profile Annotation Issuer</a>.
-          </dd>
-
-          <dt><dfn data-lt="Recipients">Recipient</dfn></dt>
-          <dd>
-            Imported. See <a data-cite="OPF-CORE#dfn-recipient">[[OPF-CORE]],
-            Recipient</a>.
-          </dd>
-
-          <dt><dfn>retired</dfn></dt>
-          <dd>
-            Imported. See <a data-cite="OPF-CORE#dfn-retired">[[OPF-CORE]],
-            retired</a>.
-          </dd>
-
-          <dt><dfn data-lt="Revocation Records">Revocation Record</dfn></dt>
-          <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-revocation-record">[[OPF-CORE]], Revocation
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-permitted-host-record">Permitted Host
             Record</a>.
           </dd>
 
-          <dt><dfn data-lt="Root Core Profiles">Root Core Profile</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-presented-identity" data-lt="Presented Identities">Presented Identity</dfn></dt>
           <dd>
-            Imported. See <a data-cite="OPF-CORE#dfn-root-core-profile">[[OPF-CORE]],
-            Root Core Profile</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-presented-identity">Presented
+            Identity</a>.
           </dd>
 
-          <dt><dfn data-lt="Root Issuers">Root Issuer</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-profile-documents" data-lt="Profile Documents">Profile Document</dfn></dt>
           <dd>
-            Imported. See <a data-cite="OPF-CORE#dfn-root-issuer">[[OPF-CORE]],
-            Root Issuer</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-profile-documents">Profile
+            Document</a>.
           </dd>
 
-          <dt><dfn data-lt="Signature Validity Periods">Signature Validity Period</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-profile-annotation" data-lt="Profile Annotations">Profile Annotation</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-signature-validity-periods">[[OPF-CORE]],
-            Signature Validity Period</a>. 
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-profile-annotation">Profile
+            Annotation</a>.
           </dd>
 
-          <dt><dfn data-lt="Use Case Specifications">Use Case Specification</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-profile-annotation-issuer" data-lt="Profile Annotation Issuers">Profile Annotation Issuer</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-use-case-specifications">[[OPF-CORE]], Use
-            Case Specification</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-profile-annotation-issuer">Profile
+            Annotation Issuer</a>.
           </dd>
 
-          <dt><dfn data-lt="Validated Attributes">Validated Attribute</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-recipient" data-lt="Recipients">Recipient</dfn></dt>
           <dd>
-            Imported. See <a
-            data-cite="OPF-CORE#dfn-validated-attribute">[[OPF-CORE]],
-            Validated Attribute</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-recipient">Recipient</a>.
           </dd>
 
-          <dt><dfn data-lt="Verifiers">Verifier</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-retired">retired</dfn></dt>
           <dd>
-            Imported. See <a data-cite="OPF-CORE#dfn-verifier">[[OPF-CORE]],
-            Verifier</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-retired">retired</a>.
+          </dd>
+
+          <dt><dfn data-cite="OPF-CORE#dfn-revocation-record" data-lt="Revocation Records">Revocation Record</dfn></dt>
+          <dd>
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-revocation-record">Revocation
+            Record</a>.
+          </dd>
+
+          <dt><dfn data-cite="OPF-CORE#dfn-root-core-profile" data-lt="Root Core Profiles">Root Core Profile</dfn></dt>
+          <dd>
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-root-core-profile">Root Core
+            Profile</a>.
+          </dd>
+
+          <dt><dfn data-cite="OPF-CORE#dfn-root-issuer" data-lt="Root Issuers">Root Issuer</dfn></dt>
+          <dd>
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-root-issuer">Root Issuer</a>.
+          </dd>
+
+          <dt><dfn data-cite="OPF-CORE#dfn-signature-validity-periods" data-lt="Signature Validity Periods">Signature Validity Period</dfn></dt>
+          <dd>
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-signature-validity-periods">Signature
+            Validity Period</a>. 
+          </dd>
+
+          <dt><dfn>time of judgement</dfn></dt>
+          <dd>
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-time-of-judgement">time of
+            judgement</a>. In this specification it is the time of
+            verification, which is that of display
+            (<a href="#time-of-judgement"></a>).
+          </dd>
+
+          <dt><dfn data-cite="OPF-CORE#dfn-use-case-specifications" data-lt="Use Case Specifications">Use Case Specification</dfn></dt>
+          <dd>
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-use-case-specifications">Use Case
+            Specification</a>.
+          </dd>
+
+          <dt><dfn data-cite="OPF-CORE#dfn-validated-attribute" data-lt="Validated Attributes">Validated Attribute</dfn></dt>
+          <dd>
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-validated-attribute">Validated
+            Attribute</a>.
+          </dd>
+
+          <dt><dfn data-cite="OPF-CORE#dfn-verifier" data-lt="Verifiers">Verifier</dfn></dt>
+          <dd>
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-verifier">Verifier</a>.
           </dd>
 
           <dt><dfn data-lt="Website Profiles">Website Profile</dfn></dt>
           <dd>
-            Imported. See <a data-cite="OPF-WEB-MEDIA#dfn-website-profiles">[[OPF-WEB-MEDIA]],
-            Website Profile</a>. It is issued by the [=Originator=] itself and
+            Imported. See [[OPF-WEB-MEDIA]], <a
+            data-cite="OPF-WEB-MEDIA#dfn-website-profiles">Website
+            Profile</a>. It is issued by the [=Originator=] itself and
             lies outside the [=Originator Profile=]. It belongs to the Web
             Media Use Case Specification [[OPF-WEB-MEDIA]] and plays no part
             in this specification; it is listed here because <a
             href="#differences"></a> names it.
           </dd>
 
-          <dt><dfn>withdrawn</dfn></dt>
+          <dt><dfn data-cite="OPF-CORE#dfn-withdrawn">withdrawn</dfn></dt>
           <dd>
-            Imported. See <a data-cite="OPF-CORE#dfn-withdrawn">[[OPF-CORE]],
-            withdrawn</a>.
+            Imported. See [[OPF-CORE]], <a
+            data-cite="OPF-CORE#dfn-withdrawn">withdrawn</a>.
           </dd>
         </dl>
       </section>
@@ -614,17 +623,6 @@
             [=Originator Profile=].
           </dd>
 
-          <dt><dfn data-lt="Times of Judgement">Time of Judgement</dfn></dt>
-          <dd>
-            The [=Time of Judgement=] of a verification is the point in time
-            against which the [=Signature Validity Periods=] of the [=Profile Documents=]
-            of an [=Originator Profile=] are tested. In this use case it is the time
-            of display or the [=Mail Client=]'s recorded time of receipt; see
-            <a href="#time-of-judgement"></a>. The
-            general rule is that of the Core Specification [[OPF-CORE]]; the
-            rule of this specification is an override of it, which the Core
-            Specification allows.
-          </dd>
         </dl>
       </section>
     </section>
@@ -737,7 +735,10 @@
           under this specification and is not used in verification. A message
           that carries a part of that media type only in such places is a
           message whose signed content carries no [=Originator Profile
-          Bundle=] (step 1 of <a href="#verification-procedure"></a>).
+          Bundle=] (step 1 of <a href="#verification-procedure"></a>). Beside
+          an [=Originator Profile Bundle=] in its place, a further part of
+          that media type within the signed content is counted, and
+          verification fails (<a href="#bundle"></a>).
         </p>
 
         <p>
@@ -754,51 +755,87 @@
           immediately holds the [=Originator Profile Bundle=], placed as
           <a href="#message-signing"></a> requires. Of its SignerInfos, those
           that identify a certificate whose key is an [=Originator
-          Verification Key=] of a [=Core Profile=] in the bundle are the
-          signatures of the same signer, the [=Originator=], whatever their
-          algorithm. A [=Core Profile=] can carry keys of more than one
-          algorithm, as during a transition between algorithms, and each of
-          those keys signs as the same [=Originator=]. The key match of <a
-          href="#message-certificate"></a> is satisfied where there is at
-          least one.
+          Verification Key=] of a [=Core Profile=] of the [=Originator=] are
+          the signatures of the same signer, the [=Originator=], whatever
+          their algorithm, and even where a [=Core Profile=] of another
+          [=Identity=] carries that key too; any other SignerInfo is a further
+          one. A [=Core Profile=] can carry keys of more than one algorithm,
+          as during a transition between algorithms.
         </p>
 
         <p>
           Where that SignedData carries more than one SignerInfo, a
-          [=Verifier=] treats them as follows:
+          [=Verifier=] treats them as follows, within the limits below, with
+          regard to every [=Core Profile=] in the bundle, a [=Root Core
+          Profile=] included:
         </p>
         <ul>
           <li>
             The signature of the [=Originator=] verifies (step 1) if one of the
-            [=Originator=]'s SignerInfos verifies with an algorithm the
-            [=Verifier=] supports, as [[RFC5652]] treats the signatures of one
-            signer. One whose algorithm the [=Verifier=] does not support does
-            not by itself cause failure.
+            [=Originator=]'s SignerInfos verifies with an algorithm accepted for
+            that signature (<a href="#message-certificate"></a>), as [[RFC5652]]
+            treats the signatures of one signer. One whose algorithm is not so
+            accepted does not by itself cause failure.
+          </li>
+          <li>
+            A [=Verifier=] tries each SignerInfo that so verifies with each
+            [=Core Profile=] of the [=Originator=] that carries its key,
+            taking the [=Core Profiles=] in the order of the general procedure
+            ([[OPF-CORE]], <a data-cite="OPF-CORE#procedure">Procedure</a>,
+            step 5). Verification succeeds only where one SignerInfo, with one
+            [=Core Profile=], meets every check of steps 1 to 7 of
+            <a href="#verification-procedure"></a>; checks met by different
+            SignerInfos do not add up. One that fails a later step, as where
+            its key has been [=withdrawn=], does not by itself cause failure.
           </li>
           <li>
             A SignerInfo whose key is in no [=Core Profile=] does not by itself
-            cause failure, even where its signature does not verify.
+            cause failure, and neither does a further one whose signature does
+            not verify. The same holds of one whose certificate the S/MIME
+            implementation does not have, so that its key is not known.
           </li>
           <li>
-            A [=Verifier=] MUST fail verification where a further SignerInfo
-            identifies a certificate whose key is an [=Originator Verification
-            Key=] of a [=Core Profile=] of an [=Identity=] other than that of
-            the [=Originator=]. It fails just as it does where [=Core
-            Profiles=] of more than one [=Identity=] meet the conditions by
-            which the [=Originator=] is determined (<a
-            href="#presented-identity"></a>).
+            A [=Verifier=] MUST fail verification, in the local match of
+            step 3, where the signature of a further SignerInfo verifies under
+            the key of the certificate it identifies, with an accepted
+            algorithm (<a href="#message-certificate"></a>) and whether or not
+            that certificate and its path are accepted, and that key is an
+            [=Originator Verification Key=] of a [=Core Profile=] of an
+            [=Identity=] other than that of the [=Originator=].
           </li>
         </ul>
         <div class="note" title="A SignerInfo of a third party">
           A party on the path, such as a gateway that signs what it relays,
           can add a SignerInfo with a key of its own. That key is in no
           [=Core Profile=], and were such a SignerInfo a cause of failure, any
-          such party could make a message fail. A SignerInfo whose key is in
-          the [=Core Profile=] of another [=Identity=], by contrast, puts a
+          such party could make a message fail. A SignerInfo that verifies
+          with a key in the [=Core Profile=] of another [=Identity=], by
+          contrast, puts a
           second [=Identity=]'s signature on the message, and the procedure
-          fails it as it fails a key that [=Core Profiles=] of more than one
-          [=Identity=] carry, rather than choose.
+          fails it, as where [=Core Profiles=] of more than one [=Identity=]
+          meet the conditions of <a href="#presented-identity"></a>, rather
+          than choose.
         </div>
+        <p>
+          <strong>Limits.</strong> An [=Originator=] MUST NOT place more than
+          four SignerInfos of its own in that SignedData. A [=Verifier=] MUST
+          fail verification, likewise in step 3, where more than four there
+          have a key of a [=Core Profile=] of the [=Originator=] and an
+          accepted algorithm, whoever placed them and whether or not each
+          verifies. Four allow for replacing two algorithms' keys at once.
+        </p>
+        <p>
+          <strong>Other limits.</strong> A [=Verifier=] MAY set limits on the
+          rest of a message, such as on the number and size of further
+          SignerInfos, certificates and DKIM signatures, provided that they
+          are high enough not to affect ordinary mail. An S/MIME
+          signature beyond such a limit is not accepted, as a whole (step 1);
+          a DKIM signature beyond one does not count
+          (<a href="#alignment"></a>). The [=Originator Profile Bundle=] has
+          no limits other than <a
+          data-cite="OPF-CORE#ordering-and-parallelism">the bounds of the Core
+          Specification</a>.
+        </p>
       </section>
 
       <section id="bundle">
@@ -807,22 +844,29 @@
           <strong>What the bundle carries.</strong> An [=Originator=] MUST
           include, in its [=Originator Profile Bundle=],
           the [=Profile Documents=] that the Core Specification defines an [=Originator
-          Profile Bundle=] to carry (<a
-          data-cite="OPF-CORE#originator-profile-bundle">[[OPF-CORE]],
-          Originator Profile Bundle</a>). The format of each of
+          Profile Bundle=] to carry ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#originator-profile-bundle">Originator Profile
+          Bundle</a>). The format of each of
           these [=Profile Documents=] is defined in the Core Specification [[OPF-CORE]].
+          An [=Originator=] MUST present, in its [=Originator Profile
+          Bundle=], at least one of its [=Profile Annotations=]; this is the
+          requirement that the Core Specification has each [=Use Case
+          Specification=] place on the party that assembles the [=Originator
+          Profile Bundle=] ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#use-case-interface">Requirements
+          on Use Case Specifications</a>).
         </p>
         <p>
           <strong>The whole chain travels with the message.</strong> An
           [=Originator=] MUST carry the whole of each [=Accreditation
-          Chain=] in the [=Originator Profile Bundle=]; a [=Verifier=] is not required to retrieve any
+          Chain=], other than the [=Root Core Profile=] at which it ends, in the [=Originator Profile Bundle=]; a [=Verifier=] is not required to retrieve any
           part of an [=Originator Profile=] from the network, and the
           [=Core Profile Issuer=] and every [=Profile Annotation Issuer=]
           are discovered from the bundle. This is how a
           [=Verifier=] comes to hold each chain locally before it issues any
-          DNS query, as the Core Specification requires (<a
-          data-cite="OPF-CORE#originator-profile-bundle">[[OPF-CORE]],
-          Originator Profile Bundle</a>).
+          DNS query, as the Core Specification requires ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#originator-profile-bundle">Originator Profile
+          Bundle</a>).
         </p>
         <p>
           <strong>One part, labelled with its media type.</strong> An
@@ -831,10 +875,13 @@
           [=Originator=] MUST NOT place more than one part of that media type
           in the signed content. A part within an enclosed
           <code>message/rfc822</code> body belongs to the enclosed message and
-          is not counted. A [=Verifier=] that finds more than one MUST fail
-          verification rather than choose among them; a message whose signed
-          content carries none is not evaluated (step 1 of
-          <a href="#verification-procedure"></a>).
+          is not counted. A message whose signed content carries no
+          [=Originator Profile Bundle=] in the place
+          <a href="#message-signing"></a> requires is not evaluated (step 1 of
+          <a href="#verification-procedure"></a>). Where there is one in that
+          place, a [=Verifier=] that finds more than one part of that media
+          type anywhere in the signed content MUST fail verification rather
+          than choose among them.
         </p>
         <div class="issue" title="Media type not yet registered">
           The media type of the [=Originator Profile Bundle=] is not yet
@@ -883,6 +930,20 @@
           path of the signer's certificate as part of the [=Originator
           Profile=].
         </p>
+        <p>
+          <strong>The signature algorithms accepted.</strong> The algorithms
+          accepted for the S/MIME signature of the [=Originator=] are those the
+          Core Specification lists ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#common-properties">Common
+          Properties of Signed Documents</a>). This version of this
+          specification lists no further one.
+        </p>
+        <div class="issue" title="Algorithms of the S/MIME certificates in use">
+          Many S/MIME certificates in use carry an RSA key, and some carry a
+          P-384 key. Under this version a message signed only with such a key
+          fails verification. Whether to accept these algorithms for the
+          S/MIME signature, and with what key sizes, is open.
+        </div>
         <div class="note" title="The two layers in time">
           The validity period of the certificate, and its revocation through 
           CRL or OCSP, belong to the S/MIME layer and are outside this
@@ -904,7 +965,45 @@
           that domain is the work of DMARC [[RFC9989]], not of the S/MIME
           signature. S/MIME practice recommends protecting header fields
           within the S/MIME signature; this specification does not require it.
+          What this leaves open to a party that can pass DKIM is described in
+          <a href="#security-presented-identity"></a>.
         </p>
+        <div class="issue" title="Whether to protect the header fields within the S/MIME signature">
+          <p>
+            A party that can pass DKIM for the domain can place the signed
+            content of a genuine message under another subject, date or
+            Reply-To, and the message still verifies. S/MIME header protection
+            [[?RFC9788]] could prevent this. This revision does not require
+            it, and review by those who operate mail systems and those who
+            implement mail software is sought on these questions:
+          </p>
+          <ul>
+            <li>
+              Can the software and services with which an [=Originator=] sends
+              mail, bulk mail included, apply header protection today?
+            </li>
+            <li>
+              If an [=Originator=] applied it, would the systems on the way
+              to the [=Recipient=] change the outer header fields in ways that
+              make them differ from the protected ones in ordinary use?
+            </li>
+            <li>
+              Where the two differ, should the message fail verification, or
+              should the [=Mail Client=] present the protected header fields
+              in place of the outer ones?
+            </li>
+            <li>
+              Should the header fields that the <code>h=</code> tag of the
+              DKIM signature is required to list
+              (<a href="#presented-identity"></a>) also include Sender,
+              In-Reply-To, References and List-Unsubscribe? A field not listed
+              can be added or replaced on the way, but a message whose
+              signature does not list a required field is not evaluated. Do
+              the services that send mail for an [=Originator=] list these
+              fields today?
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section id="message-compatibility" class="informative">
@@ -952,24 +1051,26 @@
       </p>
       <p>
         In this specification the DNSSEC states are the four that DNSSEC
-        itself defines for a validating resolver [[RFC4033]] [[RFC4035]],
+        itself defines for a validating resolver ([[RFC4035]], Section 4.3),
         as the Core Specification [[OPF-CORE]] gives them:
       </p>
       <ul>
         <li><span class="dns-state">Secure</span>: the resolver has a
           trust anchor and a chain of trust to the answer, and verifies
           every signature in it;</li>
-        <li><span class="dns-state">Insecure</span>: the resolver has a
-          trust anchor and a chain of trust, and a signed proof that at
-          some delegation on the way there is no DS record, so that the
-          zone of the answer is shown to be unsigned;</li>
-        <li><span class="dns-state">Bogus</span>: the resolver has a trust
-          anchor and a secure delegation indicating that the answer is
-          signed, but the answer fails to validate;</li>
-        <li><span class="dns-state">Indeterminate</span>: there is no
-          trust anchor that would indicate whether that part of the tree is
-          signed.</li>
+        <li><span class="dns-state">Insecure</span>: the resolver knows
+          that it has no chain of trust to the answer from any trust
+          anchor, as where a signed proof shows that a delegation on the
+          way has no DS record, which is the case of an unsigned zone;</li>
+        <li><span class="dns-state">Bogus</span>: the resolver has reason
+          to expect a chain of trust to the answer but cannot establish it,
+          because a signature fails to validate or because data that the
+          DNSSEC records indicate should be present is missing;</li>
+        <li><span class="dns-state">Indeterminate</span>: the resolver is
+          not able to determine whether the answer should be signed, because
+          it is not able to obtain the DNSSEC records it needs to do so.</li>
       </ul>
+
       <p>
         Data is authenticated only where the answer is <span class="dns-state">Secure</span>. An
         authenticated denial is a denial of existence that is <span class="dns-state">Secure</span>, which
@@ -1095,33 +1196,28 @@
           field, which is why this specification requires it.
         </div>
         <p>
-          <strong>Keeping the message verifiable.</strong> The [=Originator=]
-          SHOULD keep publishing the key of a DKIM selector it no longer signs
-          with for as long as messages signed under that selector might still
-          be verified. A selector holds one key record, as [[RFC6376]]
-          requires; a new key is published under a new selector rather than
-          beside the old one. Publishing the record with an empty <code>p=</code> tag,
-          which [[RFC6376]] reads as revoked, ends its publication as removing
-          the record does. The [=Originator=] SHOULD either omit the
-          <code>x=</code> tag of [[RFC6376]] from its DKIM signatures or set
-          it beyond the period during which the message might still be
-          verified. The length of these periods is not fixed here; it is a
-          matter for the Operations document of the framework, and no
+          <strong>Keeping the message verifiable.</strong> A selector holds
+          one key record, as [[RFC6376]] requires; a new key is published
+          under a new selector rather than beside the old one. The
+          [=Originator=] SHOULD keep publishing the key of a DKIM selector it
+          no longer signs with for as long as messages signed under that
+          selector might still be verified. Publishing the record with an
+          empty <code>p=</code> tag, which [[RFC6376]] reads as revoked, ends
+          its publication as removing the record does. How long to keep a key
+          published is not fixed here; it is a matter for the Operations document of the framework, and no
           recommended value has been set yet (<a href="#parameters"></a>).
         </p>
-        <div class="note" title="An unpublished key or a passed x=">
+        <div class="note" title="An unpublished key">
           A [=Mail Client=] that evaluates DMARC when it displays a message
-          fails that evaluation once the key is no longer published, and it can
-          treat a signature whose <code>x=</code> has passed as expired, as
-          [[RFC6376]] permits (Validate the Signature Header Field); in either
-          case the message is no longer aligned (step 3 of
+          fails that evaluation once the key is no longer published; the
+          message is then no longer aligned (step 3 of
           <a href="#verification-procedure"></a>).
         </div>
         <p>
           <strong>The Sending Domain.</strong> An [=Originator=] MUST send a
           message under this specification only from a [=Sending Domain=]
-          that is its [=Identity=] or lies below it. An [=Originator=] MUST
-          NOT send under this specification a message whose From header field
+          that is its [=Identity=] or lies below it. An [=Originator=]
+          MUST NOT send under this specification a message whose From header field
           carries more than one address, or that carries more than one From
           header field. An [=Originator=] MUST NOT send a message whose
           [=Originator Profile Bundle=] contains, for more than one
@@ -1239,7 +1335,10 @@
           establishes alignment only from a DKIM signature that:
         </p>
         <ul>
-          <li>verifies;</li>
+          <li>
+            verifies, with a key obtained as authenticated data
+            (<a href="#sending-domain-zone"></a>);
+          </li>
           <li>
             has a <code>d=</code> domain identical to the domain of the From
             header field, which is the strict alignment of [[RFC9989]];
@@ -1247,7 +1346,7 @@
           <li>does not carry the <code>l=</code> tag; and</li>
           <li>
             lists in its <code>h=</code> tag the header fields
-            <a href="#presented-identity"></a> requires, as many times as it
+            <a href="#presented-identity"></a> requires, at least as many times as it
             requires them.
           </li>
         </ul>
@@ -1267,7 +1366,10 @@
           verify, and a [=Verifier=] implements ed25519-sha256, as [[RFC8463]]
           requires of a verifier. Where the answer for the key of a signature
           holds more than one key record, the signature verifies if it
-          verifies under any of them.
+          verifies under any of them. A [=Verifier=] disregards the
+          <code>x=</code> tag, which [[RFC6376]] permits it to treat as an
+          expiry and does not require it to; what limits a message in time
+          here is the [=Core Profile=] of its [=Originator=].
         </p>
 
         <p>
@@ -1303,9 +1405,8 @@
           <li>
             no DKIM signature counts under this section; this includes a
             signature whose key an authenticated denial shows to be no longer
-            published, as after the key has been replaced, one whose key record
-            has an empty <code>p=</code> tag, and one whose <code>x=</code>
-            has passed;
+            published, as after the key has been replaced, and one whose key
+            record has an empty <code>p=</code> tag;
           </li>
           <li>
             the message has no [=Sending Domain=], having no From header
@@ -1335,9 +1436,10 @@
           The results <code>fail</code> and <code>none</code> are those of this
           specification, not DMARC results [[RFC9989]]. A message whose DMARC
           result is <code>fail</code> is not aligned, and its result here is
-          <code>none</code>, unless the DMARC policy record or the key of a
-          signature that counts cannot be obtained as authenticated data; that
-          message fails.
+          <code>none</code>. The exception is a message for which the DMARC
+          policy record, or the key of a signature whose <code>d=</code>
+          domain is the domain of the From header field, cannot be obtained as
+          authenticated data: its result here is <code>fail</code>.
         </div>
         <div class="note" title="Reliance on the receiving side">
           The sender of a message under this specification controls its own
@@ -1381,9 +1483,9 @@
           answer alone shows the name present, and an authenticated denial
           alone shows it absent
           (<a href="#alignment"></a>). The Core Specification
-          states the same for the names it defines (<a
-          data-cite="OPF-CORE#dnssec-and-resolution-outcomes">[[OPF-CORE]],
-          DNSSEC Requirements and Resolution Outcomes</a>).
+          states the same for the names it defines ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#dnssec-and-resolution-outcomes">DNSSEC
+          Requirements and Resolution Outcomes</a>).
         </p>
         <p>
           <strong>An unsigned or unauthenticated zone fails
@@ -1391,7 +1493,8 @@
           unsigned, or the [=Verifier=] cannot authenticate its records, the
           answer being <span class="dns-state">Insecure</span>,
           <span class="dns-state">Bogus</span> or
-          <span class="dns-state">Indeterminate</span>, verification fails
+          <span class="dns-state">Indeterminate</span>, or no usable answer
+          being obtained, verification fails
           under this specification, as the first row of the table of step 3
           of <a href="#verification-procedure"></a> states. A [=Verifier=]
           MUST NOT treat such a message as one presenting an unpinned
@@ -1416,8 +1519,10 @@
         <p>
           A [=Verifier=] MUST check the [=Core Profile=] it has received
           against that record. A [=Verifier=] MUST fail verification (step 4
-          of <a href="#verification-procedure"></a>) in each of the following
-          cases:
+          of <a href="#verification-procedure"></a>) wherever the Core
+          Specification fails it for this record ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#originator-records">Records Published by the
+          Originator</a>), and in each of the following cases:
         </p>
         <ul>
           <li>the record is absent as authenticated data;</li>
@@ -1427,7 +1532,13 @@
             Specification reads as an <span class="dns-state">Insecure</span>
             answer for this record;
           </li>
-          <li>the record does not name the issuer of that [=Core Profile=].</li>
+          <li>
+            the record does not name the issuer of that [=Core Profile=], and
+            step 5 of the general procedure finds no other [=Core Profile=]
+            that can be used ([[OPF-CORE]], <a
+            data-cite="OPF-CORE#originator-records">Records
+            Published by the Originator</a>).
+          </li>
         </ul>
         <p>
           None of these leaves the [=Originator=] unpinned, as the Core
@@ -1441,8 +1552,8 @@
           [=Verifier=] as authenticated data only along a signed path that
           passes through the zone of the [=Identity=]. That does not reach a
           zone to which the name of the record is delegated, as the Core
-          Specification permits (<a
-          data-cite="OPF-CORE#originator-records">[[OPF-CORE]], Records
+          Specification permits ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#originator-records">Records
           Published by the Originator</a>): without its DS record in the zone
           of the [=Identity=], every answer from that zone is
           <span class="dns-state">Insecure</span>.
@@ -1475,7 +1586,9 @@
         verification procedure and what becomes of the result. That party is
         the [=Mail Client=], and the result is presented to the [=Recipient=]
         (<a href="#presentation"></a>). This specification defines no form in
-        which a result is recorded in the message. A [=Mail Client=] MAY
+        which a result is recorded in the message, and a [=Mail Client=] that
+        receives from another party a result of verification under this
+        specification has no basis in this specification for relying on it. A [=Mail Client=] MAY
         keep a sealed record, or a cache, of its own results
         (<a href="#re-verification"></a>). The time as of which validity is
         judged is in <a href="#time-of-judgement"></a>.
@@ -1499,10 +1612,27 @@
         <p>
           <strong>When the Mail Client evaluates DMARC.</strong> A [=Mail
           Client=] ordinarily evaluates DMARC when it displays the message. A
-          [=Mail Client=] that evaluates DMARC when it takes the message in,
-          and keeps a record of that evaluation, can use that record as the
-          evaluation as of the time of receipt, as
-          <a href="#time-of-judgement"></a> permits.
+          [=Mail Client=] that itself evaluated DMARC, as
+          <a href="#alignment"></a> states, when it took the message in or
+          displayed it before, found the message aligned, and kept a record of
+          that evaluation, MAY use the record in place of an evaluation at
+          display. A record copied
+          from another device does not serve, and none serves for the inner
+          message of a forward (<a href="#re-verification"></a>). The [=Mail
+          Client=] MUST bind the record to the message it
+          evaluated by a digest of the whole message, header fields included,
+          so that the evaluation is not used for another message put in its
+          place where the message is stored.
+        </p>
+        <p>
+          <strong>With the record, and without it.</strong> A message that the
+          record shows to be aligned remains so after the DKIM key has ceased
+          to be published. Without a record, the [=Mail Client=] evaluates DMARC at display;
+          such a message is then not aligned, and its result is
+          <code>none</code> (step 3 of <a href="#verification-procedure"></a>).
+          The record takes the place of that evaluation alone. Every other
+          check is made at display, and the [=time of judgement=] does not
+          change (<a href="#time-of-judgement"></a>).
         </p>
         <p>
           <strong>Order.</strong> The queries that a message's [=Originator
@@ -1510,7 +1640,8 @@
           after the local checks of <a href="#verification-procedure"></a>. An
           evaluation of DMARC that a [=Verifier=] makes for every message it
           takes in, independently of this specification, is not bound by that
-          order.
+          order. The check that <a href="#re-verification"></a> adds is made
+          even where step 1, or the local match of step 3, now fails.
         </p>
         <p>
           <strong>DNSSEC validation.</strong> How a [=Verifier=] establishes
@@ -1518,9 +1649,10 @@
           through a validating resolver it has assurance of, is the same at
           the two names this specification has it query as at the names the
           Core Specification defines. The two names are those of the DKIM key
-          and the DMARC policy record. The Core Specification states this (<a
-          data-cite="OPF-CORE#dnssec-and-resolution-outcomes">[[OPF-CORE]],
-          DNSSEC Requirements and Resolution Outcomes</a>). What the state
+          and the DMARC policy record. The Core Specification states this
+          ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#dnssec-and-resolution-outcomes">DNSSEC
+          Requirements and Resolution Outcomes</a>). What the state
           means at those two names is this specification's: an answer that
           carries no validation state is not authenticated data, and a
           [=Verifier=] treats it as a record it cannot authenticate
@@ -1552,7 +1684,8 @@
           whose name is built from the [=Core Profile=] before its signature
           is verified (step 5). The queries of this specification's own, for
           the DKIM key and the DMARC policy record (step 3), follow the local
-          checks of steps 1 to 3.
+          checks of steps 1 to 3 and the verification of the signature on the
+          [=Core Profile=] (step 5).
         </p>
 
         <ol class="algorithm">
@@ -1573,14 +1706,19 @@
               [[RFC8551]] requires, the validation of the certificate path
               included. In the SignedData layer that carries the bundle, at
               least one SignerInfo of the [=Originator=] MUST so verify, with
-              an algorithm the [=Verifier=] supports
+              an algorithm accepted for that signature
               (<a href="#signature-and-bundle"></a>). Such a SignerInfo
               identifies a certificate whose key is an [=Originator
               Verification Key=] of the [=Core Profile=] of the
-              [=Originator=] (the key match of step 3). In this use case the
-              S/MIME signature stands for the [=Content Attestation=] (<a
-              data-cite="OPF-CORE#use-case-interface">[[OPF-CORE]],
-              Requirements on Use Case Specifications</a>, item 7); it is
+              [=Originator=] (the key match of step 3). Where no [=Sending
+              Domain=] is taken (<a href="#alignment"></a>), no [=Originator=]
+              is determined, and any one SignerInfo that so verifies is enough
+              for this step, whatever the others are, within the limits of
+              <a href="#signature-and-bundle"></a>. In this use case the
+              S/MIME signature stands for the [=Content Attestation=]
+              ([[OPF-CORE]], <a
+              data-cite="OPF-CORE#use-case-interface">Requirements on Use Case
+              Specifications</a>, item 7); it is
               verified here, and steps 3 and 7 rely on that.
             </p>
 
@@ -1612,9 +1750,9 @@
             <strong>Verify the Accreditation Chains locally.</strong> Verify
             each [=Accreditation Chain=] from the [=Profile Documents=] of the
             [=Originator Profile Bundle=] alone, as the general procedure
-            requires (<a
-            data-cite="OPF-CORE#chain-verification">[[OPF-CORE]],
-            Accreditation Chain Verification and Caching</a>). The chain is
+            requires ([[OPF-CORE]], <a
+            data-cite="OPF-CORE#chain-verification">Accreditation Chain
+            Verification and Caching</a>). The chain is
             verified downward, from a [=Root Core Profile=] the [=Verifier=]
             accepts, issuer by issuer, to the issuer whose [=Profile Document=] is being
             verified, whatever the order in which the bundle carries those
@@ -1626,6 +1764,9 @@
             the certificate path of any X.509 certificate. The checks in the
             DNS that the general procedure requires for each step of
             a verified chain are made as that procedure states (DNS).
+            Where no [=Sending Domain=] is taken, no [=Originator=] is
+            determined (step 1), so no chain is verified, and step 3 gives
+            <code>none</code>.
           </li>
           <li>
             <p><strong>Bind the identity</strong> (DNS for alignment under
@@ -1638,7 +1779,8 @@
               Where the
               SignedData layer that carries the bundle has more than one
               SignerInfo, the signer's certificate in this step is the
-              certificate of each SignerInfo in turn
+              certificate of each SignerInfo whose signature verifies under
+              that certificate's key, in turn
               (<a href="#signature-and-bundle"></a>). The [=Key Identifier=]
               derived from the SubjectPublicKeyInfo of the signer's
               certificate equals the [=Key Identifier=] of one of the
@@ -1651,9 +1793,9 @@
             <p>
               <strong>Which Core Profile is the Originator's.</strong> The
               [=Originator=] is determined as <a
-              href="#presented-identity"></a> states. Where [=Core Profiles=]
-              of more than one [=Identity=] meet its two conditions,
-              verification fails. The
+              href="#presented-identity"></a> states. Where a [=Sending
+              Domain=] is taken, verification fails unless [=Core Profiles=] of
+              exactly one [=Identity=] meet its two conditions. The
               Core Specification then proceeds on the [=Originator=] so
               determined: its limit on the number of [=Core Profiles=] about
               one [=Originator=], and its choice among them, apply to the
@@ -1687,7 +1829,10 @@
               evaluation, from the DKIM signatures that count under
               <a href="#alignment"></a>, whether the message is aligned under
               DMARC as <a href="#presented-identity"></a> requires of the
-              [=Originator=]. The outcome below gives the result.
+              [=Originator=]. The record of an earlier evaluation of its own
+              can stand in for it
+              (<a href="#verification-parties"></a>), and the queries of this
+              step are then not made. The outcome below gives the result.
             </p>
 
             <p>
@@ -1695,9 +1840,14 @@
               DMARC policy record are queried only after the S/MIME signature
               has been verified (step 1), the [=Sending Domain=] has been
               compared locally with the [=Originator=]'s [=Identity=] earlier
-              in this step, and the [=Accreditation Chains=] have been verified
-              locally (step 2). No name taken from an unverified message is
-              then queried.
+              in this step, the [=Accreditation Chains=] have been verified
+              locally (step 2), and the signature has been verified on a
+              [=Core Profile=] of the [=Originator=] that carries the key of a
+              SignerInfo verified in step 1, which is the local part of
+              step 5. No name taken from an unverified message is then
+              queried. One such [=Core Profile=] is enough. Where there is
+              none, the result is <code>fail</code>, and neither name is
+              queried.
             </p>
             <p>
               <strong>Outcome.</strong> The first row that applies decides
@@ -1714,7 +1864,8 @@
                     authenticated data, being
                     <span class="dns-state">Insecure</span>,
                     <span class="dns-state">Bogus</span> or
-                    <span class="dns-state">Indeterminate</span>, or the
+                    <span class="dns-state">Indeterminate</span>, or there is
+                    no usable answer, as on a SERVFAIL or a timeout, or the
                     answer holds a record but none that can be used, the
                     evaluation ending in a permanent error (permerror) of
                     [[RFC9989]] or [[RFC9989]] keeping none of the records
@@ -1723,8 +1874,9 @@
                     counts under <a href="#alignment"></a> and the answer for
                     the key of a signature whose <code>d=</code> domain is
                     identical to the domain of the From header field, the key
-                    that counts under <a href="#alignment"></a>, is not
+                    that matters under <a href="#alignment"></a>, is not
                     authenticated data (<a href="#sending-domain-zone"></a>)
+                    or there is no usable answer for it
 
                   </td>
                   <td>Verification fails: <code>fail</code></td>
@@ -1754,21 +1906,25 @@
             permitted [=Core Profile Issuers=]; the cases in which this check
             fails, an authenticated absence and an
             <span class="dns-state">Insecure</span> answer among them, are
-            those <a href="#sending-domain-zone"></a> lists. The query follows
+            those <a href="#sending-domain-zone"></a> gives. The query follows
             the verification of the signature on the [=Core Profile=]
             (step 5), since its name is built from the [=Identity=] the
             [=Core Profile=] carries.
           </li>
           <li>
             <strong>Check the Core Profile</strong> (DNS). As in the general
-            procedure (<a data-cite="OPF-CORE#procedure">[[OPF-CORE]],
-            Procedure</a>, step 5), the [=Time of Judgement=] being that of
-            <a href="#time-of-judgement"></a>. The key of the issuer is taken
+            procedure ([[OPF-CORE]], <a
+            data-cite="OPF-CORE#procedure">Procedure</a>, step 5), the [=time of judgement=] being that of
+            <a href="#time-of-judgement"></a>. A [=Core Profile=] whose
+            [=Signature Validity Period=] has ended is not used; that the
+            message verified on receipt is then established only from a
+            result kept from that time (<a href="#re-verification"></a>).
+            The key of the issuer is taken
             from the issuer's [=Core Profile=] in the [=Accreditation Chain=]
             carried in the message, or from a [=Root Core Profile=] the
             [=Verifier=] accepts.
             The verification of the signature is the
-            local part of this step and precedes the queries of steps 4
+            local part of this step and precedes the queries of steps 3, 4
             and 6.
 
           </li>
@@ -1781,21 +1937,22 @@
           <li>
             <p>
               <strong>Verify the Content Attestation.</strong> The S/MIME
-              signature stands for the [=Content Attestation=]; it was
-              verified in step 1 and its key matched in step 3. Check, as in
+              signature stands for the [=Content Attestation=]; the SignerInfo
+              being tried (<a href="#signature-and-bundle"></a>) was verified
+              in step 1 and its key matched in step 3. Check, as in
               the general procedure, that the key is [=current=] for the [=Core
               Profile=]: that the [=Originator Key Record=] retrieved in
               step 6 lists its [=Key Identifier=]. In this specification the
               [=Key Identifier=] is derived by the [=Verifier=] from the
               signer's certificate (<a href="#message-certificate"></a>)
-              rather than named by a [=Content Attestation=], and the check of
-              the period that the general procedure makes is not made, since
-              the S/MIME signature states no [=Signature Validity Period=]
-              (<a data-cite="OPF-CORE#procedure">[[OPF-CORE]], Procedure</a>,
-              step 7). Nothing is checked in its place; the S/MIME layer
-              judges the signer's certificate (<a href="#message-certificate"></a>).
-              In every other respect this step is as in the general
-              procedure.
+              rather than named by a [=Content Attestation=]. The check of the
+              period that the general procedure makes
+              ([[OPF-CORE]], <a data-cite="OPF-CORE#procedure">Procedure</a>,
+              step 7) is not made, since the S/MIME signature states no
+              [=Signature Validity Period=], and nothing is checked in its
+              place; the S/MIME layer judges the signer's certificate
+              (<a href="#message-certificate"></a>). In every other respect
+              this step is as in the general procedure.
             </p>
 
 
@@ -1803,13 +1960,11 @@
           <li>
             <p>
               <strong>Check each Profile Annotation</strong> (DNS). As in the
-              general procedure, the [=Time of Judgement=] being that of
+              general procedure, the [=time of judgement=] being that of
               <a href="#time-of-judgement"></a>. An annotation whose [=Signature
-              Validity Period=] has ended at the time of verification is not in force,
-              whatever the [=Time of Judgement=], as that procedure states;
-              its having ended is not a failure of verification. Where the
-              [=Time of Judgement=] is the time of receipt, what was in force
-              on receipt is established only from a record made at the time
+              Validity Period=] has ended is not in force; its having ended is
+              not a failure of verification. What was in force on receipt is
+              established only from a result kept from that time
               (<a href="#re-verification"></a>).
             </p>
 
@@ -1831,7 +1986,8 @@
           header field. The evaluation under <a href="#alignment"></a> makes
           no DNS Tree Walk, so no other name is queried for DMARC. The
           queries of step 3 are made for every message a [=Mail Client=]
-          evaluates. No [=Permitted Host Record=] is queried
+          evaluates, unless it uses the record of an earlier evaluation of
+          its own. No [=Permitted Host Record=] is queried
           (<a href="#presented-identity"></a>).
         </p>
 
@@ -1846,8 +2002,8 @@
           presents to the [=Recipient=] the result of its own
           verification, and with it what the [=Originator Profile=] says about
           the [=Originator=]. Where the result is <code>pass</code>, the
-          outcome of the general procedure (<a
-          data-cite="OPF-CORE#outcome">[[OPF-CORE]], Outcome and Time of
+          outcome of the general procedure ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#outcome">Outcome and Time of
           Judgement</a>) also yields the [=Identity=] of the [=Originator=]
           and the [=Profile Annotations=] in force, each with its issuer.
         </p>
@@ -1869,13 +2025,14 @@
         </p>
         <ul>
           <li>
-            <code>pass</code>: every check of
-            <a href="#verification-procedure"></a> succeeded.
+            <code>pass</code>: the verification of
+            <a href="#verification-procedure"></a> succeeded, whether or not
+            every [=Profile Annotation=] is in force.
           </li>
           <li>
             <code>fail</code>: the signed content carries an [=Originator
-            Profile Bundle=] and a check of
-            <a href="#verification-procedure"></a> failed, the verification of
+            Profile Bundle=] and the verification of
+            <a href="#verification-procedure"></a> failed, that of
             the S/MIME signature in step 1 included.
           </li>
           <li>
@@ -1906,18 +2063,22 @@
         </p>
         <p>
           <strong>What the Core Specification already requires of the
-          presentation.</strong> The Core Specification [[OPF-CORE]] states
-          what a [=Verifier=] is not to present as though an annotation were
-          in force. It also requires the distinction between a pinned [=Originator=], an unpinned one and
-          one whose [=Issuer Pinning Record=] was not consulted to be kept
-          wherever an outcome is passed on; neither is restated here. In this
-          use case the last does not arise.
+          outcome and its presentation.</strong> The Core Specification
+          [[OPF-CORE]] states which [=Profile Annotations=] a [=Verifier=] is
+          not to present as though they were in force. Of the outcome, and not
+          of what a [=Recipient=] is shown, it requires a distinction between
+          a pinned [=Originator=], an unpinned one and one whose [=Issuer
+          Pinning Record=] was not consulted. Neither is restated here. In
+          this use case the record goes unconsulted only where the
+          verification fails before the query of step 4 of
+          <a href="#verification-procedure"></a> is made.
         </p>
         <p>
           <strong>A result retained as of receipt.</strong> A [=Mail
           Client=] that keeps a sealed record, or a cache, of its own results
-          can use it to retain a result as of the time of receipt, as
-          <a href="#time-of-judgement"></a> permits.
+          can use it to retain the result of the verification it made on
+          receipt; how such a result is presented later is stated in
+          <a href="#re-verification"></a>.
         </p>
       </section>
     </section>
@@ -1933,8 +2094,8 @@
           The four layers of validity within the framework, the key, the
           [=Core Profile=], the registration of the [=Originator=] and each
           [=Profile Annotation=], and what ends each of them, are those of the
-          Core Specification (<a
-          data-cite="OPF-CORE#revocation-model">[[OPF-CORE]], Revocation
+          Core Specification ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#revocation-model">Revocation
           Model and Time Constraints</a>) and are not restated here. One
           thing specific to this use case is in the registration layer: the
           removal of the [=Issuer Pinning Record=] also ends validity, since
@@ -1966,8 +2127,8 @@
         <p>
           <strong>The Core Specification's invariants apply
           unchanged.</strong> This specification adds no invariant on
-          issuance to those of the Core Specification (<a
-          data-cite="OPF-CORE#revocation-model">[[OPF-CORE]], Revocation
+          issuance to those of the Core Specification ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#revocation-model">Revocation
           Model and Time Constraints</a>), which apply in this use case as
           they stand. First, the validity of a
           [=Profile Annotation=] lies within that of the [=Core Profile=] it
@@ -1994,7 +2155,9 @@
           rather than withdraw it, since a message that has been delivered
           cannot be signed again. A message signed with the
           replaced key then remains verifiable until the earlier [=Core
-          Profile=], which carries that key, expires or is revoked.
+          Profile=], which carries that key, expires or is revoked, provided
+          that the S/MIME implementation still accepts the signer's
+          certificate (<a href="#validity-layers"></a>).
         </p>
         <p>
           <strong>What the Core Specification leaves to the use
@@ -2003,76 +2166,39 @@
           Specification=], and states the two ways, keeping the key as a
           retired key or signing the content again with the new key and
           withdrawing the replaced one, and what the choice exchanges, the
-          cost of keeping the key included (<a
-          data-cite="OPF-CORE#security-key-compromise">[[OPF-CORE]], Key
+          cost of keeping the key included ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#security-key-compromise">Key
           Compromise</a>).
         </p>
         <p>
           <strong>A retired key is of use only while its Core Profile is
           in force.</strong> The [=Core Profile=] that carries a [=retired=] key
-          has itself to be valid at the [=Time of Judgement=], so the key is
-          of use only while that profile is in force; verification beyond that
-          point falls into the
-          second and third stages of <a href="#re-verification"></a>.
+          is not used once its [=Signature Validity Period=] has ended, so the key is
+          of use only while that profile is in force; what remains beyond that
+          point is the second stage of <a href="#re-verification"></a>.
         </p>
       </section>
 
       <section id="time-of-judgement">
         <h3>The Time of Judgement</h3>
         <p>
-          <strong>Display, or the recorded time of receipt.</strong> For a
-          [=Mail Client=], the [=Time of Judgement=] is either the time
-          of display or its recorded time of receipt, as follows. This is
-          another time that the Core Specification [[OPF-CORE]] lets a [=Use
-          Case Specification=] name, in place of the time of verification, and
-          it is one the delivery channel gives the [=Verifier=]. The
-          tolerance a [=Verifier=] allows for clock skew is that of the
-          general procedure of the Core Specification.
-        </p>
-        <p>
-          <strong>Either time, and the Mail Client reports which.</strong> A
-          [=Mail Client=] MUST judge validity
-          either as of the time at which it displays the message, or as of the
-          time of receipt it recorded when it took the message in, reproducing
-          the judgement that would have been made on receipt.
-          Either is permitted, and a [=Mail Client=] MUST report which it
-          used.
-        </p>
-        <p>
-          <strong>Receipt only with a recorded evaluation.</strong> A [=Mail
-          Client=] MAY judge as of the time of receipt only
-          where it evaluated DMARC when it took the message in and kept a
-          record of that evaluation (<a href="#verification-parties"></a>). A
-          [=Mail Client=] that evaluates DMARC only when it displays the
-          message therefore judges as of the time of display.
+          <strong>The time of verification, which is that of
+          display.</strong> The [=time of judgement=] is the time of
+          verification, which is what the Core Specification gives where a
+          [=Use Case Specification=] names no other ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#outcome">Outcome and Time of
+          Judgement</a>). A [=Mail Client=] verifies a message each time it
+          displays it, so this is the time of display. A verification made
+          when the message is taken in is judged as of that time in the same
+          way, and what becomes of its result afterwards is in
+          <a href="#re-verification"></a>. The tolerance a [=Verifier=]
+          allows for clock skew is that of the general procedure of the Core
+          Specification.
         </p>
 
         <p>
-          <strong>Where the time of receipt comes from.</strong> A [=Mail
-          Client=] that judges as of the time of receipt MUST take that time
-          from one of two sources. One is its own record of when it took the
-          message in, made together with the evaluation of DMARC that
-          <a href="#alignment"></a> requires of it. The other is a header
-          field that it can establish was added by its own [=Receiving Mail
-          Server=] within the trust boundary that the authserv-id of
-          [[RFC8601]] defines, since a time recorded outside that boundary is
-          one the sender of the message could have chosen. This specification
-          names no such field: a
-          Received header field [[RFC5322]] carries no authserv-id by which
-          that could be established.
-        </p>
-        <div class="note" title="What the time of receipt stands for">
-          The time of receipt is the time at which the message was capable of
-          deceiving its recipient, and, for a [=Mail Client=] that judges as of
-          it, the time at which that client evaluated DMARC on taking the
-          message in. Judging as of receipt therefore answers the question
-          that matters against phishing. Whether the recorded time of receipt can
-          be relied upon is the same question as whether the recorded result
-          can be; see <a href="#re-verification"></a>.
-        </div>
-        <p>
-          <strong>The signingTime attribute is not the Time of
-          Judgement.</strong> The signingTime attribute of CMS [[RFC5652]]
+          <strong>The signingTime attribute is not the time of
+          judgement.</strong> The signingTime attribute of CMS [[RFC5652]]
           plays no part in a [=Verifier=]'s judgement. The Core Specification
           [[OPF-CORE]] excludes from the judgement any time value written by
           the signer, a time carried as an attribute of a signature included,
@@ -2089,43 +2215,106 @@
       <section id="re-verification">
         <h3>Verification After the Fact</h3>
         <p>
-          <strong>Three stages.</strong> A [=Mail Client=] verifies a message
+          <strong>Two stages.</strong> A [=Mail Client=] verifies a message
           each time it displays it, so
           verification after the fact is simply that verification repeated at
-          a later time. It succeeds on a best-effort basis and degrades in
-          three stages.
+          a later time. It succeeds on a best-effort basis and passes through
+          two stages.
         </p>
         <ol>
           <li>
             While the [=Core Profile=] and the [=Profile Annotations=] have
-            not expired, the message can be verified by the same procedure as
+            not expired, and the S/MIME implementation still accepts the
+            signer's certificate, the message can be verified by the same procedure as
             on receipt. The state of withdrawal and revocation is the state as
             of now, so a key withdrawn after the message was received causes
             the verification to fail. This is the intended behaviour.
           </li>
           <li>
-            After the [=Core Profile=] has expired, but while the record for
-            the signing key is still retained in the [=Originator Key
-            Record=] of that [=Core Profile=] under the rule of
-            <a href="#validity-invariants"></a>, the key can still be matched
-            against that [=Originator Key Record=]. The [=Core Profile=]
-            itself, though, has expired. That the [=Core Profile=] was valid
-            at the time of receipt can then be established only from a
-            record made at the time: the [=Mail Client=]'s own sealed record
-            or cache.
-          </li>
-          <li>
-            Thereafter, nothing in the DNS answers for a past state, and only
-            a record made at the time, the [=Mail Client=]'s own sealed record
-            or cache, establishes what was true on receipt.
+            After the [=Core Profile=] has expired it is not used, and the
+            verification fails, whether or not the record for the signing key
+            is still retained in its [=Originator Key Record=]. Nothing in the
+            DNS answers for a past state. Whether the message verified on
+            receipt can then be established only from a record made at the
+            time: the [=Mail Client=]'s own sealed record or cache.
           </li>
         </ol>
+        <p>
+          <strong>A result made on receipt.</strong> A [=Mail Client=] that
+          verified the message on receipt, and kept the result in its own
+          sealed record or cache, MAY present that result afterwards as the
+          result on receipt, distinct from the result of a verification made
+          now. The [=Mail Client=] MUST bind the result to the message it
+          verified by a digest of the whole message, header fields included,
+          as it does the record of a DMARC evaluation
+          (<a href="#verification-parties"></a>). A [=Mail Client=] that
+          presents a <code>pass</code> as the result on receipt MUST use, in
+          each later verification of the message, the record of the DMARC
+          evaluation on which that result rests, so that a result of
+          <code>none</code> does not take the place of a later failure. It
+          therefore keeps that record with the result.
+        </p>
+        <p>
+          <strong>The Originator Key Record is checked in any case.</strong>
+          Where a later verification does not give <code>pass</code>, a
+          [=Mail Client=] that presents a <code>pass</code> as the result on
+          receipt MUST still check that the [=Originator Key Record=] of the
+          [=Core Profile=] on which that <code>pass</code> rests lists the key
+          on which it rests, reading the answer as steps 6 and 7 of
+          <a href="#verification-procedure"></a> do. The check is not made
+          where that [=Core Profile=] has expired, as step 5 judges it; where
+          the [=Accreditation Chain=] of its issuer, verified anew locally
+          (step 2), does not verify; or where the message is encrypted and the
+          [=Mail Client=] can no longer read its signed content. The [=Mail
+          Client=] therefore keeps which key and which [=Core Profile=] met
+          every check (<a href="#signature-and-bundle"></a>).
+        </p>
+        <p>
+          <strong>A later failure in DNSSEC validation, or at the Originator
+          Key Record.</strong>
+          Where a later verification it made, or the check this section adds,
+          failed in one of the following ways, the [=Mail Client=] MUST
+          present that failure, or both where both occurred, together with
+          the result on receipt, showing which of the two each is:
+        </p>
+        <ul>
+          <li>a failure of DNSSEC validation at any check in the DNS that
+            <a href="#verification-procedure"></a> or this section makes, the
+            answer being <span class="dns-state">Bogus</span> or
+            <span class="dns-state">Indeterminate</span>; or</li>
+          <li>any other failure at the check of the [=Originator Key
+            Record=] (steps 6 and 7 of that procedure, or this section), such
+            as the absence of the record, or of the key from it.</li>
+        </ul>
+        <p>
+          <strong>A failure of DNSSEC validation is no sign of
+          withdrawal.</strong> A passing fault in the DNSSEC of a zone, or
+          interference with the answer on its way, causes it as well.
+        </p>
+        <p>
+          <strong>Where there was no usable answer.</strong> The requirement
+          to present a failure does not extend to one that arose only because
+          there was no usable answer, to the query or to one needed to
+          validate its answer, as on a SERVFAIL or a timeout ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#dnssec-and-resolution-outcomes">DNSSEC
+          Requirements and Resolution Outcomes</a>). A [=Mail Client=]
+          that obtains the validation state from a resolver can receive a
+          SERVFAIL where the answer was <span class="dns-state">Bogus</span>
+          or <span class="dns-state">Indeterminate</span>. It then has no
+          usable answer, and the requirement does not extend to that failure.
+        </p>
+        <div class="note" title="What a result made on receipt answers">
+          The time of receipt is the time at which the message was capable of
+          deceiving its recipient. Whether the message verified at that time
+          is the question that matters against phishing, and once the [=Core
+          Profile=] has expired only a result made then answers it.
+        </div>
         <p>
           <strong>The first stage lasts as long as the Core Profile, and
           nothing lengthens it.</strong> How long a message stays in the first
           of these stages is set by the [=Core Profile=] that carries the key
-          the message was signed with: it lasts until that [=Core Profile=]
-          expires or is revoked (<a href="#key-retirement"></a>). Neither the
+          the message was signed with: it lasts at most until that [=Core
+          Profile=] expires or is revoked (<a href="#key-retirement"></a>). Neither the
           framework nor this specification lengthens it by other means,
           because the DNS answers only for the moment of the query. The
           absence of a [=Revocation Record=] carries no time, a record is removed when what it revokes
@@ -2138,15 +2327,15 @@
           a <code>message/rfc822</code> part can be
           verified as a message in its own right; its bundle lies within the
           enclosed body and is not counted as a part of the outer message
-          (<a href="#bundle"></a>). A [=Mail Client=] MUST judge the inner
-          message as of the time at which it displays it
-          (<a href="#time-of-judgement"></a>), and disregards the
+          (<a href="#bundle"></a>). A [=Mail Client=] MUST evaluate DMARC for
+          the inner message each time it displays it
+          (<a href="#verification-parties"></a>), and MUST disregard the
           Authentication-Results header fields the inner message carries.
         </p>
         <div class="note" title="The inner message of a forward">
           The inner message is unchanged, which is why it can be verified. The
-          [=Mail Client=] holds no record of its own of when the inner message
-          was received, and the Authentication-Results header fields the
+          [=Mail Client=] made no evaluation of its own when the inner message
+          was first received, and the Authentication-Results header fields the
           inner message carries were written for its original recipient.
         </div>
         <p>
@@ -2163,7 +2352,8 @@
           requires guards against. What a replay achieves is that a genuine message of
           the [=Originator=] verifies for a [=Recipient=] it was not sent to;
           it does not let content be presented under an identity that did not
-          send it.
+          send it. A party that can itself pass DKIM for the domain can do
+          more than replay (<a href="#security-presented-identity"></a>).
         </p>
       </section>
 
@@ -2194,7 +2384,7 @@
             <tr>
               <td>[=Signature Validity Period=] of a [=Core Profile=] or [=Profile Annotation=]</td>
               <td>
-                Whether the [=Time of Judgement=] falls within the period. The
+                Whether the [=time of judgement=] falls within the period. The
                 period needs to be comfortably longer than the period over
                 which a bulk mailing is delivered, which is of the order of
                 days.
@@ -2270,8 +2460,8 @@
         algorithm to DKIM, and DKIM defines no post-quantum signature
         algorithm. A message that verifies carries, besides the DKIM
         signature, the S/MIME signature under a key of the [=Core Profile=]
-        (<a href="#message-signing"></a>), whose algorithms are the Core
-        Specification's.
+        (<a href="#message-signing"></a>), whose algorithms are those of
+        <a href="#message-certificate"></a>.
       </p>
       <p>
         The security and privacy
@@ -2309,6 +2499,23 @@
           (<a href="#message-compatibility"></a>). The framework's endorsement
           can thus be denied to a message in transit; it cannot be forged onto
           one.
+        </p>
+        <p>
+          TLS stands in the way of such an attacker on the path, but it
+          protects one connection at a time, such as that between a [=Mail
+          Client=] and its server or that between two mail servers, and it
+          establishes no more about the server at the other end than the Core
+          Specification states ([[OPF-CORE]], <a
+          data-cite="OPF-CORE#security-transport">Dependence on
+          TLS, and What TLS Does Not Establish</a>). The servers themselves
+          hold the message outside that protection, so TLS does not stop an
+          attacker in one of them, and each can read a message that is not
+          itself encrypted (<a href="#message-signing"></a>). Between mail
+          servers, SMTP leaves open whether TLS is used and whether the
+          receiving server is authenticated [[?RFC3207]]; MTA-STS
+          [[?RFC8461]] and DANE [[?RFC7672]] can have both required, but only
+          where the receiving side publishes what they need and the sending
+          server applies them.
         </p>
         <p>
           About a message that presents no profile, this specification says
@@ -2350,9 +2557,10 @@
           from DKIM [[RFC6376]] alone and under strict alignment alone
           (<a href="#alignment"></a>).
           And whoever can pass DKIM for a domain, and so present content under
-          it, needs in addition a key of the [=Core Profile=] with which to
-          sign that content if it is to verify under this specification
-          (<a href="#message-signing"></a>).
+          it, needs in addition a signature over that content made with a key
+          of the [=Core Profile=] if it is to verify under this specification
+          (<a href="#message-signing"></a>): it needs the key, or content
+          that the [=Originator=] has already signed.
         </p>
         <p>
           This is what makes the binding independent of the [=Core Profile
@@ -2364,7 +2572,22 @@
           the hands of a different party.
         </p>
         <p>
-          This use case does not rest on that factor alone. The [=Issuer
+          Content that the [=Originator=] has already signed leaves a limit.
+          The S/MIME signature covers the body of a message and the
+          [=Originator Profile Bundle=], while the subject, the date, the
+          recipients, the Reply-To and the display name in the From header
+          field are covered by the DKIM signature alone
+          (<a href="#message-headers"></a>). A party that holds one genuine
+          message of the [=Originator=], and that can pass DKIM for the
+          [=Originator=]'s [=Identity=] or for a name below it, can put the
+          signed content of that message under header fields of its own
+          choice, and the result can be <code>pass</code>. Such a party can be
+          a mail service provider that holds the DKIM key, someone who has
+          stolen that key, or the holder of a name delegated below the
+          [=Identity=]. It cannot change the signed content.
+        </p>
+        <p>
+          This use case does not rest on DKIM alone. The [=Issuer
           Pinning Record=] is required here, and its authenticated absence is
           a failure (<a href="#sending-domain-zone"></a>). An [=Originator=]
           therefore holds a means of its own against a profile it did not ask
@@ -2557,7 +2780,7 @@
           The general form of this attack is in the Core Specification
           [[OPF-CORE]]. An attacker on the path between a [=Verifier=] and the
           authoritative servers can replay an answer that was true when it was
-          signed, for as long as the signature over that answer is valid. The
+          signed, within the window stated there. The
           answer may be a proof that a [=Revocation Record=] did not exist. The names
           at which this procedure checks for an absence are not all affected
           alike by this attack.
@@ -2591,7 +2814,7 @@
           gone: a
           message accepted under a replayed absence is verified afresh at the
           next display, and the revocation then shows. The window remains the
-          RRSIG validity period of the zone that gave that absence, as the Core Specification
+          one the Core Specification
           [[OPF-CORE]] states, and it does not lengthen because the message is
           old.
         </p>
@@ -2733,7 +2956,18 @@
           <a href="#presented-identity"></a> forbids the
           [=Originator=] the use of selectors in that way. A [=Mail Client=]
           cannot detect such use, so the protection rests on the requirement on
-          the sender and not on anything the client does.
+          the [=Originator=] and not on anything the client does. A sender
+          that attaches a [=Core Profile=] of its own making is not held by
+          that requirement, but causes neither query: both wait until the
+          signature on the [=Core Profile=] has been verified
+          (<a href="#verification-procedure"></a>, step 3). A limit remains:
+          a party that can pass DKIM for the [=Identity=] of the
+          [=Originator=] or for a name below it, and that itself runs the zone
+          of the names queried, as a delivery service to which the names below
+          <code>_domainkey</code> are delegated may, can resend content the
+          [=Originator=] has signed (<a href="#security-presented-identity"></a>)
+          under names that differ by recipient, and learn when each copy is
+          opened.
         </p>
         <div class="issue" title="Verification at display discloses the time of reading">
           That a [=Mail Client=] verifies when it displays a message, and so
@@ -2741,12 +2975,11 @@
           [=Originator=]'s zone, that a message from that [=Originator=] was
           read at about that time, follows from
           <a href="#re-verification"></a> together with the records that
-          <a href="#sending-domain-zone"></a> requires. Judging as of the time
-          of receipt does not take it away. A check of presence or absence in
-          the DNS is a check of the state at the moment of the query whatever
-          time validity is judged as of. A [=Mail Client=] that judges as
-          of receipt (<a href="#time-of-judgement"></a>) therefore queries
-          when it displays all the same. Whether this specification should say
+          <a href="#sending-domain-zone"></a> requires. The record of an
+          earlier DMARC evaluation
+          (<a href="#verification-parties"></a>) does not take it away: it
+          spares the queries of that evaluation alone, and the other checks
+          in the DNS are made at display all the same. Whether this specification should say
           anything about the disclosure is not settled in this revision.
         </div>
       </section>
@@ -2781,8 +3014,8 @@
         The differences fall under five heads: (1) what is required of the
         [=Originator=]'s own records; (2) how the [=Presented Identity=] is taken,
         and which document declares the binding; (3) whether an outer
-        certificate layer is present; (4) where verification happens, as
-        of what time it judges, and whether its outcome is kept; and (5) what
+        certificate layer is present; (4) where verification happens, and
+        whether its outcome is kept; and (5) what
         the [=Originator Profile=] consists of.
       </p>
       <p>
@@ -2845,9 +3078,10 @@
             <td>[=Issuer Pinning Record=]</td>
             <td>
               Not required; recommended where the zone of the
-              [=Originator=]'s [=Identity=] is signed. An authenticated absence
+              [=Originator=]'s [=Identity=] is signed. A <span class="dns-state">Secure</span> proof of absence
               and an <span class="dns-state">Insecure</span> answer, an answer reached through an alias
-              being read as the latter, leave the [=Originator=] unpinned and
+              being read as the latter unless it is <span class="dns-state">Bogus</span> or
+              <span class="dns-state">Indeterminate</span>, leave the [=Originator=] unpinned and
               verification goes on. Consulted in every setting that supplies
               no Page Origin, and at the [=Verifier=]'s choice where one is
               supplied
@@ -2884,8 +3118,7 @@
             <td>The time as of which validity is judged</td>
             <td>The time of verification, for every party</td>
             <td>
-              The time of display, or the [=Mail Client=]'s own recorded time
-              of receipt
+              The time of verification, which is that of display
             </td>
           </tr>
           <tr>
@@ -2921,7 +3154,8 @@
               A message already delivered cannot be signed again, so the old
               key is kept as a retired key, and old messages verify until the
               earlier [=Core Profile=], which carries it, expires or is
-              revoked (<a href="#key-retirement"></a>)
+              revoked, provided that the S/MIME implementation still accepts
+              the signer's certificate (<a href="#key-retirement"></a>)
             </td>
           </tr>
           <tr>
@@ -2963,6 +3197,158 @@
 
     <section id="changes" class="appendix informative">
       <h2>Changes</h2>
+      <section id="changes-0.4-0.5">
+        <h3>Changes from v0.4 to v0.5</h3>
+        <ul>
+          <li>
+            Validity is judged as of the time of verification, which is that
+            of display, and no longer as of a recorded time of receipt; the
+            requirements to report which time was used and on the source of
+            the time of receipt are removed. A message no longer verifies
+            after its [=Core Profile=] has expired
+            (<a href="#time-of-judgement"></a>,
+            <a href="#verification-procedure"></a>).
+          </li>
+          <li>
+            A [=Mail Client=] can present a result it made on receipt, and
+            kept, as the result on receipt, if it bound that result to the
+            whole message by a digest. It is required to present with it a
+            later failure of DNSSEC validation at any check in the DNS, or any
+            other later failure at the check of the [=Originator Key Record=],
+            showing which of the two it is, unless the failure arose only
+            because there was no usable answer. Where the result on receipt is
+            <code>pass</code>, each later verification is required to use the
+            record of the DMARC evaluation on which that result rests, and
+            where one does not give <code>pass</code>, the [=Mail Client=] is
+            required to check the [=Originator Key Record=] all the same, with
+            three exceptions (<a href="#re-verification"></a>).
+          </li>
+          <li>
+            A [=Mail Client=] can use the record of a DMARC evaluation it made
+            when it took the message in or displayed it before, if the
+            evaluation found the message aligned and the [=Mail Client=] bound
+            that record to the whole message by a digest, in place of an
+            evaluation at display, except for a message enclosed in a forward
+            (<a href="#verification-parties"></a>,
+            <a href="#re-verification"></a>).
+          </li>
+          <li>
+            The DKIM key and the DMARC policy record are queried only after
+            the signature has been verified on a [=Core Profile=] of the
+            [=Originator=] that carries the key of a SignerInfo verified in
+            step 1. Where it verifies on none, the result is
+            <code>fail</code>, and no longer <code>none</code> for a message
+            that is not aligned, unless no [=Sending Domain=] is taken from
+            the message, in which case no [=Accreditation Chain=] is verified
+            either (<a href="#verification-procedure"></a>).
+          </li>
+          <li>
+            Beside a bundle in its place, a further part of the media type of
+            the [=Originator Profile Bundle=] within the signed content fails
+            verification; without one, such parts leave the message not
+            evaluated (<a href="#signature-and-bundle"></a>,
+            <a href="#bundle"></a>).
+          </li>
+          <li>
+            Where a message carries more than one SignerInfo, verification
+            succeeds only where one SignerInfo of the [=Originator=], with one
+            [=Core Profile=], meets every check. One such pair is enough, and
+            checks met by different pairs do not add up
+            (<a href="#signature-and-bundle"></a>,
+            <a href="#verification-procedure"></a>).
+          </li>
+          <li>
+            A SignerInfo with a key in a [=Core Profile=] of another
+            [=Identity=] fails verification only where its signature verifies,
+            and one whose signature does not verify does not count in
+            determining the [=Originator=]
+            (<a href="#signature-and-bundle"></a>,
+            <a href="#verification-procedure"></a>).
+          </li>
+          <li>
+            An [=Originator=] places at most four SignerInfos of its own in a
+            message, and a [=Verifier=] fails a message with more than four
+            whose algorithm is accepted
+            (<a href="#signature-and-bundle"></a>).
+          </li>
+          <li>
+            A [=Root Core Profile=] does not have to be carried in the
+            [=Originator Profile Bundle=], as in the Core Specification; v0.4
+            required the whole of each chain (<a href="#bundle"></a>).
+          </li>
+          <li>
+            A [=Core Profile=] whose issuer the [=Issuer Pinning Record=]
+            does not name fails verification only where no other [=Core
+            Profile=] can be used, as in the Core Specification
+            (<a href="#sending-domain-zone"></a>).
+          </li>
+          <li>
+            The check against the [=Issuer Pinning Record=] also fails in
+            every case in which the Core Specification fails it: where a
+            record that declares that there is no [=Originator Profile=]
+            stands beside one that names the issuer; where a
+            <span class="dns-state">Bogus</span> or
+            <span class="dns-state">Indeterminate</span> answer names the
+            issuer; where there is no usable answer; and where none of the
+            records is usable. The list of cases in v0.4 could be read as
+            leaving these out; a [=Verifier=] built to that list alone can let
+            the check succeed in the first two cases, in the second on a
+            forged record (<a href="#sending-domain-zone"></a>).
+          </li>
+          <li>
+            A DKIM signature counts only where its key was obtained as
+            authenticated data; one whose <code>h=</code> tag lists a header
+            field more times than required still counts. Verification also fails without a usable
+            answer, as on a SERVFAIL or a timeout, for the DMARC policy record
+            or, if no DKIM signature counts, for the key of a signature whose
+            <code>d=</code> domain is that of the From header field
+            (<a href="#alignment"></a>, <a href="#sending-domain-zone"></a>,
+            <a href="#verification-procedure"></a>).
+          </li>
+          <li>
+            A [=Verifier=] disregards the <code>x=</code> tag of a DKIM
+            signature; that the time it gives has passed no longer keeps the
+            signature from counting (<a href="#alignment"></a>).
+          </li>
+          <li>
+            The outcome of a verification that fails before the query of
+            step 4 is made, where it is passed on, shows that the [=Issuer
+            Pinning Record=] was not consulted, a case that v0.4 said does not
+            arise (<a href="#presentation"></a>).
+          </li>
+          <li>
+            A [=Profile Annotation=] that is not in force does not keep the
+            result from being <code>pass</code>, as in the Core Specification;
+            the definitions of <code>pass</code> and <code>fail</code> in v0.4
+            could be read otherwise (<a href="#presentation"></a>).
+          </li>
+          <li>
+            A message signed with a replaced key remains verifiable only
+            while the S/MIME implementation accepts the signer's certificate
+            (<a href="#key-retirement"></a>).
+          </li>
+          <li>
+            An [=Originator=] is required to present at least one [=Profile
+            Annotation=] in its [=Originator Profile Bundle=]
+            (<a href="#bundle"></a>).
+          </li>
+          <li>
+            The S/MIME signature is accepted only with an algorithm the Core
+            Specification lists, rather than any the [=Verifier=] supports; a
+            message signed only with an RSA or a P-384 key fails verification
+            (<a href="#message-certificate"></a>,
+            <a href="#signature-and-bundle"></a>).
+          </li>
+          <li>
+            Limits and explanations are added or replaced, mainly in
+            <a href="#security"></a> and <a href="#privacy"></a>, and two
+            issues are raised (<a href="#message-headers"></a>,
+            <a href="#message-certificate"></a>); none of them changes what a
+            [=Verifier=], an [=Originator=] or an issuer has to do.
+          </li>
+          <li>Editorial changes throughout.</li>
+        </ul>
+      </section>
       <section id="changes-0.3-0.4">
         <h3>Changes from v0.3 to v0.4</h3>
         <ul>
