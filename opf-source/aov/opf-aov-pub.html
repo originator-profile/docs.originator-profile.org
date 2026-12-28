@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Originator Profile Framework &mdash; Architectural Overview v0.4 (Public Draft)</title>
+    <title>Originator Profile Framework &mdash; Architectural Overview v0.5 (Public Draft)</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
@@ -12,7 +12,7 @@
         latestVersion: null,
         edDraftURI: "https://docs.originator-profile.org/aov/",
         shortName: "op-aov",
-        publishDate: "2026-12-21",
+        publishDate: "2026-12-28",
         github: "https://github.com/originator-profile/doc-opf-architectural-overview",
 
         editors: [ {
@@ -352,8 +352,9 @@
         How the framework's DNS records are represented in the DNS is
         specified by the Internet-Draft draft-shigeya-dns-opkey [[OPF-DNS]];
         the Core Specification gathers the names of the records and what is
-        published at each in one table, in its section on the
-        <code>_op</code> name space. This overview refers to the records by
+        published at each in one table, in its <a
+        data-cite="OPF-CORE#namespace">section on the
+        <code>_op</code> name space</a>. This overview refers to the records by
         their roles, such as the [=Issuer Key Record=] and the [=Issuer
         Pinning Record=], and does not restate how they are represented.
       </p>
@@ -392,7 +393,7 @@
         <li>
             Section <a href="#terminology"></a> repeats the definitions of
             the terms used throughout the document, which are defined in the
-            Core Specification and the [=Use Case Specifications=], and defines
+            <a data-cite="OPF-CORE#terminology">Core Specification</a> and the [=Use Case Specifications=], and defines
             the terms that this document alone needs.
         </li>
 
@@ -468,7 +469,7 @@
         <p>
           First, the [=Originator Profile Framework=] provides rich
           information about the [=Originator=]: the [=Originator Profile=],
-          from which the framework takes its name (①). It includes not only the basic
+          from which the framework takes its name (1). It includes not only the basic
           attributes about the organization but also various attributes
           validated by multiple third parties that are useful for the
           [=Recipient=] to assess the [=Content=].
@@ -476,13 +477,13 @@
         <p>
           Second, it provides a way to verify the integrity of the
           [=Content=] and to bind the [=Content=] to its origin, the
-          [=Originator Profile=] (②).
+          [=Originator Profile=] (2).
         </p>
         <p>
           Finally, the [=Recipient=] of the [=Content=] can verify the integrity and
           authenticity of the [=Content=] using the information provided, and also
           refer to the [=Originator Profile=] to know about the attributes of the
-          [=Originator=] (③).
+          [=Originator=] (3).
         </p>
         <p>
           The framework is designed to be extensible and adaptable to various
@@ -647,9 +648,11 @@
       <section id="terminology-copied">
       <h2>Terms Defined in the Core Specification and the Web Media Use Case Specification</h2>
       <p>
-        The following terms are defined in the Core Specification
-        [[OPF-CORE]] or, for the terms of the web media use case, in the Web
-        Media Use Case Specification [[OPF-WEB-MEDIA]]. Their definitions are
+        The following terms are defined in the <a
+        data-cite="OPF-CORE#terminology">Core Specification</a>
+        [[OPF-CORE]] or, for the terms of the web media use case, in the <a
+        data-cite="OPF-WEB-MEDIA#terminology-web">Web
+        Media Use Case Specification</a> [[OPF-WEB-MEDIA]]. Their definitions are
         copied here unchanged so that this overview reads on its own; where a
         copy and the defining document differ, the defining document
         prevails.
@@ -657,7 +660,7 @@
 
       <dl>
         <dt>
-          <dfn>Accreditation Body</dfn>
+          <dfn>Accreditation Body</dfn> (<a data-cite="OPF-CORE#dfn-accreditation-body">Core Specification</a>)
           <dd>
             An [=Accreditation Body=] is an [=Entity=] that a [=Root Issuer=]
             has authorized, directly or through an [=Entity=] it has so
@@ -666,7 +669,7 @@
         </dt>
 
         <dt>
-          <dfn>Accreditation Chain</dfn>
+          <dfn>Accreditation Chain</dfn> (<a data-cite="OPF-CORE#dfn-accreditation-chain">Core Specification</a>)
           <dd>
             An [=Accreditation Chain=] is the sequence of [=Issuer
             Accreditations=], with the [=Core Profile=] of each issuer, from an
@@ -676,7 +679,7 @@
         </dt>
 
         <dt>
-          <dfn>Content</dfn>
+          <dfn>Content</dfn> (<a data-cite="OPF-CORE#dfn-content">Core Specification</a>)
           <dd>
             [=Content=] is information that originates from an
             [=Originator=].
@@ -684,7 +687,7 @@
         </dt>
 
         <dt>
-          <dfn>Content Attestation</dfn>
+          <dfn>Content Attestation</dfn> (<a data-cite="OPF-CORE#dfn-content-attestation">Core Specification</a>)
           <dd>
             A [=Content Attestation=] is a type of [=Signed Data from
             Originator=] that confirms the [=Content=] originated from the
@@ -696,7 +699,7 @@
         </dt>
 
         <dt>
-          <dfn data-lt="Content Validity Periods">Content Validity Period</dfn>
+          <dfn data-lt="Content Validity Periods">Content Validity Period</dfn> (<a data-cite="OPF-CORE#dfn-content-validity-periods">Core Specification</a>)
           <dd>
             A [=Content Validity Period=] is a period that a [=Profile
             Annotation=] can state, for which what it states holds. It has to
@@ -705,7 +708,7 @@
         </dt>
 
         <dt>
-          <dfn>Core Profile</dfn>
+          <dfn>Core Profile</dfn> (<a data-cite="OPF-CORE#dfn-core-profile">Core Specification</a>)
           <dd>
             A [=Core Profile=] is the set of essential [=Validated
             Attributes=] about an [=Originator=], issued by a [=Core Profile
@@ -719,7 +722,7 @@
         </dt>
 
         <dt>
-          <dfn>Core Profile Issuer</dfn>
+          <dfn>Core Profile Issuer</dfn> (<a data-cite="OPF-CORE#dfn-core-profile-issuer">Core Specification</a>)
           <dd>
             A [=Core Profile Issuer=] is an [=Entity=] that issues a [=Core
             Profile=] under its [=Core Profile Policy=].
@@ -727,7 +730,7 @@
         </dt>
 
         <dt>
-          <dfn>Core Profile Policy</dfn>
+          <dfn>Core Profile Policy</dfn> (<a data-cite="OPF-CORE#dfn-core-profile-policy">Core Specification</a>)
           <dd>
             A [=Core Profile Policy=] is a set of policies that govern the
             issuance and management of [=Core Profiles=].
@@ -735,7 +738,7 @@
         </dt>
 
         <dt>
-          <dfn>Identity</dfn>
+          <dfn>Identity</dfn> (<a data-cite="OPF-CORE#dfn-identity">Core Specification</a>)
           <dd>
             The [=Identity=] of an [=Originator=] is the domain name under
             which the [=Originator=] is known in the framework. The [=Core
@@ -745,7 +748,7 @@
         </dt>
 
         <dt>
-          <dfn>Issuer Pinning Record</dfn>
+          <dfn>Issuer Pinning Record</dfn> (<a data-cite="OPF-CORE#dfn-issuer-pinning-record">Core Specification</a>)
           <dd>
             An [=Issuer Pinning Record=] is a DNS record set, published by an
             [=Originator=] in the zone of its [=Identity=], that names the
@@ -761,7 +764,7 @@
         </dt>
 
         <dt>
-          <dfn>Issuer Accreditation</dfn>
+          <dfn>Issuer Accreditation</dfn> (<a data-cite="OPF-CORE#dfn-issuer-accreditation">Core Specification</a>)
           <dd>
             An [=Issuer Accreditation=] is a [=Profile Annotation=] on an
             issuer's own [=Core Profile=] that states the issuer's
@@ -772,19 +775,19 @@
         </dt>
 
         <dt>
-          <dfn>Issuer Key Record</dfn>
+          <dfn>Issuer Key Record</dfn> (<a data-cite="OPF-CORE#dfn-issuer-key-record">Core Specification</a>)
           <dd>
             An [=Issuer Key Record=] is a DNS record set that lists [=Key
             Identifiers=], not the keys themselves. An issuer publishes it
-            under its own name, and it names the keys whose signatures on the
-            issuer's documents are to be accepted: the key the issuer signs
-            with, a key it is about to sign with, and a key whose signatures
-            may still be verified.
+            under its own name, and it names the keys with which the issuer's
+            signatures on [=Profile Documents=] are to be accepted: the key
+            the issuer signs with, a key it is about to sign with, and a key
+            whose signatures may still be verified.
           </dd>
         </dt>
 
         <dt>
-          <dfn>Key Identifier</dfn>
+          <dfn>Key Identifier</dfn> (<a data-cite="OPF-CORE#dfn-key-identifier">Core Specification</a>)
           <dd>
             A [=Key Identifier=] identifies one of the [=Originator
             Verification Keys=], or the [=Verification Key=] of an issuer
@@ -799,7 +802,7 @@
         </dt>
 
         <dt>
-          <dfn>Originator</dfn>
+          <dfn>Originator</dfn> (<a data-cite="OPF-CORE#dfn-originator">Core Specification</a>)
           <dd>
             An [=Originator=] is an [=Entity=] that sends some [=Content=] to
             [=Recipients=]. In the [=Originator Profile Framework=], an
@@ -812,7 +815,7 @@
         </dt>
 
         <dt>
-          <dfn>Originator Key Record</dfn>
+          <dfn>Originator Key Record</dfn> (<a data-cite="OPF-CORE#dfn-originator-key-record">Core Specification</a>)
           <dd>
             An [=Originator Key Record=] is a DNS record set that lists [=Key
             Identifiers=], not the keys themselves. A [=Core Profile Issuer=]
@@ -825,7 +828,7 @@
         </dt>
 
         <dt>
-          <dfn>Originator Profile</dfn>
+          <dfn>Originator Profile</dfn> (<a data-cite="OPF-CORE#dfn-originator-profile">Core Specification</a>)
           <dd>
             An [=Originator Profile=] is the set of [=Validated Attributes=]
             about an [=Originator=] that the framework makes verifiable.
@@ -840,7 +843,7 @@
         </dt>
 
         <dt>
-          <dfn>Originator Verification Key</dfn>
+          <dfn>Originator Verification Key</dfn> (<a data-cite="OPF-CORE#dfn-originator-verification-key">Core Specification</a>)
           <dd>
             An [=Originator Verification Key=] is a [=Verification Key=] that
             the [=Originator=]'s [=Core Profile=] carries and with which
@@ -849,7 +852,7 @@
         </dt>
 
         <dt>
-          <dfn>Permitted Host Record</dfn>
+          <dfn>Permitted Host Record</dfn> (<a data-cite="OPF-CORE#dfn-permitted-host-record">Core Specification</a>)
           <dd>
             A [=Permitted Host Record=] is a DNS record set, published by an
             [=Originator=] in the zone of its [=Identity=], that permits a host
@@ -859,7 +862,7 @@
         </dt>
 
         <dt>
-          <dfn>Presented Identity</dfn>
+          <dfn>Presented Identity</dfn> (<a data-cite="OPF-CORE#dfn-presented-identity">Core Specification</a>)
           <dd>
             The [=Presented Identity=] is the identity under which the
             [=Content=] reaches the [=Recipient=], as obtained by the
@@ -872,7 +875,7 @@
         </dt>
 
         <dt>
-          <dfn data-lt="Profile Documents">Profile Document</dfn>
+          <dfn data-lt="Profile Documents">Profile Document</dfn> (<a data-cite="OPF-CORE#dfn-profile-documents">Core Specification</a>)
           <dd>
             A [=Profile Document=] is [=Signed Data from Originator=] that makes
             up an [=Originator Profile=]: a [=Core Profile=], a [=Profile
@@ -886,7 +889,7 @@
         </dt>
 
         <dt>
-          <dfn>Profile Annotation</dfn>
+          <dfn>Profile Annotation</dfn> (<a data-cite="OPF-CORE#dfn-profile-annotation">Core Specification</a>)
           <dd>
             A [=Profile Annotation=] is [=Signed Data=], issued by a [=Profile
             Annotation Issuer=] under a [=Profile Annotation Policy=], that
@@ -899,7 +902,7 @@
         </dt>
 
         <dt>
-          <dfn>Profile Annotation Issuer</dfn>
+          <dfn>Profile Annotation Issuer</dfn> (<a data-cite="OPF-CORE#dfn-profile-annotation-issuer">Core Specification</a>)
           <dd>
             A [=Profile Annotation Issuer=] is an [=Entity=] that issues
             [=Profile Annotations=] of one or more kinds. Its standing as one,
@@ -909,7 +912,7 @@
         </dt>
 
         <dt>
-          <dfn>Profile Annotation Policy</dfn>
+          <dfn>Profile Annotation Policy</dfn> (<a data-cite="OPF-CORE#dfn-profile-annotation-policy">Core Specification</a>)
           <dd>
             A [=Profile Annotation Policy=] is a set of policies that govern the
             issuance and management of [=Profile Annotations=].
@@ -917,14 +920,14 @@
         </dt>
 
         <dt>
-          <dfn>Recipient</dfn>
+          <dfn>Recipient</dfn> (<a data-cite="OPF-CORE#dfn-recipient">Core Specification</a>)
           <dd>
             A [=Recipient=] is an [=Entity=] that receives the [=Content=].
           </dd>
         </dt>
 
         <dt>
-          <dfn>Revocation Record</dfn>
+          <dfn>Revocation Record</dfn> (<a data-cite="OPF-CORE#dfn-revocation-record">Core Specification</a>)
           <dd>
             A [=Revocation Record=] is a DNS record set, published under its
             own name by the issuer of a [=Profile Annotation=], whose presence
@@ -933,7 +936,7 @@
         </dt>
 
         <dt>
-          <dfn>Root Core Profile</dfn>
+          <dfn>Root Core Profile</dfn> (<a data-cite="OPF-CORE#dfn-root-core-profile">Core Specification</a>)
           <dd>
             A [=Root Core Profile=] is a self-signed [=Core Profile=] of a
             [=Root Issuer=]. Every [=Accreditation Chain=] ends at a [=Root
@@ -944,7 +947,7 @@
         </dt>
 
         <dt>
-          <dfn>Root Issuer</dfn>
+          <dfn>Root Issuer</dfn> (<a data-cite="OPF-CORE#dfn-root-issuer">Core Specification</a>)
           <dd>
             A [=Root Issuer=] is the issuer of a [=Root Core Profile=]: a body
             that governs the framework, which signs each of its [=Root Core
@@ -953,7 +956,7 @@
         </dt>
 
         <dt>
-          <dfn data-lt="Signature Validity Periods">Signature Validity Period</dfn>
+          <dfn data-lt="Signature Validity Periods">Signature Validity Period</dfn> (<a data-cite="OPF-CORE#dfn-signature-validity-periods">Core Specification</a>)
           <dd>
             A [=Signature Validity Period=] is the period for which the
             signature of a signed document is to be relied on. It is the period
@@ -965,7 +968,7 @@
         </dt>
 
         <dt>
-          <dfn>Signed Data from Originator</dfn>
+          <dfn>Signed Data from Originator</dfn> (<a data-cite="OPF-CORE#dfn-signed-data-from-originator">Core Specification</a>)
           <dd>
             [=Signed Data from Originator=] is the general form of the signed
             documents of the framework: a document signed in the name of the
@@ -979,30 +982,35 @@
             Specification=] can define others;
             <a href="#architecture"></a> gives the model they derive from.
             Whether a [=Verifier=] accepts the signature of one is a separate
-            question. One whose signature a [=Verifier=] does not accept is
-            still named by its kind, as a forged one, whether the signature
-            does not verify under any key of the party it is attributed to,
-            as when the document was altered or damaged on the way, or
-            verifies only under a key that is no longer accepted, as when the
-            key has been removed from the [=Issuer Key Record=] or the
-            [=Originator Key Record=] that listed it.
+            question: one whose signature a [=Verifier=] does not accept is
+            still named by its kind.
           </dd>
         </dt>
 
         <dt>
-          <dfn>Signing Key</dfn>
+          <dfn>Signing Key</dfn> (<a data-cite="OPF-CORE#dfn-signing-key">Core Specification</a>)
           <dd>
             A [=Signing Key=], also called a private key, is half of an
             asymmetric cryptography key pair used to create the signature of a
             piece of [=Signed Data=]. The other half of the key pair is the
             [=Verification Key=]. A [=Signing Key=] is privately controlled
             by a specific [=Entity=], the signer, and is used to generate the
-            signature that is part of [=Signed Data=].
+            signature that is part of [=Signed Data=]. A [=Signing Key=]
+            differs from the key signing key (KSK) and the zone signing key
+            (ZSK) of DNSSEC, which sign the records of a zone.
           </dd>
         </dt>
 
         <dt>
-          <dfn>Use Case Specification</dfn>
+          <dfn>time of judgement</dfn> (<a data-cite="OPF-CORE#dfn-time-of-judgement">Core Specification</a>)
+          <dd>
+            The [=time of judgement=] is the time as of which validity is
+            judged.
+          </dd>
+        </dt>
+
+        <dt>
+          <dfn>Use Case Specification</dfn> (<a data-cite="OPF-CORE#dfn-use-case-specifications">Core Specification</a>)
           <dd>
             A [=Use Case Specification=] is a specification of the
             [=Originator Profile Framework=] for one use case, such as Web
@@ -1015,7 +1023,7 @@
         </dt>
 
         <dt>
-          <dfn>Validated Attribute</dfn>
+          <dfn>Validated Attribute</dfn> (<a data-cite="OPF-CORE#dfn-validated-attribute">Core Specification</a>)
           <dd>
             A [=Validated Attribute=] is a piece of information about an
             [=Originator=] whose truth an issuer has assessed before issuing
@@ -1027,7 +1035,7 @@
         </dt>
 
         <dt>
-          <dfn>Verification Key</dfn>
+          <dfn>Verification Key</dfn> (<a data-cite="OPF-CORE#dfn-verification-key">Core Specification</a>)
           <dd>
             A [=Verification Key=], also often called a public key, is used to
             verify the signature of a piece of [=Signed Data=]. It is
@@ -1038,7 +1046,7 @@
         </dt>
 
         <dt>
-          <dfn>Verifier</dfn>
+          <dfn>Verifier</dfn> (<a data-cite="OPF-CORE#dfn-verifier">Core Specification</a>)
           <dd>
             A [=Verifier=] is the software component that verifies the
             [=Originator Profile=] and the [=Content Attestation=] on behalf
@@ -1049,7 +1057,7 @@
         </dt>
 
         <dt>
-          <dfn>Web Media Profile</dfn>
+          <dfn>Web Media Profile</dfn> (<a data-cite="OPF-WEB-MEDIA#dfn-web-media-profiles">Web Media Use Case Specification</a>)
           <dd>
             A [=Web Media Profile=] is a set of [=Validated Attributes=]
             about an [=Originator=] that publishes [=Content=] on a website. It
@@ -1062,7 +1070,7 @@
         </dt>
 
         <dt>
-          <dfn>Web Media Profile Issuer</dfn>
+          <dfn>Web Media Profile Issuer</dfn> (<a data-cite="OPF-WEB-MEDIA#dfn-web-media-profile-issuers">Web Media Use Case Specification</a>)
           <dd>
             A [=Web Media Profile Issuer=] is the role of a [=Core Profile
             Issuer=] when it issues a [=Web Media Profile=] for an
@@ -1077,7 +1085,7 @@
         </dt>
 
         <dt>
-          <dfn>Web Media Specific Model</dfn>
+          <dfn>Web Media Specific Model</dfn> (<a data-cite="OPF-WEB-MEDIA#dfn-web-media-specific-models">Web Media Use Case Specification</a>)
           <dd>
             A [=Web Media Specific Model=] is a model that extends the [=Base
             Model=] for Web Media use cases, incorporating domain-specific
@@ -1086,7 +1094,7 @@
         </dt>
 
         <dt>
-          <dfn>Web Media Specific Policy</dfn>
+          <dfn>Web Media Specific Policy</dfn> (<a data-cite="OPF-WEB-MEDIA#dfn-web-media-specific-policies">Web Media Use Case Specification</a>)
           <dd>
             A [=Web Media Specific Policy=] is a set of policies that govern
             the issuance and management of the [=Web Media Profile=], which a
@@ -1096,7 +1104,7 @@
         </dt>
 
         <dt>
-          <dfn>Website Profile</dfn>
+          <dfn>Website Profile</dfn> (<a data-cite="OPF-WEB-MEDIA#dfn-website-profiles">Web Media Use Case Specification</a>)
           <dd>
             A [=Website Profile=] is [=Signed Data from Originator=], issued
             by the [=Originator=] itself, that states the websites on which
@@ -1240,7 +1248,8 @@
               being discussed here. What we avoid is the word in our prose,
               not the securing mechanisms that carry these words in their
               names: a document of the framework is secured by such a
-              mechanism in the form the Core Specification states, at present
+              mechanism in the form the <a
+              data-cite="OPF-CORE#common-properties">Core Specification</a> states, at present
               that of a Verifiable Credential (<a
               href="#base-model-data-models"></a>).
             </p>
@@ -1393,7 +1402,8 @@
           <p>
             That an [=Originator Profile=] carries at least one [=Profile
             Annotation=] is what a [=Use Case Specification=] asks of
-            whoever assembles the [=Profile Documents=], as the Core Specification
+            whoever assembles the [=Profile Documents=], as the <a
+            data-cite="OPF-CORE#use-case-interface">Core Specification</a>
             [[OPF-CORE]] states; a [=Verifier=] does not count the
             annotations, and an outcome with none in force says so rather
             than failing.
@@ -1434,8 +1444,10 @@
             based on [=Signed Data with Policy=], originated from an
             [=Originator=], assuming that it is signed with a specific intent
             corresponding to the policy stated by the [=Originator=]. It is
-            bound to the [=Originator Profile=] of its [=Originator=] by the
-            [=Identity=] of that [=Originator=].
+            bound to the [=Originator Profile=] of the [=Originator=] it is
+            about, by the [=Identity=] of that [=Originator=]. What it models is either a
+            [=Profile Document=] or, like a [=Content Attestation=], a
+            document outside the [=Originator Profile=].
           </p>
           <figure id="fig-signed-data-from-originator">
             <img src="Drawings/Architecture-Signed-Data-from-Originator.drawio.svg"
@@ -1512,15 +1524,16 @@
         <p>
           Every document of the framework is [=Signed Data=] secured by a
           securing mechanism, such as that of Verifiable Credentials
-          [[vc-data-model-2.0]]; the Core Specification states which
+          [[vc-data-model-2.0]]; the <a
+          data-cite="OPF-CORE#common-properties">Core Specification</a> states which
           mechanism the framework uses and in what form.
         </p>
         <section id="signed-data-from-originator-0">
           <h3>Signed Data from Originator</h3>
           <p>
             [=Signed Data from Originator=] is an abstract data model that
-            represents the [=Signed Data=] used in the [=Originator Profile=].
-            It includes all the necessary information to [=Verify=] the
+            represents the [=Signed Data=] used in the [=Originator Profile
+            Framework=]. It includes all the necessary information to [=Verify=] the
             authenticity and integrity of the [=Signed Data=].
           </p>
           <p>[=Signed Data from Originator=] includes the following properties:</p>
@@ -1531,8 +1544,8 @@
             <li>Subject &mdash; the [=Identity=] of the [=Originator=] it is
             about, by which this [=Signed Data=] is bound to its [=Originator
             Profile=].</li>
-            <li>Signature Validity Period &mdash; its [=Signature Validity
-            Period=].</li>
+            <li>[=Signature Validity Period=] &mdash; the period for which its
+            signature is to be relied on.</li>
             <li>Key Identifier &mdash; the [=Key Identifier=] of the key that
             signed it.</li>
           </ul>
@@ -1569,7 +1582,7 @@
             [=Core Profile=] that have not been withdrawn. The [=Verifier=]
             checks that the name lies below the issuer's node for these
             records (<code>_originator-key._op.&lt;issuer&gt;</code>), as the
-            Core Specification specifies, and
+            <a data-cite="OPF-CORE#record-names">Core Specification</a> specifies, and
             looks it up as it is, without deriving it.
             <p>
               The name is carried rather than derived so that the
@@ -1606,13 +1619,13 @@
             expires or is revoked. A [=Core Profile=] may carry more than one key, for any
             reason, such as signing with two algorithms side by side; but one
             issued to replace a key does not carry the key it replaces, as the
-            Core Specification recommends, since that key would otherwise stay
+            <a data-cite="OPF-CORE#core-profile-model">Core Specification</a> recommends, since that key would otherwise stay
             usable until the new [=Core Profile=] expired or was revoked. A new key's record is published before the key is used. A
             key that has been replaced is retired: it is no longer used for new
             signatures, and its record stays in the DNS until the last [=Core
             Profile=] that carries it has expired or been revoked, and for a short period after
             that, which absorbs caching and clock differences; only then may the
-            record be removed. This keeps a key rollover from leaving content
+            record be removed, unless the [=Originator=] asks for it sooner. This keeps a key rollover from leaving content
             unverifiable.
             A key is
             withdrawn when its record is removed from every [=Originator Key
@@ -1680,16 +1693,21 @@
             compares only the [=Signature Validity Period=] with the time at
             which validity is judged, and does not use an annotation whose
             [=Content Validity Period=] does not contain that [=Signature
-            Validity Period=], as the Core Specification specifies.</li>
+            Validity Period=], as the <a
+            data-cite="OPF-CORE#profile-annotation-model">Core Specification</a> specifies.</li>
             <li>
             <i>Revocation Record Name</i> &mdash; the name of this
             annotation's [=Revocation Record=]: a DNS name, assigned by the
             issuer of the annotation under its own name, at which a
             record is published if this annotation is revoked before the end
-            of its [=Signature Validity Period=], until that period has ended. The [=Verifier=]
+            of its [=Signature Validity Period=]. The record stays published
+            until that period has ended and the tolerance that the <a
+            data-cite="OPF-CORE#verifier-prerequisites">Core
+            Specification</a> allows for a [=Verifier=]'s clock has passed.
+            The [=Verifier=]
             checks that the name lies below the issuer's node for these
             records (<code>_revocation._op.&lt;issuer&gt;</code>), as the
-            Core Specification specifies, and
+            <a data-cite="OPF-CORE#record-names">Core Specification</a> specifies, and
             looks it up under DNSSEC; a <span class="dns-state">Secure</span> denial of existence means the
             annotation has not been revoked.</li>
           </ul>
@@ -1728,7 +1746,8 @@
             content hash. Currently, all of the [=Content Integrity
             Descriptor=] types are designed for Web Media; thus, the Web
             Media Use Case Specification [[OPF-WEB-MEDIA]] is where they are
-            to be described. That specification does not yet define them, and
+            to be described. That specification <a
+            data-cite="OPF-WEB-MEDIA#page-outside">does not yet define them</a>, and
             until it does they remain as the [[Originator Profile
             Blueprints]] describe them.
           </p>
@@ -1837,7 +1856,7 @@
             Attestation=], and that no [=Profile Annotation=] in use has
             been revoked. These lookups are independent of one another and
             may be issued in parallel. For these lookups at the issuers'
-            names, a resolution failure is treated as a verification failure,
+            names, a resolution failure is treated as a failure of that check,
             not as an absence, and so is an answer that DNSSEC does not
             secure. The [=Originator=]'s own zone is treated differently in
             one respect only. Where the use case has the [=Verifier=] consult
@@ -1870,13 +1889,14 @@
             <li>
             With the key that signed the [=Content Attestation=] confirmed as
             current in step 5, the [=Verifier=] derives its outcome from the
-            [=Core Profile=] and the valid [=Profile Annotations=]. The time
-            as of which validity is judged is the time of verification unless
-            the [=Use Case Specification=], within what the Core
-            Specification allows, sets another, such as the time of
+            [=Core Profile=] and the valid [=Profile Annotations=]. The [=time
+            of judgement=] is the time of verification unless
+            the [=Use Case Specification=], within what the <a
+            data-cite="OPF-CORE#outcome">Core
+            Specification</a> allows, sets another, such as the time of
             receipt.
             <p>
-              The time as of which validity is judged is always one the
+              The [=time of judgement=] is always one the
               delivery channel gives the [=Verifier=], never one the signer
               wrote, since the signer chooses what it writes. Whatever that
               time, the checks in the DNS are of the state at the moment of
@@ -1890,33 +1910,33 @@
             </p></li>
           </ol>
           <p>
-            There is a cut in this procedure that the Core Specification
-            keeps sharp. Up to the verification of the signatures (steps 3
-            and 4, the signature on the [=Content Attestation=] included) the
-            [=Verifier=] works on what it already holds and sends
-            nothing: the chain of [=issuer accreditations=], the keys it needs,
-            and the [=Presented Identity=] are all in hand, and no signature
-            needs the DNS to be verified. The first query leaves the
-            [=Verifier=] only after that, and only for a name taken from a
-            [=Profile Document=] whose signature has been verified. The Core
-            Specification forbids a query for a name taken from a [=Profile
-            Document=] before the signature of that [=Profile Document=] has
-            been verified, and recommends verifying the signature on the
-            [=Content Attestation=] before any query, for two reasons:
-            a forged [=Profile Document=] would otherwise make the [=Verifier=] query
-            names of the forger's choosing, and the query itself tells the
-            owner of that name that a verification took place. Past the cut,
+            There is a cut in this procedure that the <a
+            data-cite="OPF-CORE#ordering-and-parallelism">Core Specification</a>
+            keeps sharp, between the verification of the signatures (steps 3
+            and 4) and the first query. Before it, the [=Verifier=] works on
+            what it already holds: the chain of [=issuer accreditations=], the
+            keys it needs, and the [=Presented Identity=] are all in hand, and
+            no signature needs the DNS to be verified. The <a
+            data-cite="OPF-CORE#ordering-and-parallelism">Core Specification</a>
+            forbids a query for a name taken from a [=Profile Document=] whose
+            signature has not been verified, and recommends verifying the
+            signature on the [=Content Attestation=] before any query as well.
+            There are two reasons: a forged [=Profile Document=] would
+            otherwise make the [=Verifier=] query names of the forger's
+            choosing, and the query itself tells the owner of that name that a
+            verification took place. Past the cut,
             the queries that follow from verified [=Profile Documents=] are independent
             of one another and may be issued at once; the order of the steps
             is one of dependence, not of time.
           </p>
           <p>
-            In the worked example of the Core Specification a verification
-            issues seven queries beyond the accreditation chains, which a
-            [=Verifier=] may cache per issuer; the bounds of the Core Specification cap a
-            verification at 151 queries with nothing cached, one more where
-            the [=Permitted Host Record=] is consulted, and at 43 once the
-            chains are cached.
+            A [=Verifier=] may cache the accreditation chains per
+            issuer. The <a
+            data-cite="OPF-CORE#ordering-and-parallelism">Core Specification</a> also limits what a
+            [=Verifier=] processes in one verification, such as the number of
+            [=Profile Annotations=], the number of their issuers and the
+            number of steps in each chain, and so how many DNS records it
+            looks up.
           </p>
           <p>
             What the [=Verifier=] takes from the DNS is never a bare answer:
@@ -1938,12 +1958,13 @@
         <section id="base-model-privacy">
           <h3>Privacy</h3>
           <p>
-            The verification procedure of the Core Specification
+            The <a data-cite="OPF-CORE#verification">verification procedure</a> of the Core Specification
             [[OPF-CORE]] reaches other parties in one way: the DNS queries.
-            What a use case adds by its way of delivering the documents, such
+            What a use case adds by its way of delivering the signed documents, such
             as the retrieval of the well-known resource on the web, is stated
             in that [=Use Case Specification=]. The Core Specification
-            states, in its privacy considerations, what the queries reveal
+            states, in its <a
+            data-cite="OPF-CORE#privacy-considerations">privacy considerations</a>, what the queries reveal
             and to whom. In short:
           </p>
           <ul>
@@ -1977,10 +1998,12 @@
             [=Originator=] over HTTPS, which would show each [=Recipient=]
             to the [=Originator=] whose content it reads. On the web the
             [=Verifier=] does request the well-known resource of the page's
-            origin, which the Web Media [=Use Case Specification=] requires
-            of every page; that request shows the origin, which already
+            origin, which the Web Media [=Use Case Specification=] <a
+            data-cite="OPF-WEB-MEDIA#page-delivery-requests">requires
+            of every page</a>; that request shows the origin, which already
             serves the page, that the [=Recipient=] runs a [=Verifier=], as
-            that specification's privacy considerations state.</li>
+            that specification's <a
+            data-cite="OPF-WEB-MEDIA#privacy-document-retrieval">privacy considerations</a> state.</li>
           </ul>
         </section>
       </section>
@@ -2275,7 +2298,8 @@
           </dd>
           <dt>Result</dt>
           <dd>
-            The outcome follows the rules of the Core Specification; in a
+            The outcome follows the rules of the <a
+            data-cite="OPF-CORE#outcome">Core Specification</a>; in a
             setting without a page origin, the [=Verifier=] reports that it
             did not check the binding. The result is presented to the
             [=Recipient=] in the browsing software.
@@ -2289,9 +2313,10 @@
             ends with it. A [=Verifier=] checks that the [=Web Media Profile=]
             it is given was issued and signed by that [=Core Profile
             Issuer=] and is within its [=Signature Validity Period=] at the
-            time of judgement. What
-            else it does with one is not yet defined in the Web Media Use
-            Case Specification. The requirements on its
+            [=time of judgement=]. What
+            else it does with one is not yet defined in the <a
+            data-cite="OPF-WEB-MEDIA#page-outside">Web Media Use
+            Case Specification</a>. The requirements on its
             issuance are stated in the Operational Governance Requirements (to
             be published). The [=Website
             Profile=] is issued by the [=Originator=] itself.
@@ -2322,7 +2347,7 @@
           The [=Originator=] is the organization that sends the message. The
           [=Verifier=] is the mail client; verification on receipt by a
           receiving mail server (MTA or MDA) is not defined in this version
-          of the Email Use Case Specification and is left for future work;
+          of the <a data-cite="OPF-EMAIL#verification-parties">Email Use Case Specification</a> and is left for future work;
           the receiving mail server that the definition of [=Verifier=]
           gives as an example is that placement.
           A mail client evaluates DMARC [[RFC9989]] itself, under strict
@@ -2347,7 +2372,7 @@
             structure, which the S/MIME signature covers together with the
             body. The message carries no [=Content Attestation=]: the S/MIME
             signature over the body and the profile part stands for it, as
-            the Email Use Case Specification states, and the signing key
+            the <a data-cite="OPF-EMAIL#verification-procedure">Email Use Case Specification</a> states, and the signing key
             corresponds to one of the [=Originator Verification Keys=] in the
             [=Core Profile=].
             </p>
@@ -2373,8 +2398,8 @@
           </dd>
           <dt>Where and when</dt>
           <dd>
-            The mail client judges as of display, or as of the receipt it
-            recorded. It verifies the S/MIME signature, then the [=Originator
+            The mail client judges as of display, which is the time of
+            verification. It verifies the S/MIME signature, then the [=Originator
             Profile=] locally, then evaluates DMARC, which queries the DKIM
             key and the DMARC policy record, and consults the
             records of the framework in the DNS, where the [=Originator=]'s
@@ -2450,13 +2475,15 @@
         distributed to [=Verifiers=] and replaced; how a [=Core Profile
         Issuer=] operates the [=Originator Key Records=] of its [=Originators=],
         including a bounded delay within which a compromised key is
-        withdrawn; how the issuer of a [=Profile Annotation=] operates its
-        [=Revocation Records=]; and,
-        as a condition of a possible later simplification of the
-        verification procedure, that the revocation of an issuer's
-        [=Issuer Accreditation=] and the removal of that issuer's own
-        [=Originator Key Records=], published by the issuer of its [=Core
-        Profile=], take effect together. These requirements are
+        withdrawn; and how the issuer of a [=Profile Annotation=] operates its
+        [=Revocation Records=].
+
+        One more is a rule on which the verification procedure relies: the
+        revocation of an issuer's [=Issuer Accreditation=] and the end of
+        that issuer's own registration, that is, the removal of its own
+        [=Originator Key Records=] by the issuer of its [=Core Profile=],
+        take effect together. The procedure does not consult those records
+        when it checks an [=Accreditation Chain=]. These requirements are
         stated in the Operational Governance Requirements, and the values,
         such as that delay, and the procedures by which they are met are
         carried in the Operations document (<a
@@ -2582,7 +2609,13 @@
           to satisfy the [=Core Profile Policy=] and [=Web Media Specific
           Policy=]. OP-CIP validates the information and issues the profiles
           to the [=Originator=]. OP-CIP also issues the [=Organization
-          Profile=] by validating the organization's existence in Japan.
+          Profile=] by validating the organization's existence in Japan. It
+          issues the [=Organization Profile=] under a separate [=Identity=],
+          which the [=Root Issuer=] accredits as a [=Profile Annotation
+          Issuer=]: as the <a
+          data-cite="OPF-CORE#root-core-profile-and-accreditation-chain">Core Specification</a> specifies, under its own name
+          a [=Root Issuer=] issues no [=Profile Annotation=] other than
+          [=Issuer Accreditations=].
         </p>
         <p>
           The [=Verifier=] verifies the [=Originator Profile=] of the
@@ -2843,7 +2876,7 @@
           [[Originator Profile Blueprints]] describe how such annotations are
           distributed; whether documents that differ only in language are
           one document, of which a [=Verifier=] uses one, or several, is an
-          open question of the Web Media Use Case Specification
+          <a data-cite="OPF-WEB-MEDIA#page-delivery-issuances">open question</a> of the Web Media Use Case Specification
           [[OPF-WEB-MEDIA]].
         </p>
         <p>
@@ -2990,7 +3023,8 @@
           origin or the domain of the From header field, is that name or lies
           below it, which the earlier holder no longer controls. What
           remains is content shown without a [=Presented Identity=], such as
-          content read from an archive, which the security considerations of
+          content read from an archive, which the <a
+          data-cite="OPF-CORE#security-pinning">security considerations</a> of
           the Core Specification treat under pinning. Where the use case consults it,
           the new holder can publish in the zone of the name an [=Issuer
           Pinning Record=] that names other [=Core Profile Issuers=] or
@@ -2999,6 +3033,31 @@
           whose [=Originator=] no longer holds the name. How an issuer
           confirms that an [=Originator=] still holds its name is a matter
           of the issuer's [=Core Profile Policy=].
+        </p>
+        <p>
+          A new holder can obtain a [=Core Profile=] of its own for the name.
+          It can then present with it the [=Profile Annotations=] issued about
+          the earlier holder, since an annotation is bound to the [=Identity=]
+          and not to who holds the name. They verify until their issuers
+          revoke them or their [=Signature Validity Periods=] end.
+        </p>
+        <p>
+          The name of an issuer is different, since the records that say
+          what is still in force are published below it. A new holder does
+          not obtain the issuer's keys with the name, and so cannot sign in
+          the issuer's place, but it controls those records. As long as it
+          publishes none, what the issuer signed no longer verifies. It can,
+          however, publish the earlier records again as they were before a
+          revocation. A [=Core Profile=] or a [=Profile Annotation=] that
+          the issuer had revoked, or a key that it had withdrawn, is then
+          accepted again until the [=Signature Validity Periods=] concerned
+          end, and what is newly signed with a key that was withdrawn after
+          a compromise verifies again. What can stop this lies outside
+          the name: the party that accredited the issuer can revoke its
+          [=Issuer Accreditation=] with a record in its own zone, and every
+          [=Accreditation Chain=] through the issuer then fails. No party
+          accredits a [=Root Issuer=]; there the remedy is to remove its
+          [=Root Core Profile=] from those that [=Verifiers=] accept.
         </p>
       </section>
 
@@ -3412,6 +3471,21 @@
 
     <section id="changes" class="appendix">
       <h2>Changes</h2>
+
+      <section id="changes-0.4-0.5">
+        <h3>Changes from v0.4 to v0.5</h3>
+        <ul>
+          <li>The definition of [=Issuer Key Record=] is limited to the
+            issuer's signatures on [=Profile Documents=], as in the Core
+            Specification (<a href="#terminology-copied"></a>).</li>
+          <li>Explanations are added or replaced, mainly in
+            <a href="#process-delivering-a-content"></a>,
+            <a href="#governance"></a> and
+            <a href="#identity-is-a-domain-name"></a>; none of them changes
+            what a [=Verifier=] or an issuer has to do.</li>
+          <li>Editorial changes throughout.</li>
+        </ul>
+      </section>
 
       <section id="changes-0.3-0.4">
         <h3>Changes from v0.3 to v0.4</h3>
