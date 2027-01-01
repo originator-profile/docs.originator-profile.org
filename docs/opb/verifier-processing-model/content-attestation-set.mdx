@@ -53,6 +53,8 @@ CAS および OPS は、script 要素の内容への埋め込み、または `sr
 
 `src` 属性による外部参照、`ExternalResourceTargetIntegrity` の対象のリソース、および `image` データ型の `id` の URL は、[Fetch Standard](https://fetch.spec.whatwg.org/) にしたがって取得します。HTTP キャッシュに保存された応答を用いてもかまいません (MAY)。
 
+`ExternalResourceTargetIntegrity` の対象のリソースについて、取得してよい範囲と、ユーザーエージェントが取得した応答の利用は、[External Resource Integrity のリソースの取得](../content-integrity-descriptor/external-resource.md#resource-fetching)にしたがいます。
+
 ### 入力範囲 {/* #input-scope */}
 
 ある Document 中の CA の検証に用いてよい OP は、次に限られます (MUST)。
@@ -278,6 +280,8 @@ back/forward cache からの復元では、同一の Document が再び fully ac
 - 検証および提示: CA および OPS に含まれる VC の [`image` データ型](../context.md#the-image-datatype)のプロパティの検証および提示における、その `id` の URL の取得
 
 これらは、利用者がその Document を利用していることを、アクセス先のオリジンに開示しえます。HTTP キャッシュに保存された応答が用いられる場合、そのネットワークアクセスは生じません。
+
+`ExternalResourceTargetIntegrity` の対象のリソースのアクセス先は、Document 内の[対象要素](../content-integrity-descriptor/external-resource.md#target-elements)が参照するものに限られます。
 
 ## セキュリティに関する考慮事項 {/* #security-considerations */}
 
