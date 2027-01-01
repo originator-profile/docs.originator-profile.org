@@ -56,7 +56,8 @@ VC の署名の有効期間 (`iat`, `exp`) の運用上の扱いについては 
    - 特定の Web ページから取得するときは、[HTML 文書への Content Attestation Set と Originator Profile Set の紐付け](./link-to-html.md)から取得します (RECOMMENDED)
 2. 検証する VC の発行組織の検証鍵を [OP ID](./op-id.md) で取得
 3. [Securing Mechanisms](https://www.w3.org/TR/vc-data-model-2.0/#securing-mechanisms) に定められたアルゴリズムで検証
-4. [The `image` Datatype](./context.md#the-image-datatype) が使われているプロパティを[検証](./context.md#image-datatype-の検証)
+
+[The `image` Datatype](./context.md#the-image-datatype) が使われているプロパティの画像は、この手順では検証しません。画像を利用者に表示するときに[検証](./context.md#image-datatype-の検証)します。
 
 :::info
 

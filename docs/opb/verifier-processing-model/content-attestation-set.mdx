@@ -51,7 +51,7 @@ CAS および OPS は、script 要素の内容への埋め込み、または `sr
 
 [Content Integrity Descriptor](../content-integrity-descriptor/index.mdx) の検証入力は、その type ごとに定められた方法で取得されます。
 
-`src` 属性による外部参照、`ExternalResourceTargetIntegrity` の対象のリソース、および `image` データ型の `id` の URL は、[Fetch Standard](https://fetch.spec.whatwg.org/) にしたがって取得します。HTTP キャッシュに保存された応答を用いてもかまいません (MAY)。
+`src` 属性による外部参照、および `ExternalResourceTargetIntegrity` の対象のリソースは、[Fetch Standard](https://fetch.spec.whatwg.org/) にしたがって取得します。HTTP キャッシュに保存された応答を用いてもかまいません (MAY)。
 
 ### 入力範囲 {/* #input-scope */}
 
@@ -114,11 +114,12 @@ Content Integrity Descriptor の検証入力は、type ごとに次のいずれ�
 
 CA に[適用しうる検証](./index.mdx#verification-scope)は次のとおりです。括弧内は、個々の検証を識別する単位です。
 
-- CA の VC について、[OP VC Data Model に準拠した VC の検証](../op-vc-data-model.md#verification)のうち、`image` データ型の検証を除くもの (CA ごと)
+- CA の VC について、[OP VC Data Model に準拠した VC の検証](../op-vc-data-model.md#verification) (CA ごと)
 - [`allowedUrl` の検証](../ca.md#allowed-url-validation) (CA ごと)
 - [Content Integrity Descriptor の検証](../ca.md#target-integrity-validation) (`target` ごと)
-- CA の発行者の OP を含む OPS の各 VC について、[OP VC Data Model に準拠した VC の検証](../op-vc-data-model.md#verification)のうち、`image` データ型の検証を除くもの (VC ごと)
-- [`image` データ型の検証](../context.md#image-datatype-の検証) (`image` データ型のプロパティごと)
+- CA の発行者の OP を含む OPS の各 VC について、[OP VC Data Model に準拠した VC の検証](../op-vc-data-model.md#verification) (VC ごと)
+
+[`image` データ型の検証](../context.md#image-datatype-の検証)は、CA に適用しうる検証に含みません。画像を利用者に表示するときに行います ([提示](#presentation))。
 
 検証処理の順序は、[Content Attestation の検証プロセス](../ca.md#verification)および [Originator Profile Set の検証プロセス](../originator-profile-set.md#verification)にしたがいます。
 
@@ -269,13 +270,25 @@ back/forward cache からの復元では、同一の Document が再び fully ac
 
 配布者は、既定として扱われる VC を含む OPS を設置するべきです (SHOULD)。
 
+### 画像の提示 {/* #image-presentation */}
+
+CA および OPS に含まれる VC の [`image` データ型](../context.md#the-image-datatype)のプロパティの画像を提示する検証者は、[`image` データ型の検証](../context.md#image-datatype-の検証)にしたがいます。
+
+この検証の結果は、CA の検証結果の[結果状態](./index.mdx#outcome-state)を変えません。[検証を通過しなかった場合の扱い](../context.md#image-verification-failure)により CA に記載された情報を表示しない場合、検証者は、それまでの提示にも反映しなければなりません (MUST)。
+
+:::note
+
+`image` データ型の画像は、発信者やコンテンツを紹介するために検証者が表示するものです。Document に表示されているコンテンツの完全性は、`target` の [Content Integrity Descriptor の検証](../ca.md#target-integrity-validation)によって確認します。
+
+:::
+
 ## 開示の範囲 {/* #disclosure */}
 
 検証処理は、Document の取得に加えて、次のネットワークアクセスを発生させえます。
 
 - 解決: `src` 属性によって参照された CAS および OPS の取得
 - 解決: `ExternalResourceTargetIntegrity` の対象のリソースの取得
-- 検証および提示: CA および OPS に含まれる VC の [`image` データ型](../context.md#the-image-datatype)のプロパティの検証および提示における、その `id` の URL の取得
+- 提示: CA および OPS に含まれる VC の [`image` データ型](../context.md#the-image-datatype)のプロパティの画像を利用者に表示するときの、その `id` の URL の取得
 
 これらは、利用者がその Document を利用していることを、アクセス先のオリジンに開示しえます。HTTP キャッシュに保存された応答が用いられる場合、そのネットワークアクセスは生じません。
 

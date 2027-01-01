@@ -81,9 +81,10 @@ SP の検証入力は、次に限られます。
 
 SP に[適用しうる検証](./index.mdx#verification-scope)は次のとおりです。括弧内は、個々の検証を識別する単位です。
 
-- [OP VC Data Model に準拠した VC の検証](../op-vc-data-model.md#verification)のうち、`image` データ型の検証を除くもの (`sites` プロパティおよび `originators` プロパティに含まれる VC ごと)
+- [OP VC Data Model に準拠した VC の検証](../op-vc-data-model.md#verification) (`sites` プロパティおよび `originators` プロパティに含まれる VC ごと)
 - [`allowedOrigin` の検証](../website-profile.md#allowed-origin-validation) (WSP ごと)
-- [`image` データ型の検証](../context.md#image-datatype-の検証) (`image` データ型のプロパティごと)
+
+[`image` データ型の検証](../context.md#image-datatype-の検証)は、SP に適用しうる検証に含みません。画像を利用者に表示するときに行います ([提示](#presentation))。
 
 検証処理の順序は、[Site Profile の検証プロセス](../site-profile.md#verification)にしたがいます。
 
@@ -171,14 +172,20 @@ Verifier Processing Model の[無効化](./index.mdx#invalidation)の条件に�
 
 SP 配布者は、既定として扱われる VC を含めるべきです (SHOULD)。
 
+### 画像の提示 {/* #image-presentation */}
+
+SP に含まれる VC の [`image` データ型](../context.md#the-image-datatype)のプロパティの画像を提示する検証者は、[`image` データ型の検証](../context.md#image-datatype-の検証)にしたがいます。
+
+この検証の結果は、SP の検証結果の[結果状態](./index.mdx#outcome-state)を変えません。[検証を通過しなかった場合の扱い](../context.md#image-verification-failure)により WSP に記載された情報を表示しない場合、検証者は、それまでの提示にも反映しなければなりません (MUST)。
+
 ## 開示の範囲 {/* #disclosure */}
 
 検証処理は、Document の取得に加えて、次のネットワークアクセスを発生させえます。
 
 - 解決: トップレベル文書のオリジンの `/.well-known/sp.json` の取得
-- 検証および提示: SP に含まれる VC の [`image` データ型](../context.md#the-image-datatype)のプロパティの検証および提示における、その `id` の URL の取得
+- 提示: SP に含まれる VC の [`image` データ型](../context.md#the-image-datatype)のプロパティの画像を利用者に表示するときの、その `id` の URL の取得
 
-前者は Document と同一オリジンへのアクセスです。後者は別のオリジンへのアクセスになりえます。これらは、利用者がその Document を利用していることを、アクセス先のオリジンに開示しえます。HTTP キャッシュに保存された応答が用いられる場合、そのネットワークアクセスは生じません。
+前者は Document と同一オリジンへのアクセスです。後者は別のオリジンへのアクセスになりえますが、利用者に画像を表示するまで発生しません。これらは、利用者がその Document を利用していることを、アクセス先のオリジンに開示しえます。HTTP キャッシュに保存された応答が用いられる場合、そのネットワークアクセスは生じません。
 
 検証者は、ナビゲーションが開始される前に、検証処理のためのネットワークアクセスを発生させてはなりません (MUST NOT)。たとえば、利用者がロケーションバーに入力している段階で SP を取得してはなりません。利用者が訪問を決めていない段階で、そのオリジンへリクエストが送られるためです。
 
