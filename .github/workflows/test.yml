@@ -11,4 +11,4 @@ jobs:
       - name: Setup
         uses: "./.github/actions/setup"
       - name: Format
-        uses: "originator-profile/originator-profile/.github/actions/format@4eb8c5ea4b1f65ba1c5697f8745577039f7276d0" # main
+        uses: "originator-profile/originator-profile/.github/actions/format@1051a6cfb22b0d5684781d657d4f7385de87a8a1" # main
